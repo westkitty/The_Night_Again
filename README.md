@@ -23,17 +23,18 @@ One window stays lit through all of them.
 ## Controls
 
 - Click or tap the city to begin an ending there. Hold longer for a larger one.
-- 1 to 9 choose an ending. So does the list at the bottom.
-- Click or press Space to stop time, and again to let it run. You can still fly while it is stopped.
-- R rewinds. Scroll, or drag the line at the bottom, to move through time by hand.
-- Drag to look. W A S D or the arrow keys fly, Q and E go down and up, Shift is faster. On a touch screen, two fingers fly forward. After a while the camera takes over again.
-- F for full screen, M for sound.
+- The button at the bottom left unfolds everything else: the nine endings, an arc for moving through time, and stop, rewind, guided camera, sound and full screen.
+- Drag to turn the view. Scroll or pinch to move closer. Right-drag, Shift-drag or two fingers slide it sideways.
+- W A S D or the arrow keys fly, Q and E go down and up, Shift is faster.
+- The camera is yours from the first drag, and nothing done to time moves it. C, or the camera in the menu, gives it back to the guided flight. So does leaving it alone for a few minutes.
+- Click or press Space to stop time, and again to let it run. [ and ] step back and forward. R rewinds.
+- 1 to 9 choose an ending. F is full screen, M is sound.
 
 It contains bright flashes and the destruction of a city. Nobody is shown. It respects the system's reduced-motion setting with softer flashes, less shaking and a slower rewind.
 
 ## How the rewind works
 
-Nothing is simulated step by step. When an ending begins, each building is given its fate: when it falls, how, and which way. After that, every fragment, flame and wave is worked out directly from the time on the clock, so running the clock backward undoes everything exactly. `tests/check_browser.js` checks that the pictures match pixel for pixel.
+Nothing is simulated step by step. When an ending begins, each building is given its fate: when it falls, how, and which way. After that, every fragment, flame and wave is worked out directly from the time on the clock, so running the clock backward undoes everything exactly. `tests/check_browser.js` checks that the pictures match pixel for pixel. (While it plays, dust and cloud are also smoothed from one frame to the next. That check turns the smoothing off.)
 
 The collapses are staged to look right. They are not engineering predictions.
 
@@ -55,6 +56,7 @@ Checks, the second of which needs Playwright:
 python3 -m unittest discover -s tests -v
 node tests/check_browser.js exact
 node tests/check_browser.js live
+node tests/check_browser.js hands
 node tests/check_browser.js phone
 ```
 

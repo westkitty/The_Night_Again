@@ -6,7 +6,7 @@
 | Summary | One city, one night, nine endings, drawn live in the browser |
 | Repository | https://github.com/westkitty/The_Night_Again |
 | Owner | westkitty |
-| Status | First version |
+| Status | Second version |
 | Branch | `main` |
 | Live URL | https://westkitty.github.io/The_Night_Again/ |
 | Last updated | 2026-12-28 |
