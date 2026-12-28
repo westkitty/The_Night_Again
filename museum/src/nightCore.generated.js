@@ -9,7 +9,7 @@ const FAMILIES=[['earth','Earth'],['water','Water'],['air','Atmosphere'],['time'
 // name, family, line (one sentence for the catalogue), D (seconds until it is over), still (how long the quiet after it is kept),
 // beats [first sign, strike, height, aftermath], ask (what a touch decides), mech (ways a building may go: see pose.glsl),
 // defs (switches for the shared shaders), place(ep), setup(c), fate(f,b,r,c), block(o,x,z,c), light(s,T,c), nums(x,T,c),
-// shots [{t,f(T,c,u)}], shake(T,eye,c), sound {..}, hit(audio,x,c), eye (how far the eye opens), moon (how strong the moon is left)
+// icon (a line drawing, 22 by 22, for the ring in the corner), shots [{t,f(T,c,u)}], shake(T,eye,c), sound {..}, hit(audio,x,c), eye (how far the eye opens), moon (how strong the moon is left)
 function ending(key,o){const E=Object.assign({key,still:12,eye:6,moon:.17,gone:[.40,.02],mech:[],defs:{},shots:[],pad:260,sound:{},water:0,beats:[0,2,20,40]},o);E.id=ENDS.length;E.t={D:E.D,still:E.still};ENDS.push(E);BY[key]=E;return E}
 // two endings in one night. the first to reach a thing decides what becomes of it, and it is decided once
 const PAIRS=[];
@@ -354,7 +354,7 @@ function seaY(F,T,x,z){let y=-3;for(const c of F.parts)if(c.E.waterY)y=Math.max(
 
 // EARTHQUAKE. three fronts cross the city: the great one, and two that come back for what it left
 const QV=420,AFTER=[[23,.45,900,-700],[33,.30,-900,500]];
-ending('quake',{name:'Earthquake',family:'earth',D:46,beats:[0,2,18,36],mech:[1,2,6,15],line:'The street lifts like cloth, and the towers follow it.',ask:'Where it begins',
+ending('quake',{icon:'M2 11h4l2-5 3 10 3-8 2 3h4',name:'Earthquake',family:'earth',D:46,beats:[0,2,18,36],mech:[1,2,6,15],line:'The street lifts like cloth, and the towers follow it.',ask:'Where it begins',
   defs:{GLASSBLOW:1,CARDUST:1,SMOKE:1},eye:5.6,shake:(T,eye)=>ss(1,3,T)*(1-ss(16,24,T))*.8+AFTER.reduce((a,[t,k,x,z])=>a+k*Math.exp(-Math.pow((T-t-Math.hypot(eye[0]-x,eye[2]-z)/QV-1)/1.6,2)),0),
   fate(f,b,r,c){const[l,dx,dz]=c.rad(b),S=c.S;f.arr=l/QV;f.tp=f.arr+1.5+r[0]*r[0]*15;const soft=c.nz(b.x/520+4,b.z/520); // soft ground gives way first
     if(r[1]>.10/S&&r[1]<.74+.2*soft){f.tc=f.arr+2.5+Math.pow(r[2],.9)*22/Math.sqrt(S);f.m=b.H>60&&r[3]<.5?2:1;for(const[t,k,x,z]of AFTER)if(r[4]>.62&&r[4]<.62+k*.6)f.tc=Math.max(f.tc,t+Math.hypot(b.x-x,b.z-z)/QV+.6+r[0]*2)}
@@ -367,7 +367,7 @@ ending('quake',{name:'Earthquake',family:'earth',D:46,beats:[0,2,18,36],mech:[1,
   sound:{rumble:T=>1.5*ss(.5,3,T)*(1-ss(18,30,T))+AFTER.reduce((a,[t,k])=>a+1.6*k*Math.exp(-Math.pow((T-t-2.5)/2.4,2)),0),crush:T=>.2*ss(1,4,T)*(1-ss(24,40,T)),alarms:1,creak:T=>.5*ss(3,8,T)*(1-ss(38,46,T))}});
 
 // THE SEA. the harbour empties, and then it is returned
-ending('sea',{name:'The Sea',family:'water',D:68,beats:[0,9,30,56],mech:[2,4],line:'First the harbour empties. Then it is all given back.',ask:'Where it comes ashore',pad:650,gone:[.95,.35],moon:.42,eye:6.2,lone:0,
+ending('sea',{icon:'M2 14c3 0 3-7 8-7 4 0 5 3 5 5-2-2-5-1-5 2 0 2 2 3 4 3h6M2 18h6',name:'The Sea',family:'water',D:68,beats:[0,9,30,56],mech:[2,4],line:'First the harbour empties. Then it is all given back.',ask:'Where it comes ashore',pad:650,gone:[.95,.35],moon:.42,eye:6.2,lone:0,
   defs:{DUSTK:.03,RUBK:.35,DEBRISK:.07,GDUST:0,CARDUST:0,RUBTINT:'vec3(.42,.38,.32)'},
   fate(f,b,r,c){const S=c.S,A=100+60*S,H=b.H+b.g;f.arr=9+(coast(b.x)+2400+(b.x-c.ep[0])**2*6e-5-b.z)/150;f.tp=f.arr-7+r[0]*5;f.d=V2((r[1]-.5)*.7,-1);
     if(b.g>95&&b.H<60){f.tp=f.arr+r[0]*2;return} // the heights keep their feet dry
@@ -381,7 +381,7 @@ ending('sea',{name:'The Sea',family:'water',D:68,beats:[0,9,30,56],mech:[2,4],li
 
 // IMPACT. a second sun, silence, and then the news of it crossing the city block by block
 const meteor=(ep,T)=>{const k=9-T;return[ep[0]+k*96,k*430+10,ep[1]-k*860]};
-ending('impact',{name:'Impact',family:'space',D:46,still:14,beats:[0,9,12,30],mech:[2,3],line:'A second sun. Then the news of it, crossing the city block by block.',ask:'Where it lands',pad:650,gone:[.4,.02],eye:5.2,moon:.20,
+ending('impact',{icon:'M3 3l8 8M7 2l5 5M2 7l5 5M15.500 11a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9',name:'Impact',family:'space',D:46,still:14,beats:[0,9,12,30],mech:[2,3],line:'A second sun. Then the news of it, crossing the city block by block.',ask:'Where it lands',pad:650,gone:[.4,.02],eye:5.2,moon:.20,
   defs:{RUBK:.6,GLASSBLOW:1,CHAR:2,CARDUST:1,POSTBLOW:1,SMOKE:1,SELFSHADE:1,FLAMES:.35,RUBTINT:'vec3(.62,.60,.58)'},
   fate(f,b,r,c){const[l,dx,dz]=c.rad(b),S=c.S;f.arr=9+l/520;f.tp=Math.min(f.arr,9+r[0]*.5);f.tc=f.arr+r[2]*.5;f.d=[dx,dz];const k=Math.exp(-l/(950*S+150));
     if(l<1250*S||b.H<45||r[3]<.25){f.m=3;f.rate=.16+1.35*k}else{f.m=2;f.rate=1.5+.9*r[4]}if(l>2300*S&&r[3]>.5){f.m=0}if(r[1]<.09)f.tb=f.arr+1+r[0]*7},
@@ -397,7 +397,7 @@ ending('impact',{name:'Impact',family:'space',D:46,still:14,beats:[0,9,12,30],me
 
 // FIRESTORM. five small fires, a wind, and then one fire that makes its own
 const FW=V2(.86,-.5); // the way the wind goes
-ending('fire',{name:'Firestorm',family:'air',D:66,beats:[0,2,31,50],mech:[1,2],line:'Five small fires and a wind. Then one fire, that makes its own.',ask:'Where the first one starts',eye:3.4,moon:.13,
+ending('fire',{icon:'M11 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 2-5 1-9',name:'Firestorm',family:'air',D:66,beats:[0,2,31,50],mech:[1,2],line:'Five small fires and a wind. Then one fire, that makes its own.',ask:'Where the first one starts',eye:3.4,moon:.13,
   defs:{CHAR:1,CARDUST:1,SMOKE:1.6,FLAMES:1.1,RUBTINT:'vec3(.34)'},
   setup(c){const s=[[c.ep[0],c.ep[1],0]];for(let i=0;i<4;i++){const a=c.R()*6.28,r=500+c.R()*900;s.push([c.ep[0]+Math.cos(a)*r,Math.min(1250,c.ep[1]+Math.sin(a)*r),3+i*2.4])}return{s,eye:[c.ep[0]*.5+180,c.ep[1]*.5-60]}},
   fate(f,b,r,c){let t=1e9;for(const[x,z,t0]of c.d.s){const u=b.x-x,w=b.z-z,al=u*FW[0]+w*FW[1],ac=Math.abs(-u*FW[1]+w*FW[0]);t=Math.min(t,t0+Math.hypot(al>0?al*.62:al*1.9,ac*1.15)/(52+22*c.S)*(.55+.9*c.nz(b.x/340,b.z/340)))}
@@ -413,7 +413,7 @@ ending('fire',{name:'Firestorm',family:'air',D:66,beats:[0,2,31,50],mech:[1,2],l
 
 // TORNADO. a mile of sky comes down to look
 const TV=72,torW=c=>{const t=(2350-c.ep[1])/TV;return c.ep[0]-1250*Math.sin(t*.105+c.ep[0]*.001)},torAt=(c,t)=>[c.d.w+1250*Math.sin(t*.105+c.ep[0]*.001),2350-TV*t];
-ending('tornado',{name:'Tornado',family:'air',D:68,still:9,beats:[0,6,30,62],mech:[1,2,5],line:'A mile of sky comes down to look.',ask:'Which streets it takes',pad:650,eye:4.6,
+ending('tornado',{icon:'M3 4h16M5 8h12M8 12h8M10 16h4M11 19h1',name:'Tornado',family:'air',D:68,still:9,beats:[0,6,30,62],mech:[1,2,5],line:'A mile of sky comes down to look.',ask:'Which streets it takes',pad:650,eye:4.6,
   defs:{DUSTK:.5,RUBK:.35,GLASSBLOW:1,SKYSTEPS:12,FLAMES:.6,SMOKE:.6,CARDUST:1},
   setup(c){c.d={w:torW(c)};const path=[];for(let t=0;t<72;t+=.2)path.push(torAt(c,t));return{w:c.d.w,path}},
   fate(f,b,r,c){const Rk=330+110*c.S,path=c.d.path,H=b.H;let best=1e9,bt=0;for(let i=Math.max(0,Math.floor((2350-b.z-950)/14.4)),i1=Math.min(path.length,Math.ceil((2350-b.z+950)/14.4));i<i1;i++){const t=i*.2,p=path[i],u=p[0]-b.x,w=p[1]-b.z,q=Math.sqrt(u*u+w*w);if(q<best){best=q;bt=t}if(q<Rk&&f.tc==INF)f.tc=t+r[2]*1.2;if(q<680&&f.tp==INF)f.tp=t+r[0]*2;if(q<650&&f.arr==INF)f.arr=t}
@@ -429,7 +429,7 @@ ending('tornado',{name:'Tornado',family:'air',D:68,still:9,beats:[0,6,30,62],mec
   sound:{rumble:(T,o,s)=>1.1*XA[1],crush:(T,o,s)=>.35*XA[1],wind:T=>.7*ss(0,6,T)*(1-ss(60,70,T)),rain:T=>.14*ss(2,8,T)*(1-ss(58,70,T)),howl:T=>.5*ss(5,14,T)*(1-ss(58,68,T)),thunder:1}});
 
 // THE GROUND OPENS. one street, then the next
-ending('sink',{name:'The Ground Opens',family:'earth',D:58,still:11,beats:[0,3,28,48],mech:[6],line:'One street is missing. Then the one beside it.',ask:'Which street goes first',gone:[.95,.35],moon:.24,eye:6,
+ending('sink',{icon:'M2 6h5l1 5 2 7M20 6h-5l-1 5-2 7M7 6l1-3M15 6l-1-3',name:'The Ground Opens',family:'earth',D:58,still:11,beats:[0,3,28,48],mech:[6],line:'One street is missing. Then the one beside it.',ask:'Which street goes first',gone:[.95,.35],moon:.24,eye:6,
   defs:{CARPET:0,DUSTK:.45,RUBK:0,CARCRUSH:0,GDUST:1},
   setup(c){const t=(i,j)=>{const x=(i+.5)*PX,z=(j+.5)*PZ,d=Math.hypot(x-c.ep[0],z-c.ep[1])*(.72+.56*vnoise(i*.45+9,j*.45+9))+vnoise(i*1.7,j*1.7)*130;return 2.5+50*Math.pow(d/(3500*(.75+.25*c.S)),.8)};return{t}},
   fate(f,b,r,c){const[l,dx,dz]=c.rad(b);f.tc=c.d.t(b.i,b.j);f.m=6;f.tp=f.tc-.4-r[0]*2.5;f.d=V2(-dx+(r[1]-.5)*1.4,-dz+(r[2]-.5)*1.4);f.arr=f.tc},
@@ -440,7 +440,7 @@ ending('sink',{name:'The Ground Opens',family:'earth',D:58,still:11,beats:[0,3,2
   sound:{rumble:T=>1.15*ss(1,4,T)*(1-ss(46,58,T)),creak:T=>.4*ss(0,4,T)*(1-ss(40,54,T)),deep:T=>.6*ss(12,34,T)*(1-ss(60,72,T))}});
 
 // DEEP FREEZE. every light in the city grows a tall ghost of itself; then the glass goes
-ending('freeze',{name:'Deep Freeze',family:'air',D:66,still:13,beats:[0,8,30,56],mech:[1,7],line:'Every light grows a tall ghost of itself. Then the glass begins to go.',ask:'Where the cold comes down',eye:5.2,moon:.44,
+ending('freeze',{icon:'M11 2v18M3.200 6.500l15.600 9M3.200 15.500l15.600-9M8.500 3.500L11 6l2.500-2.500M8.500 18.500L11 16l2.500 2.500',name:'Deep Freeze',family:'air',D:66,still:13,beats:[0,8,30,56],mech:[1,7],line:'Every light grows a tall ghost of itself. Then the glass begins to go.',ask:'Where the cold comes down',eye:5.2,moon:.44,
   defs:{DUSTK:.5,TREEFALL:0,GDUST:0,HEATK:0,RUBTINT:'vec3(2.5,3.0,3.6)'},
   setup(c){const p=[];for(let i=0;i<110;i++){const x=(c.R()+c.R()-1)*1900,z=(c.R()+c.R()-1)*1500-50,w=c.R();p.push([x,z,.35+c.R()*.8,w<.55?[1,.55,.22]:w<.8?[1,.84,.62]:w<.9?[.5,1,.72]:[1,.25,.2],6+c.R()*12])}return{p}},
   fate(f,b,r,c){const[l]=c.rad(b);f.arr=l/110;f.tp=f.arr+4+r[0]*9;if(b.H>38?r[3]<.62:r[3]<.30){f.tc=f.arr+16+r[2]*Math.max(3,60-f.arr-17);f.m=b.H>38?7:1}if(b.kind==1){f.tc=54;f.m=7}},
@@ -451,7 +451,7 @@ ending('freeze',{name:'Deep Freeze',family:'air',D:66,still:13,beats:[0,8,30,56]
   sound:{wind:T=>.42*ss(2,14,T)*(1-.6*ss(36,52,T)),ice:T=>ss(8,20,T)*(1-ss(56,70,T)),hush:T=>.7*ss(6,30,T)}});
 
 // ABANDONMENT. nothing strikes. everyone has simply gone, and the years are free to do as they like
-ending('abandon',{name:'Abandonment',family:'time',D:66,still:18,beats:[0,4,34,54],mech:[1,2,15],line:'Nothing strikes. Everyone has gone, and the years do as they like.',ask:'Where the first seed falls',lone:1,eye:9,gone:[-1,-2],
+ending('abandon',{icon:'M4 19C4 9 9 4 19 3c0 10-4 14-12 13M4 19c2-5 5-8 9-10',name:'Abandonment',family:'time',D:66,still:18,beats:[0,4,34,54],mech:[1,2,15],line:'Nothing strikes. Everyone has gone, and the years do as they like.',ask:'Where the first seed falls',lone:1,eye:9,gone:[-1,-2],
   defs:{DUSTK:.12,HEATK:0,TREEFALL:0,CARCRUSH:0,GDUST:0,RUBSKIN:0,FARPOWK:.2,FARPOW:0,CARPET:1},
   fate(f,b,r,c){f.tp=1+r[0]*5;f.arr=0;f.rate=1.2;if(r[3]>.36){f.tc=19+Math.pow(r[2],.75)*39;f.m=b.H>70&&r[4]<.4?2:1}else if(r[3]>.2&&b.kind==0){f.m=15;f.tc=20+r[2]*30;f.k=[.04+.10*r[0],14,1,0]}if(b.kind==1){f.tc=INF;f.m=0}if(b.kind>1){f.m=b.kind==3?0:b.kind==5?1:6;if(r[2]>.6)f.m=0;f.tc=24+r[2]*30}},
   block(o){o.ar=2;o.tp=3},
@@ -463,7 +463,7 @@ ending('abandon',{name:'Abandonment',family:'time',D:66,still:18,beats:[0,4,34,5
   sound:{birds:(T,o,s)=>.6*s.glow[3]*ss(10,30,T),crickets:(T,o,s)=>.5*(1-s.glow[3])*ss(10,24,T),wind:T=>.16*ss(4,20,T),leaves:T=>.3*ss(16,40,T),quiet:1}});
 
 // BLACKOUT. nothing falls. it waits to be asked to stop
-ending('blackout',{name:'Blackout',family:'time',D:92,still:1e9,waits:1,beats:[0,7,50,92],mech:[],line:'Nothing falls. One district at a time, it stops being a city.',ask:'Which district goes first',pad:0,gone:[-1,-2],
+ending('blackout',{icon:'M17.500 13.500A7.500 7.500 0 1 1 9 4a6 6 0 0 0 8.500 9.500z',name:'Blackout',family:'time',D:92,still:1e9,waits:1,beats:[0,7,50,92],mech:[],line:'Nothing falls. One district at a time, it stops being a city.',ask:'Which district goes first',pad:0,gone:[-1,-2],
   defs:{CARPET:0,HEATK:0,TREEFALL:0,CARDARK:1,MILKY:1,FARPOW:22,GDUST:0,CARCRUSH:0},
   setup(c){ // the grid is cut into districts, and they go in an order of their own
     const nz=vnoise,ep=c.ep,dist=[];for(let i=-5;i<5;i++)for(let j=-5;j<4;j++){const x=(i+.2+.6*nz(i*3.1,j*7.7))*620,z=(j+.2+.6*nz(i*9.1,j*2.3))*620;dist.push({x,z,k:Math.hypot(x-ep[0],z-ep[1])*.55+nz(i*5.3,j*5.9)*1700})}
@@ -479,7 +479,7 @@ ending('blackout',{name:'Blackout',family:'time',D:92,still:1e9,waits:1,beats:[0
 
 // THE MOUNTAIN WAKES. it has been on the skyline all along
 const PF=300,PF0=26,pfAt=(x,z)=>PF0+Math.hypot(x-VENT[0],z-VENT[1])/PF; // when the grey wall gets here
-ending('mountain',{name:'The Mountain Wakes',family:'earth',D:74,beats:[0,5,46,66],mech:[1,2,3],line:'It has been on the skyline all along.',ask:'Which side of the city it looks toward',eye:5.6,moon:.42,pad:450,
+ending('mountain',{icon:'M2 19l6-9h6l6 9M9 7c-1-2 1-3 0-5M13 7c1-2-1-3 0-5',name:'The Mountain Wakes',family:'earth',D:74,beats:[0,5,46,66],mech:[1,2,3],line:'It has been on the skyline all along.',ask:'Which side of the city it looks toward',eye:5.6,moon:.42,pad:450,
   defs:{RUBTINT:'vec3(.62,.60,.60)',DUSTK:.5,SMOKE:1,HEATK:.8,FLAMES:.35,CARDUST:1,CHAR:0,POSTBLOW:1,TREEFALL:1,GDUST:0},
   setup(c){const R=c.R,b=[];for(let i=0;i<110;i++)b.push([4.5+R()*44,R()*6.283,.25+R()*.75,150+R()*150,R()]);const l=[];for(let i=0;i<46;i++)l.push([7+i*1.12+R()*.9,R(),R(),R(),i*17+3]);return{b,l,a:Math.atan2(c.ep[0]-VENT[0],c.ep[1]-VENT[1])}},
   fate(f,b,r,c){f.arr=pfAt(b.x,b.z);f.tp=r[4]>.86?22+r[0]*14:f.arr-.8+r[0]*1.6;const n=ss(700,-2500,b.z),dx=b.x-VENT[0],dz=b.z-VENT[1];f.d=V2(dx,dz);
@@ -499,7 +499,7 @@ ending('mountain',{name:'The Mountain Wakes',family:'earth',D:74,beats:[0,5,46,6
 
 // THE LONG WIND. one wall, then stars, then the other wall
 const eyeX=t=>-10800+262*t; // where the middle of it is
-ending('wind',{name:'The Long Wind',family:'air',D:86,still:12,beats:[0,10,41,78],mech:[1,2,12],line:'One wall. Then stars, and a silence. Then the other wall.',ask:'Which side gives way first',eye:6.2,moon:.9,pad:520,gone:[.45,.05],
+ending('wind',{icon:'M2 8h11a3 3 0 1 0-3-3M2 12h15a3 3 0 1 1-3 3M2 16h7',name:'The Long Wind',family:'air',D:86,still:12,beats:[0,10,41,78],mech:[1,2,12],line:'One wall. Then stars, and a silence. Then the other wall.',ask:'Which side gives way first',eye:6.2,moon:.9,pad:520,gone:[.45,.05],
   defs:{DUSTK:.05,RUBK:.45,DEBRISK:.5,GDUST:0,FLAMES:.2,SMOKE:0,SUNCLOUD:1,TREEFALL:0,RUBTINT:'vec3(.62,.60,.56)',FARPOWK:.6},
   fate(f,b,r,c){const first=r[3]<.52+.2*Math.sign((b.x-c.ep[0])*(r[1]-.4)),t0=first?11+18*Math.pow(r[2],.8):53+15*Math.pow(r[2],.9);f.arr=9+r[0]*8;f.d=first?V2(-1,.25*(r[1]-.5)):V2(1,.25*(r[1]-.5));f.tp=8+r[0]*22;
     const low=b.H<30;if(low&&r[4]<.50){f.m=r[1]<.6?12:1;f.tc=t0;f.k=[1,8,64,0];if(f.m==1)f.d=V2(f.d[0],.3)}else if(!low&&r[4]<.055&&b.H<150){f.m=2;f.tc=t0+4;f.rate=.8}else{f.m=12;f.tc=t0;f.k=[(low?.75:.34)*(.5+.8*r[1])*(.8+.2*c.S),16+r[0]*14,52+40*r[2],0]}
@@ -518,7 +518,7 @@ ending('wind',{name:'The Long Wind',family:'air',D:86,still:12,beats:[0,10,41,78
 
 // THE HILLS COME DOWN. it rains; then the heights remember that they are only leaning there
 const LANES=[[60,430,7.5],[-760,520,15],[-1720,640,24]]; // middle, half width, when; the visitor's touch decides which goes first
-ending('hills',{name:'The Hills Come Down',family:'earth',D:62,beats:[0,7,32,52],mech:[1,2,4,9],line:'It rains. Then the heights remember they were only leaning.',ask:'Which slope goes first',eye:5.4,moon:.34,pad:900,
+ending('hills',{icon:'M2 4c7 0 6 6 10 8s8 2 8 7M2 10c5 0 4 6 9 9M14 5h4v4h-4z',name:'The Hills Come Down',family:'earth',D:62,beats:[0,7,32,52],mech:[1,2,4,9],line:'It rains. Then the heights remember they were only leaning.',ask:'Which slope goes first',eye:5.4,moon:.34,pad:900,
   place:ep=>[-1500,Math.max(-2100,Math.min(560,ep[1]))],
   defs:{DUSTK:.12,RUBK:.5,GDUST:0,CARDUST:0,FLAMES:.08,SMOKE:.3,RUBTINT:'vec3(.62,.50,.38)',DEBRISK:.6,CARCRUSH:1},
   setup(c){const l=LANES.map(a=>[...a]).sort((a,b)=>Math.abs(a[0]-c.ep[1])-Math.abs(b[0]-c.ep[1]));const t=[7.5,16,25.5];return{l:l.map((a,i)=>[a[0],a[1],t[i]])}},
@@ -537,7 +537,7 @@ ending('hills',{name:'The Hills Come Down',family:'earth',D:62,beats:[0,7,32,52]
 
 // THE RESERVOIR. the river has carried a lake above the city for a hundred years
 const RV=110,resAt=(x,z)=>{const L=Math.abs(x-riverX(z));return 9.5+(z-DAMZ)/RV+Math.max(0,L-46)/100+3*vnoise(x/300,z/300)},resDepth=(x,z)=>{const L=Math.abs(x-riverX(z));return(30*Math.exp(-L/360)+11*Math.exp(-L/1700))*(.72+.28*ss(1400,-2600,z))};
-ending('reservoir',{name:'The Reservoir',family:'water',D:88,beats:[0,8,44,78],mech:[1,2,4],line:'For a hundred years the river has held a lake above the city.',ask:'Where the wall gives',eye:5.8,moon:.46,pad:500,gone:[.5,.2],
+ending('reservoir',{icon:'M4 4h5l3 15H4zM12 9c3 0 3 3 8 3M13 14c3 0 3 3 7 3',name:'The Reservoir',family:'water',D:88,beats:[0,8,44,78],mech:[1,2,4],line:'For a hundred years the river has held a lake above the city.',ask:'Where the wall gives',eye:5.8,moon:.46,pad:500,gone:[.5,.2],
   place:ep=>[Math.max(840,Math.min(1440,ep[0]>840?ep[0]:1140)),ep[1]],
   defs:{DUSTK:.05,RUBK:.3,DEBRISK:.12,GDUST:0,FLAMES:.25,SMOKE:0,RUBTINT:'vec3(.46,.42,.36)',FARPOWK:.5,FARPOW:20},
   fate(f,b,r,c){const L=Math.abs(b.x-riverX(b.z)),a=resAt(b.x,b.z),D=resDepth(b.x,b.z)*(.7+.3*c.S);f.arr=a;f.d=V2((b.x-riverX(b.z)>0?1:-1)*(.25+.6*ss(60,500,L)),.9);
@@ -554,7 +554,7 @@ ending('reservoir',{name:'The Reservoir',family:'water',D:88,beats:[0,8,44,78],m
   sound:{rumble:T=>1.5*ss(6,9,T)*(1-ss(38,64,T)),wash:(T,o,s)=>1.1*ss(0,5,T-resAt(s.eye[0],s.eye[2]))*(1-ss(40,70,T))+.5*ss(7,12,T)*(1-ss(50,72,T)),ocean:T=>.5*ss(12,26,T)*(1-.6*ss(60,80,T)),alarms:1}});
 
 // THE RAIN THAT EATS. it falls like any other rain
-ending('acid',{name:'The Rain That Eats',family:'water',D:74,beats:[0,6,40,62],mech:[13,1],line:'It falls like any other rain.',ask:'Where the first drops land',eye:5.6,moon:.40,pad:120,gone:[.5,.08],
+ending('acid',{icon:'M6 10a4 4 0 0 1 1-7 5 5 0 0 1 9 1 3 3 0 0 1 0 6zM7 14v2M11 13v6M15 14v3',name:'The Rain That Eats',family:'water',D:74,beats:[0,6,40,62],mech:[13,1],line:'It falls like any other rain.',ask:'Where the first drops land',eye:5.6,moon:.40,pad:120,gone:[.5,.08],
   defs:{DUSTK:.06,RUBK:.35,DEBRISK:.25,GDUST:0,FLAMES:0,HEATK:0,SMOKE:0,CARCRUSH:0,TREEFALL:0,KEEPS:0,RUBTINT:'vec3(.62,.66,.46)'},
   fate(f,b,r,c){const[l]=c.rad(b);f.arr=5+l/150;f.tp=f.arr+3+r[0]*15;f.m=13;f.tc=f.arr+2+r[2]*9;f.k=[15+r[1]*13,r[3]<.42*(.6+.4*c.S)?f.arr+36+r[4]*14:1e5,0,0];if(b.H<17&&r[3]<.5){f.k[1]=f.arr+26+r[4]*14}
     if(b.kind==1){f.k=[34,1e5,0,0];f.tc=f.arr+8}if(b.kind==4||b.mark=='bank'||b.mark=='span'){f.m=0}},
@@ -567,7 +567,7 @@ ending('acid',{name:'The Rain That Eats',family:'water',D:74,beats:[0,6,40,62],m
   sound:{rain:T=>.55*ss(4,9,T)*(1-ss(46,58,T)),hiss:T=>.26*ss(7,16,T)*(1-ss(48,62,T)),creak:0,rumble:T=>.25*ss(34,50,T)*(1-ss(58,70,T)),tension:T=>.35*ss(10,30,T)*(1-ss(52,66,T))}});
 
 // THE LIGHTNING AGE. the sky counts the towers, one at a time, and then all together
-ending('lightning',{name:'The Lightning Age',family:'air',D:64,beats:[0,4,36,54],mech:[1,2,14],line:'The sky counts the towers, one at a time. Then all together.',ask:'Which tower it finds first',eye:5.6,moon:.30,
+ending('lightning',{icon:'M12 2L5 12h5l-1 8 8-11h-6z',name:'The Lightning Age',family:'air',D:64,beats:[0,4,36,54],mech:[1,2,14],line:'The sky counts the towers, one at a time. Then all together.',ask:'Which tower it finds first',eye:5.6,moon:.30,
   defs:{GLASSBLOW:1,DUSTK:.45,SMOKE:.8,FLAMES:.4,CARDUST:0,GDUST:1,TREEFALL:0},
   setup(c){const R=c.R,tall=c.city.B.filter(b=>b.kind==0&&b.H>70&&!b.mark).map(b=>[Math.hypot(b.x-c.ep[0],b.z-c.ep[1])*(.55+.9*R()),b]).sort((a,b)=>a[0]-b[0]),hits=[];let t=3.2;
     for(let i=0;i<Math.min(74,tall.length);i++){hits.push({t,b:tall[i][1],seed:i*37+11,r:R(),q:R(),a:R()*6.283});t+=i<6?3.1-.28*i:Math.max(.16,1.15-.021*(i-6))*(.55+.9*R())}
@@ -589,7 +589,7 @@ ending('lightning',{name:'The Lightning Age',family:'air',D:64,beats:[0,4,36,54]
   sound:{rumble:T=>.7*ss(1,12,T)*(1-ss(52,62,T)),arcs:T=>.05*ss(26,44,T)*(1-ss(62,74,T))+.55*ss(47,47.4,T)*(1-ss(50.2,51,T)),rain:T=>.10*ss(4,14,T)*(1-ss(48,58,T)),tension:T=>.5*ss(8,40,T)*(1-ss(50,60,T)),alarms:1}});
 
 // THE SKY BREAKS. something large and very old comes apart in orbit, without a sound, and then arrives in pieces
-ending('sky',{name:'The Sky Breaks',family:'space',D:70,beats:[0,9,34,56],mech:[1,2,3],line:'It comes apart in orbit without a sound. Then it arrives.',ask:'Where the first piece comes down',eye:5.6,moon:.12,pad:420,
+ending('sky',{icon:'M19 3l-8 8M20 10l-6 6M12 2L5 9M7 15a2 2 0 1 0 .1 0',name:'The Sky Breaks',family:'space',D:70,beats:[0,9,34,56],mech:[1,2,3],line:'It comes apart in orbit without a sound. Then it arrives.',ask:'Where the first piece comes down',eye:5.6,moon:.12,pad:420,
   defs:{GLASSBLOW:1,DUSTK:.75,SMOKE:.8,FLAMES:.45,CARDUST:1,CHAR:1},
   setup(c){const R=c.R,h=[];const add=(t,x,z,s)=>h.push({t,x,z,s,v:.75+.5*R(),r:R(),k:R()});add(12.5,c.ep[0],c.ep[1],1.15);for(let i=0;i<46;i++){const t=15+30*Math.pow(R(),.85);let x=(R()*2-1)*2100,z=(R()*2-1)*1700-60;if(i%3==0){x*=.45;z*=.45}add(t,x,z,.25+.85*R()*R())}
     h.sort((a,b)=>a.t-b.t);const bits=[];for(let i=0;i<150;i++)bits.push([R(),R(),R(),R(),1.5+R()*4.5]);return{h,bits,big:[...h].filter(q=>q.z<coast(q.x)-40).sort((a,b)=>b.s-a.s).slice(0,20).sort((a,b)=>a.t-b.t)}},
@@ -613,7 +613,7 @@ ending('sky',{name:'The Sky Breaks',family:'space',D:70,beats:[0,9,34,56],mech:[
 
 // THE WEIGHT OF NOTHING. for forty seconds the ground lets go
 const UP=46.5;
-ending('weight',{name:'The Weight of Nothing',family:'space',D:66,beats:[0,5,38,UP],mech:[8,1],line:'For forty seconds, the ground lets go.',ask:'Where the ground lets go first',eye:6.4,moon:.75,pad:900,gone:[-1,-2],
+ending('weight',{icon:'M4 14h5v5H4zM12 10h5v5h-5zM5 5h4v4H5zM14.5 7V2M12.500 4l2-2 2 2',name:'The Weight of Nothing',family:'space',D:66,beats:[0,5,38,UP],mech:[8,1],line:'For forty seconds, the ground lets go.',ask:'Where the ground lets go first',eye:6.4,moon:.75,pad:900,gone:[-1,-2],
   defs:{DUSTK:.6,RUBK:.9,GDUST:1,CARCRUSH:0,CARPET:1,KEEPS:0,FLAMES:.15,TREEFALL:0,KSPREAD:.75,SMOKE:.3},
   fate(f,b,r,c){const[l]=c.rad(b);const a=5+l/118;f.arr=a;f.tp=l<2300*c.S?UP+2.6+r[0]*3.5:INF;if(b.g>30&&l>1700)return;const p=(b.H<40?.80:.62)*(l<1500*c.S?1:ss(2600*c.S,1300*c.S,l));
     if(r[1]<p&&a<40){f.m=8;f.tc=a+r[2]*7;f.k=[(7+19*r[3])*(b.H>90?.55:1),(110+520*r[4]*r[4]+(b.H<40?130:0))*(1-.35*l/2600),UP+.9*r[0],(r[2]-.5)*90]}if(b.kind==1){f.m=8;f.tc=17;f.k=[4.2,150,UP+.4,0]}if(b.kind>1){f.m=b.kind==3||b.kind==4||b.mark=='bank'?0:8;if(b.kind==2&&b.z>1500)f.m=0}},
@@ -627,7 +627,7 @@ ending('weight',{name:'The Weight of Nothing',family:'space',D:66,beats:[0,5,38,
 
 // THE HOLLOW. a place in the air where down is
 const HY=470;
-ending('hollow',{name:'The Hollow',family:'space',D:66,beats:[0,4,40,53],mech:[10],line:'A place in the air where down is.',ask:'Where it opens',eye:5.4,moon:.36,pad:900,gone:[.75,.2],
+ending('hollow',{icon:'M11 7a4 4 0 1 0 .01 0M7 12c-3 2-5 3-5 4 1 2 9-1 13-4s6-6 5-7-3 0-6 2',name:'The Hollow',family:'space',D:66,beats:[0,4,40,53],mech:[10],line:'A place in the air where down is.',ask:'Where it opens',eye:5.4,moon:.36,pad:900,gone:[.75,.2],
   place:ep=>[Math.max(-1100,Math.min(1100,ep[0])),Math.max(-1300,Math.min(700,ep[1]))],
   defs:{DUSTK:.10,CARPET:0,RUBK:0,GDUST:0,CARCRUSH:0,FLAMES:0,HEATK:0,SMOKE:0,KEEPS:0},
   fate(f,b,r,c){const[l]=c.rad(b),reach=1150+650*c.S;f.arr=4+l/60;if(l>reach||b.g>30||b.kind==4)return;const t=6.5+Math.pow(l/reach,1.25)*34+r[0]*2.4;f.m=10;f.tc=t;f.k=[c.ep[0],HY,c.ep[1],8+l/210+r[1]*2.5];f.tp=t+1.5+r[2]*3;if(b.kind==1&&l<200)f.tc=Math.min(f.tc,12)},
@@ -643,7 +643,7 @@ ending('hollow',{name:'The Hollow',family:'space',D:66,beats:[0,4,40,53],mech:[1
 
 // FIRST CONTACT. nine of them, and they are very careful
 const CR=9;
-ending('contact',{name:'First Contact',family:'visitors',D:80,beats:[0,6,42,64],mech:[8],line:'They take one of everything, carefully, and go.',ask:'What they look at first',actors:1,eye:6.4,moon:.36,pad:520,gone:[-1,-2],
+ending('contact',{icon:'M8 6l1.500-3h3L14 6M4 6h14M8 9L5 19M14 9l3 10',name:'First Contact',family:'visitors',D:80,beats:[0,6,42,64],mech:[8],line:'They take one of everything, carefully, and go.',ask:'What they look at first',actors:1,eye:6.4,moon:.36,pad:520,gone:[-1,-2],
   defs:{DUSTK:.10,RUBK:0,GDUST:0,CARCRUSH:0,CARPET:0,KEEPS:0,FLAMES:0,HEATK:0,SMOKE:0,TREEFALL:0,HOLD:1,KSPREAD:0,BEAMS:1},
   setup(c){const R=c.R,q=[],used=new Set();const pickB=(x,z,f)=>{let best=null,k=1e9;for(const b of c.city.B){if(b.g>20||used.has(b.id)||!f(b))continue;const l=Math.hypot(b.x-x,b.z-z);if(l<k){k=l;best=b}}if(best)used.add(best.id);return best};
     // one of each: a tower, a house, a warehouse, a bridge, a clock ...
@@ -667,7 +667,7 @@ ending('contact',{name:'First Contact',family:'visitors',D:80,beats:[0,6,42,64],
 
 // OCCUPATION. it comes over the mountains without hurrying, and does not leave
 const SHZ=T=>mix(-9200,-260,1-Math.pow(1-sat(T/44),1.7)),SHY=T=>mix(1500,1080,ss(6,44,T)),lipT=z=>{let a=0,b=44;if(SHZ(44)+1250<z)return 44;while(b-a>.05){const m=(a+b)/2;if(SHZ(m)+1250>z)b=m;else a=m}return b};
-ending('occupation',{name:'Occupation',family:'visitors',D:88,still:18,beats:[0,14,50,76],mech:[8,1],line:'It comes over the mountains without hurrying, and it does not leave.',ask:'Where it opens',actors:1,eye:6.6,moon:.34,pad:900,gone:[-1,-2],
+ending('occupation',{icon:'M2 9c4-6 14-6 18 0M5 11.500c3-4 9-4 12 0M8 14c2-2 4-2 6 0M11 14v6',name:'Occupation',family:'visitors',D:88,still:18,beats:[0,14,50,76],mech:[8,1],line:'It comes over the mountains without hurrying, and it does not leave.',ask:'Where it opens',actors:1,eye:6.6,moon:.34,pad:900,gone:[-1,-2],
   place:ep=>[Math.max(-420,Math.min(420,ep[0])),Math.max(-520,Math.min(420,ep[1]))],
   defs:{DUSTK:.35,RUBK:.2,GDUST:0,CARCRUSH:0,CARPET:0,KEEPS:0,FLAMES:0,HEATK:0,SMOKE:0,TREEFALL:0,HOLD:2,KSPREAD:.55},
   fate(f,b,r,c){const[l]=c.rad(b),R=430*(.7+.35*c.S),t=lipT(b.z)+Math.abs(b.x)/900;f.arr=t;f.tp=t+r[0]*2.2+(r[1]<.05?14:0);if(b.kind==1){f.tp=66+r[0];return}
@@ -684,7 +684,7 @@ ending('occupation',{name:'Occupation',family:'visitors',D:88,still:18,beats:[0,
 
 // THE VISITORS BELOW. they have been under the streets longer than the streets have. they are finishing something
 const WK=4;
-ending('below',{name:'The Visitors Below',family:'visitors',D:92,still:16,beats:[0,6,46,78],mech:[13,11,2],line:'They were under the streets before the streets. They are finishing something.',ask:'Where the first one comes up',actors:1,eye:6.8,moon:.62,pad:420,gone:[.6,.1],
+ending('below',{icon:'M2 16h5l4-13 4 13h5M9 10h4M6 20h10',name:'The Visitors Below',family:'visitors',D:92,still:16,beats:[0,6,46,78],mech:[13,11,2],line:'They were under the streets before the streets. They are finishing something.',ask:'Where the first one comes up',actors:1,eye:6.8,moon:.62,pad:420,gone:[.6,.1],
   defs:{DUSTK:.45,RUBK:.7,GDUST:0,FLAMES:0,HEATK:0,SMOKE:0,TREEFALL:0,CARDUST:0},
   setup(c){const[ex,ez]=c.ep,cl=(x,z)=>[Math.max(-1300,Math.min(960,x)),Math.min(z,coast(x)-170)],R=c.R,W=[];for(let k=0;k<WK;k++){const a=k*PI/2+.7,r=k?250+60*k:0,s=cl(ex+Math.cos(a)*r,ez+Math.sin(a)*r),pts=[s];let th=a+1.2;for(let i=1;i<6;i++){th+=.75+.3*R();pts.push(cl(ex*.6+Math.cos(th)*(260+130*k+60*R()),ez*.6+Math.sin(th)*(240+110*k+60*R())))}
       const t0=6+k*2.6,go=t0+6,A=way_(pts,go,76-k*1.5,4),at=T=>{const p=A(T);return[p[0],p[1],p[2]]};const f=footfalls({at,legs:LEG5.map((l,i)=>({o:[Math.cos(l)*112,Math.sin(l)*112],ph:((i*2)%5)/5})),C:3.1,sw:.26,t0:go,t1:77,eps:14});W.push({at,f,t0,go,s})}
@@ -711,7 +711,7 @@ ending('below',{name:'The Visitors Below',family:'visitors',D:92,still:16,beats:
 
 // LEVIATHAN. where it lives there has never been any light but its own. it has come to see about ours
 const LA=2,LB=88;
-ending('leviathan',{name:'Leviathan',family:'giants',D:96,still:16,beats:[0,8,46,86],mech:[1,2,11],line:'Where it lives there has never been any light but its own.',ask:'What it comes ashore for',actors:1,eye:7.0,moon:.30,pad:420,gone:[.55,.05],water:1,
+ending('leviathan',{icon:'M5 13C6 7 11 4 15 4c-2 3-1 6 1 9M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0',name:'Leviathan',family:'giants',D:96,still:16,beats:[0,8,46,86],mech:[1,2,11],line:'Where it lives there has never been any light but its own.',ask:'What it comes ashore for',actors:1,eye:7.0,moon:.30,pad:420,gone:[.55,.05],water:1,
   place:ep=>[Math.max(-300,Math.min(700,ep[0])),Math.max(-500,Math.min(500,ep[1]))],
   defs:{DUSTK:.45,RUBK:.8,GDUST:0,FLAMES:0,HEATK:0,SMOKE:0,TREEFALL:0,CARDUST:0},
   setup(c){const[ex,ez]=c.ep,A=way_([[ex+760,3100],[ex+620,2450],[Math.max(330,ex+260),1750],[Math.max(320,ex+240),1000],[Math.max(330,ex+230),300],[Math.max(300,ex+100),-330],[-60,-560],[-360,-330],[-430,300],[-380,1000],[-260,1800],[-120,2500],[260,3500]],LA,LB,5),sub=T=>1-ss(5,17,T)*(1-ss(74,88,T));
@@ -738,7 +738,7 @@ ending('leviathan',{name:'Leviathan',family:'giants',D:96,still:16,beats:[0,8,46
 // THE FURIOUS STINKWEASEL. Dexter, who is old, and has somewhere to sit. he means nothing by it.
 // whatever he sits on gets up again when he does. that is the one rule of this ending
 const DT={on:4,here:34,sit:39,sat:41.5,up:65,off:68,gone:98},dexSit=T=>ss(DT.sit,DT.sat,T)*(1-ss(DT.up,DT.up+2.6,T));
-ending('dexter',{name:'The Furious Stinkweasel',family:'giants',D:100,still:16,beats:[0,DT.on,DT.sit,DT.gone-4],mech:[1,2,11],line:'Dexter is old, and would like to sit down.',ask:'Where he sits',actors:1,eye:5.6,moon:.42,pad:320,gone:[.3,.02],
+ending('dexter',{icon:'M7 6C4 6 3 10 3 14c2 0 3-2 4-4M15 6c3 0 4 4 4 8-2 0-3-2-4-4M7 6c2-2 6-2 8 0v5c0 5-2 8-4 8s-4-3-4-8zM9 10v.5M13 10v.5M11 14v1',name:'The Furious Stinkweasel',family:'giants',D:100,still:16,beats:[0,DT.on,DT.sit,DT.gone-4],mech:[1,2,11],line:'Dexter is old, and would like to sit down.',ask:'Where he sits',actors:1,eye:5.6,moon:.42,pad:320,gone:[.3,.02],
   defs:{DUSTK:.55,RUBK:.8,SMOKE:.2,FLAMES:.2,HEATK:.35,GDUST:1,TREEFALL:0,CARDUST:0},
   // not on the tall one. somebody is still up, in there
   place:ep=>{let x=Math.max(-520,Math.min(760,ep[0]-90)),z=Math.max(-420,Math.min(760,ep[1]));const dx=x-HERO.x,dz=z-HERO.z,l=Math.hypot(dx,dz);if(l<235){const k=235/(l||1);x=HERO.x+(l?dx:1)*k;z=HERO.z+dz*k}return[x,z]},
@@ -779,7 +779,7 @@ ending('dexter',{name:'The Furious Stinkweasel',family:'giants',D:100,still:16,b
   sound:{rumble:T=>.5*ss(DT.sit,DT.sat,T)*(1-ss(DT.sat,DT.sat+4,T)),breath:T=>.45*ss(DT.here-4,DT.here,T)*(1-ss(DT.off+4,DT.off+12,T)),alarms:1}});
 
 // THE GREEN SILENCE. not years. one night, and it does not need us gone first
-ending('green',{name:'The Green Silence',family:'life',D:72,still:16,beats:[0,4,40,62],mech:[15,1,8],line:'Not centuries. One night. It does not wait for anyone to leave.',ask:'Where the first root breaks the street',trees:1,eye:4.6,moon:.62,pad:420,gone:[.62,.06],
+ending('green',{icon:'M11 20v-8M6 12a4 4 0 0 1 1-7 4.500 4.500 0 0 1 8 0 4 4 0 0 1 1 7zM11 16l3-2',name:'The Green Silence',family:'life',D:72,still:16,beats:[0,4,40,62],mech:[15,1,8],line:'Not centuries. One night. It does not wait for anyone to leave.',ask:'Where the first root breaks the street',trees:1,eye:4.6,moon:.62,pad:420,gone:[.62,.06],
   defs:{DUSTK:.16,HEATK:0,RUBK:.5,GDUST:0,TREEFALL:0,CARCRUSH:0,FLAMES:0,SMOKE:0,KSPREAD:.12,FARPOWK:.6,FARPOW:22,RUBTINT:'vec3(.52,.60,.42)'},
   setup(c){const R=c.R,g=[];const ok=(x,z,d)=>z<coast(x)-90&&g.every(q=>Math.hypot(q.x-x,q.z-z)>d)&&Math.abs(x-riverX(z))>90;let n=0;const add=(x,z,H,t)=>g.push({x,z,H,t,r:R(),a:R()*6.283,s:R()});add(...c.ep,430,5);
     while(g.length<17&&n++<900){const x=(R()+R()-1)*1750,z=(R()+R()-1)*1400-40;if(Math.abs(x)<34)continue;if(ok(x,z,290))add(x,z,210+R()*250,7+Math.hypot(x-c.ep[0],z-c.ep[1])/62+R()*3)}return{g}},

@@ -1,6 +1,6 @@
 // IMPACT. a second sun, silence, and then the news of it crossing the city block by block
 const meteor=(ep,T)=>{const k=9-T;return[ep[0]+k*96,k*430+10,ep[1]-k*860]};
-ending('impact',{name:'Impact',family:'space',D:46,still:14,beats:[0,9,12,30],mech:[2,3],line:'A second sun. Then the news of it, crossing the city block by block.',ask:'Where it lands',pad:650,gone:[.4,.02],eye:5.2,moon:.20,
+ending('impact',{icon:'M3 3l8 8M7 2l5 5M2 7l5 5M15.500 11a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9',name:'Impact',family:'space',D:46,still:14,beats:[0,9,12,30],mech:[2,3],line:'A second sun. Then the news of it, crossing the city block by block.',ask:'Where it lands',pad:650,gone:[.4,.02],eye:5.2,moon:.20,
   defs:{RUBK:.6,GLASSBLOW:1,CHAR:2,CARDUST:1,POSTBLOW:1,SMOKE:1,SELFSHADE:1,FLAMES:.35,RUBTINT:'vec3(.62,.60,.58)'},
   fate(f,b,r,c){const[l,dx,dz]=c.rad(b),S=c.S;f.arr=9+l/520;f.tp=Math.min(f.arr,9+r[0]*.5);f.tc=f.arr+r[2]*.5;f.d=[dx,dz];const k=Math.exp(-l/(950*S+150));
     if(l<1250*S||b.H<45||r[3]<.25){f.m=3;f.rate=.16+1.35*k}else{f.m=2;f.rate=1.5+.9*r[4]}if(l>2300*S&&r[3]>.5){f.m=0}if(r[1]<.09)f.tb=f.arr+1+r[0]*7},

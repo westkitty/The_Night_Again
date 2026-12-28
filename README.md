@@ -37,12 +37,13 @@ One window stays lit.
 
 ## Controls
 
-- The button at the bottom left unfolds everything: the five ways, the endings by kind, a line for moving through time, and step, speed, rewind, guided camera, sound, gentle and full screen.
+- One button at the bottom left holds everything, and nothing else is ever laid over the city. It unfolds a fan: controls nearest the button, then an arc for moving through time, then a ring that shows the kinds of ending, the endings of one kind, the five ways, or the rest of the controls. The edge of the fan names whatever is under the pointer. On a touch screen, slide a finger round to read the names and let go on one.
+- Touch the city, or press Escape, and the fan is gone.
 - Click or tap the city to begin an ending there. Hold longer for a larger one. Click again to stop time.
 - Drag to turn the view. Scroll or pinch to move closer. Right-drag, Shift-drag or two fingers slide it sideways. W A S D or the arrow keys fly, Q and E go down and up, Shift is faster.
 - The camera is yours from the first drag, and nothing done to time moves it. C gives it back.
 - Space stops time. , and . step one frame, [ and ] half a second, - and = change the speed, R rewinds.
-- Type an ending's number to choose it; two figures close together make one number. N is the next, P the one before. M is sound, G is gentle, F is full screen, Escape closes the panel.
+- Type an ending's number to choose it; two figures close together make one number. N is the next, P the one before. M is sound, G is gentle, F is full screen, Escape folds the fan away.
 
 It contains bright flashes and the destruction of a city. Nobody is shown. **Gentle** holds down flashes and shaking, and is on from the start when the system asks for reduced motion.
 

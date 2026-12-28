@@ -1,5 +1,5 @@
 // THE SKY BREAKS. something large and very old comes apart in orbit, without a sound, and then arrives in pieces
-ending('sky',{name:'The Sky Breaks',family:'space',D:70,beats:[0,9,34,56],mech:[1,2,3],line:'It comes apart in orbit without a sound. Then it arrives.',ask:'Where the first piece comes down',eye:5.6,moon:.12,pad:420,
+ending('sky',{icon:'M19 3l-8 8M20 10l-6 6M12 2L5 9M7 15a2 2 0 1 0 .1 0',name:'The Sky Breaks',family:'space',D:70,beats:[0,9,34,56],mech:[1,2,3],line:'It comes apart in orbit without a sound. Then it arrives.',ask:'Where the first piece comes down',eye:5.6,moon:.12,pad:420,
   defs:{GLASSBLOW:1,DUSTK:.75,SMOKE:.8,FLAMES:.45,CARDUST:1,CHAR:1},
   setup(c){const R=c.R,h=[];const add=(t,x,z,s)=>h.push({t,x,z,s,v:.75+.5*R(),r:R(),k:R()});add(12.5,c.ep[0],c.ep[1],1.15);for(let i=0;i<46;i++){const t=15+30*Math.pow(R(),.85);let x=(R()*2-1)*2100,z=(R()*2-1)*1700-60;if(i%3==0){x*=.45;z*=.45}add(t,x,z,.25+.85*R()*R())}
     h.sort((a,b)=>a.t-b.t);const bits=[];for(let i=0;i<150;i++)bits.push([R(),R(),R(),R(),1.5+R()*4.5]);return{h,bits,big:[...h].filter(q=>q.z<coast(q.x)-40).sort((a,b)=>b.s-a.s).slice(0,20).sort((a,b)=>a.t-b.t)}},

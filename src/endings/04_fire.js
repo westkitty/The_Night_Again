@@ -1,6 +1,6 @@
 // FIRESTORM. five small fires, a wind, and then one fire that makes its own
 const FW=V2(.86,-.5); // the way the wind goes
-ending('fire',{name:'Firestorm',family:'air',D:66,beats:[0,2,31,50],mech:[1,2],line:'Five small fires and a wind. Then one fire, that makes its own.',ask:'Where the first one starts',eye:3.4,moon:.13,
+ending('fire',{icon:'M11 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 2-5 1-9',name:'Firestorm',family:'air',D:66,beats:[0,2,31,50],mech:[1,2],line:'Five small fires and a wind. Then one fire, that makes its own.',ask:'Where the first one starts',eye:3.4,moon:.13,
   defs:{CHAR:1,CARDUST:1,SMOKE:1.6,FLAMES:1.1,RUBTINT:'vec3(.34)'},
   setup(c){const s=[[c.ep[0],c.ep[1],0]];for(let i=0;i<4;i++){const a=c.R()*6.28,r=500+c.R()*900;s.push([c.ep[0]+Math.cos(a)*r,Math.min(1250,c.ep[1]+Math.sin(a)*r),3+i*2.4])}return{s,eye:[c.ep[0]*.5+180,c.ep[1]*.5-60]}},
   fate(f,b,r,c){let t=1e9;for(const[x,z,t0]of c.d.s){const u=b.x-x,w=b.z-z,al=u*FW[0]+w*FW[1],ac=Math.abs(-u*FW[1]+w*FW[0]);t=Math.min(t,t0+Math.hypot(al>0?al*.62:al*1.9,ac*1.15)/(52+22*c.S)*(.55+.9*c.nz(b.x/340,b.z/340)))}

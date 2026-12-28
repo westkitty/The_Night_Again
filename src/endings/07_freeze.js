@@ -1,5 +1,5 @@
 // DEEP FREEZE. every light in the city grows a tall ghost of itself; then the glass goes
-ending('freeze',{name:'Deep Freeze',family:'air',D:66,still:13,beats:[0,8,30,56],mech:[1,7],line:'Every light grows a tall ghost of itself. Then the glass begins to go.',ask:'Where the cold comes down',eye:5.2,moon:.44,
+ending('freeze',{icon:'M11 2v18M3.200 6.500l15.600 9M3.200 15.500l15.600-9M8.500 3.500L11 6l2.500-2.500M8.500 18.500L11 16l2.500 2.500',name:'Deep Freeze',family:'air',D:66,still:13,beats:[0,8,30,56],mech:[1,7],line:'Every light grows a tall ghost of itself. Then the glass begins to go.',ask:'Where the cold comes down',eye:5.2,moon:.44,
   defs:{DUSTK:.5,TREEFALL:0,GDUST:0,HEATK:0,RUBTINT:'vec3(2.5,3.0,3.6)'},
   setup(c){const p=[];for(let i=0;i<110;i++){const x=(c.R()+c.R()-1)*1900,z=(c.R()+c.R()-1)*1500-50,w=c.R();p.push([x,z,.35+c.R()*.8,w<.55?[1,.55,.22]:w<.8?[1,.84,.62]:w<.9?[.5,1,.72]:[1,.25,.2],6+c.R()*12])}return{p}},
   fate(f,b,r,c){const[l]=c.rad(b);f.arr=l/110;f.tp=f.arr+4+r[0]*9;if(b.H>38?r[3]<.62:r[3]<.30){f.tc=f.arr+16+r[2]*Math.max(3,60-f.arr-17);f.m=b.H>38?7:1}if(b.kind==1){f.tc=54;f.m=7}},

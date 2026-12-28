@@ -1,6 +1,6 @@
 // THE RESERVOIR. the river has carried a lake above the city for a hundred years
 const RV=110,resAt=(x,z)=>{const L=Math.abs(x-riverX(z));return 9.5+(z-DAMZ)/RV+Math.max(0,L-46)/100+3*vnoise(x/300,z/300)},resDepth=(x,z)=>{const L=Math.abs(x-riverX(z));return(30*Math.exp(-L/360)+11*Math.exp(-L/1700))*(.72+.28*ss(1400,-2600,z))};
-ending('reservoir',{name:'The Reservoir',family:'water',D:88,beats:[0,8,44,78],mech:[1,2,4],line:'For a hundred years the river has held a lake above the city.',ask:'Where the wall gives',eye:5.8,moon:.46,pad:500,gone:[.5,.2],
+ending('reservoir',{icon:'M4 4h5l3 15H4zM12 9c3 0 3 3 8 3M13 14c3 0 3 3 7 3',name:'The Reservoir',family:'water',D:88,beats:[0,8,44,78],mech:[1,2,4],line:'For a hundred years the river has held a lake above the city.',ask:'Where the wall gives',eye:5.8,moon:.46,pad:500,gone:[.5,.2],
   place:ep=>[Math.max(840,Math.min(1440,ep[0]>840?ep[0]:1140)),ep[1]],
   defs:{DUSTK:.05,RUBK:.3,DEBRISK:.12,GDUST:0,FLAMES:.25,SMOKE:0,RUBTINT:'vec3(.46,.42,.36)',FARPOWK:.5,FARPOW:20},
   fate(f,b,r,c){const L=Math.abs(b.x-riverX(b.z)),a=resAt(b.x,b.z),D=resDepth(b.x,b.z)*(.7+.3*c.S);f.arr=a;f.d=V2((b.x-riverX(b.z)>0?1:-1)*(.25+.6*ss(60,500,L)),.9);

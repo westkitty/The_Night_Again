@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),calmQ=matchMedia('(prefers-reduced-motion: reduce)'),Q0=location.search;
 const st={mode:'alive',e:0,T:0,C:0,C0:0,F:null,ct:0,calmT:0,armed:null,want:null,pend:null,order:[],n:0,first:true,rw:0,rwLen:8,rwFrom:0,eye:[1640,120,2750],look:[250,110,500],started:false,frozen:false,rate:1,
   how:'endless',speed:1,force:1,way:0,gentle:calmQ.matches||/[?&]gentle/.test(Q0),cut:0};
-const HOWS=[['endless','The Endless Night','Left alone, the night goes round by itself. Touch the city to begin the next ending there.'],['witness','Witness','Choose an ending. It is shown to you as it was composed.'],['touch','Intervene','Choose an ending, then where it falls and how hard.'],['study','Time Study','Stop, step and slow any moment. Nothing rewinds until you say so.'],['pair','Compound Night','Two endings share one city.']];
+const HOWS=[['endless','The Endless Night','it goes round by itself'],['witness','Witness','choose one and watch'],['touch','Intervene','choose one, then touch the city'],['study','Time Study','nothing rewinds until you say'],['pair','Compound Night','two endings, one city']];
 let city,lastNow=0,awake=6;
 const keys=new Set();
 // every ending once before any comes twice, and neighbours never of one family
@@ -106,13 +106,14 @@ canvas.addEventListener('pointermove',e=>{wake();if(touches.has(e.pointerId))tou
   if(!press)return;const dx=e.clientX-press.px,dy=e.clientY-press.py;if(!press.drag&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>5){press.drag=true;ring.style.opacity=0;document.body.classList.add('hold');take();cam.piv=null}
   if(press.drag){press.pan?pan(dx,dy):turn(dx,dy)}press.px=e.clientX;press.py=e.clientY});
 const lift=e=>{touches.delete(e.pointerId);if(touches.size<2)two=null;document.body.classList.remove('hold');const p=press;press=null;ring.style.opacity=0;if(!p||p.drag||p.pan||!p.main||e.type=='pointercancel')return;const held=performance.now()-p.t;
-  if(st.mode=='alive'){if(!st.pend&&(st.armed||st.how=='endless'))strike(st.armed||st.order[st.n],ground(p.x,p.y),.55+sat(held/2400),st.way);else if(!st.armed)unfold(true)}else if(st.mode=='run'&&held<350)freeze()};
+  if(open()){unfold(false);return} // a touch on the city puts the menu away, and does nothing else
+  if(st.mode=='alive'){if(!st.pend&&(st.armed||st.how=='endless'))strike(st.armed||st.order[st.n],ground(p.x,p.y),.55+sat(held/2400),st.way);else if(!st.armed)nudge()}else if(st.mode=='run'&&held<350)freeze()};
 canvas.addEventListener('pointerup',lift);canvas.addEventListener('pointercancel',lift);canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(!st.started)return;wake();const u=e.deltaMode==1?16:e.deltaMode==2?300:1;zoom(Math.exp(Math.max(-120,Math.min(120,e.deltaY*u))*(e.ctrlKey?.010:.0018)))},{passive:false});
 const span=()=>waits()?Math.max(92,st.T):st.e?st.F.D+st.F.still-.1:60;
 function to(t){if(!st.e||st.mode!='run')return;st.frozen=true;st.rate=0;scrub=.6;st.T=Math.max(.01,Math.min(span(),t));st.C=st.C0+st.T;menu()}
 function freeze(){if(st.mode!='run')return;st.frozen=!st.frozen;menu()}
-function begin(){if(st.started)return;st.started=true;st.calmT=0;document.body.classList.add('on');audio.start();canvas.focus();wake();say('','Drag to turn. Scroll to move closer. W A S D to fly. Everything else is in the corner.')}
+function begin(){if(st.started)return;st.started=true;st.calmT=0;document.body.classList.add('on');audio.start();canvas.focus();wake();say('','Drag to turn. Scroll to move closer. W A S D to fly. Everything else is in the corner button.')}
 function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}
 const SPEEDS=[.125,.25,.5,1,2];
 function pacing(d){const i=SPEEDS.indexOf(st.speed);st.speed=SPEEDS[Math.max(0,Math.min(SPEEDS.length-1,i+d))];menu();say('',st.speed==1?'Ordinary time':st.speed+' × time')}
@@ -125,42 +126,67 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
   else if(k=='Enter'&&!onb&&st.mode=='alive'&&!st.pend)strike(st.armed||st.order[st.n],ground(innerWidth/2,innerHeight/2),1);
   else if(!(onb&&(onb.type=='range'||/^Arrow/.test(k)))&&('wasdqe'.includes(k)||/^(Arrow|Page|Shift)/.test(k))){keys.add(k);if(k!='Shift')e.preventDefault()}});
 addEventListener('keyup',e=>keys.delete(e.key.length==1?e.key.toLowerCase():e.key));addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();audio.sleep(document.hidden)});
-// ---- one button in the corner, and what unfolds from it ----
-const panel=$('#panel'),hub=$('#hub'),line=$('#line'),list=$('#list');let sayT=0,fam='earth',shown='';
-const ICON={stop:'M8 5v12M14 5v12',run:'M7 4l11 7-11 7z',back:'M11 5L4 11l7 6zM19 5l-7 6 7 6z',lamp:'M8 18h6M9 20.500h4M11 2a6 6 0 0 0-3.500 11c.5.500.5 1.500.5 2.500h6c0-1 0-2 .5-2.500A6 6 0 0 0 11 2z',cam:'M2 7h11v9H2zM13 10l6-3v9l-6-3',snd:'M3 8.500v5h3.500L11 17V5L6.500 8.500zM14.500 8.500a4 4 0 0 1 0 5M17 6a7.500 7.500 0 0 1 0 10',mute:'M3 8.500v5h3.500L11 17V5L6.500 8.500zM15 9l4 4M19 9l-4 4',full:'M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5',gentle:'M2 12c3-5 6-5 9 0s6 5 9 0',prev:'M7 5v12M17 5l-7 6 7 6z',nxt:'M15 5v12M5 5l7 6-7 6z',next:'M4 5l7 6-7 6zM11 5l7 6-7 6z'};
-const svg=k=>`<svg viewBox="0 0 22 22" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
-const mk=(box,k,name,fn)=>{const b=document.createElement('button');b.type='button';b.k=k;b.innerHTML=svg(k);b.setAttribute('aria-label',name);b.title=name;b.onclick=fn;$(box).append(b);return b};
-const open=()=>document.body.classList.contains('choosing');
-const bBack=mk('#time','back','Rewind',rewind),bPrev=mk('#time','prev','Step back',()=>to(st.T-1/30)),bStop=mk('#time','stop','Stop time',freeze),bNxt=mk('#time','nxt','Step forward',()=>to(st.T+1/30)),bSlow=mk('#time','gentle','Speed',()=>{const i=SPEEDS.indexOf(st.speed);st.speed=SPEEDS[(i+SPEEDS.length-1)%SPEEDS.length];menu()});
-const bNext=mk('#set','next','Next ending',()=>next()),bCam=mk('#set','cam','Guided camera',()=>cam.own?guide():take()),bSnd=mk('#set','snd','Sound',mute),bGen=mk('#set','gentle','Gentle',gentle),bFull=mk('#set','full','Full screen',full);
-function face(b,k,name,on){if(b.k!=k){b.k=k;b.innerHTML=svg(k)}b.setAttribute('aria-label',name);b.title=name;if(on!==undefined)b.setAttribute('aria-pressed',String(on))}
+// ---- one button in the corner, and what unfolds from it: controls, then time, then a ring of never more than nine ----
+const fan=$('#fan'),hub=$('#hub'),line=$('#line'),back0=$('#back0');let view='kinds',under=null,RT=0;
+const ICON={stop:'M8 5v12M14 5v12',run:'M7 4l11 7-11 7z',back:'M11 5L4 11l7 6zM19 5l-7 6 7 6z',speed:'',lamp:'M8 18h6M9 20.500h4M11 2a6 6 0 0 0-3.500 11c.5.500.5 1.500.5 2.500h6c0-1 0-2 .5-2.500A6 6 0 0 0 11 2z',cam:'M2 7h11v9H2zM13 10l6-3v9l-6-3',snd:'M3 8.500v5h3.500L11 17V5L6.500 8.500zM14.500 8.500a4 4 0 0 1 0 5M17 6a7.500 7.500 0 0 1 0 10',mute:'M3 8.500v5h3.500L11 17V5L6.500 8.500zM15 9l4 4M19 9l-4 4',full:'M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5',gentle:'M2 12c3-5 6-5 9 0s6 5 9 0',prev:'M7 5v12M17 5l-7 6 7 6z',nxt:'M15 5v12M5 5l7 6-7 6z',next:'M4 5l7 6-7 6zM11 5l7 6-7 6z',
+  kinds:'M3 19V9h4v10M9 19V3h4v16M15 19v-7h4v7',ways:'M11 20v-8M11 12L4 5M11 12l7-7M4 9V5h4M14 5h4v4',more:'M3 6h9M16 6h3M3 16h3M10 16h9M14 4v4M8 14v4M3 11h16',
+  earth:'M2 17l6-10 4 6 3-4 5 8z',water:'M11 3c4 5 6 7 6 10a6 6 0 0 1-12 0c0-3 2-5 6-10z',air:'M6 16a4 4 0 0 1 0-8 5 5 0 0 1 10-1 4.500 4.500 0 0 1 0 9z',time:'M6 3h10M6 19h10M7 3c0 5 8 11 8 16M15 3c0 5-8 11-8 16',space:'M11 6a5 5 0 1 0 .01 0M6.500 13.500C3 16 1.500 18 2.500 18.500c1.500 1 7-2.500 11-6s6.500-7.500 6-8.500-3 0-5 1.500',visitors:'M3 12c0-2 3.500-3 8-3s8 1 8 3-3.500 3-8 3-8-1-8-3zM7.500 9a3.500 3.500 0 0 1 7 0M6 19l1-2M16 19l-1-2M11 19.500v-2',giants:'M11 11c-3 0-5 3-5 5s2 3 5 2c3 1 5 0 5-2s-2-5-5-5zM5 8v2M9 4v3M13 4v3M17 8v2',life:'M11 20v-9M11 11c0-4-3-6-7-6 0 4 3 6 7 6zM11 14c0-3 3-5 7-5 0 3-3 5-7 5z',pairs:'M8 6a5 5 0 1 0 .01 0M14 6a5 5 0 1 0 .01 0',
+  endless:'M18 8a8 8 0 1 0 1 4M18.500 3v5h-5',witness:'M2 11c5-7 13-7 18 0-5 7-13 7-18 0zM11 8.500a2.500 2.500 0 1 0 .01 0',touch:'M11 2v4M11 16v4M2 11h4M16 11h4M11 9a2 2 0 1 0 .01 0',study:'M11 3a8 8 0 1 0 .01 0M11 6.500V11l3 2',pair:'M8 6a5 5 0 1 0 .01 0M14 6a5 5 0 1 0 .01 0'};
+const svg=(d,e)=>`<svg viewBox="0 0 22 22" aria-hidden="true"${e?' class="two"':""}>${e?`<g stroke-width="1.8"><path transform="scale(.6)" d="${d}"/><path transform="translate(9 9) scale(.6)" d="${e}"/></g>`:`<path d="${d}"/>`}</svg>`;
+const open=()=>document.body.classList.contains('choosing'),items=[];
+// ring: 'in' is the inner one, which never changes; any other name is something the outer one can show
+function item(ring,id,art,name,fn){const b=document.createElement('button');b.type='button';b.innerHTML=art;b.k=id;b.ring=ring;b.dataset.id=id;b.dataset.ring=ring;b.setAttribute('aria-label',name);b.hidden=ring!='in';
+  b.onclick=e=>{fn();if(e.detail&&document.activeElement==b)b.blur()};b.onpointerenter=e=>{if(e.pointerType!='touch')rim(b)};b.onpointerleave=()=>rim(null);b.onfocus=()=>rim(b);b.onblur=()=>rim(null);fan.append(b);items.push(b);return b}
+const ctl=(ring,k,name,fn)=>item(ring,k,svg(ICON[k]),name,fn);
+const bBack=ctl('in','back','Rewind',rewind),bStop=ctl('in','stop','Stop time',freeze),bKinds=ctl('in','kinds','Endings',()=>show(st.how=='pair'&&view!='pairs'?'pairs':'kinds')),bWays=ctl('in','ways','Ways to spend the night',()=>show('ways')),bMore=ctl('in','more','Everything else',()=>show('more'));
+for(const[k,name]of[...FAMILIES,['pairs','Two at once']])ctl('kinds',k,name,()=>show(k));
+for(const E of ENDS)if(E)item(E.family,String(E.id),svg(E.icon),E.name,()=>{arm(E.id);unfold(false)});
+for(const p of PAIRS)item('pairs',p.id,svg(BY[p.a].icon,BY[p.b].icon),p.name,()=>{arm(p.id);unfold(false)});
+for(const[k,name,text]of HOWS)ctl('ways',k,name+': '+text,()=>{setHow(k);if(k=='endless')unfold(false);else show(k=='pair'?'pairs':'kinds')});
+const bPrev=ctl('more','prev','One frame back',()=>to(st.T-1/30)),bNxt=ctl('more','nxt','One frame on',()=>to(st.T+1/30)),bSlow=ctl('more','speed','Speed',()=>{const i=SPEEDS.indexOf(st.speed);st.speed=SPEEDS[(i+SPEEDS.length-1)%SPEEDS.length];menu()}),
+  bNext=ctl('more','next','Next ending',()=>{next();unfold(false)}),bCam=ctl('more','cam','Guided camera',()=>cam.own?guide():take()),bSnd=ctl('more','snd','Sound',mute),bGen=ctl('more','gentle','Gentle',gentle),bFull=ctl('more','full','Full screen',full);
+const ringOf=r=>items.filter(b=>b.ring==r);
+function face(b,k,name,on){if(b.k!=k){b.k=k;b.innerHTML=svg(ICON[k])}b.setAttribute('aria-label',name);if(on!==undefined)b.setAttribute('aria-pressed',String(on))}
 function mute(){audio.mute(!audio.muted);menu()}
-function gentle(){st.gentle=!st.gentle;menu();say(st.gentle?'Gentle':'As composed',st.gentle?'Flashes and shaking are held down.':'Flashes and shaking as they were made.')}
-// tabs that arrows walk along, as a tablist should
-function tabs(box,items,cur,fn,cls){const b=$(box);if(b.children.length!=items.length){b.innerHTML='';items.forEach(([id,name])=>{const t=document.createElement('button');t.type='button';t.dataset.id=id;t.textContent=name;t.setAttribute('role','tab');t.onclick=()=>fn(id);b.append(t)});
-    b.onkeydown=e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();e.stopPropagation();const l=[...b.children],i=(l.indexOf(document.activeElement)+d+l.length)%l.length;l[i].focus();l[i].click()}}
-  for(const t of b.children){const on=t.dataset.id==cur();if(on&&t.getAttribute('aria-selected')!='true'&&b.scrollWidth>b.clientWidth)b.scrollLeft=t.offsetLeft-b.offsetLeft-(b.clientWidth-t.offsetWidth)/2;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1}}
-function catalogue(){const cur=st.want||st.armed||st.pend&&st.pend.x||(st.e?st.x:null),is=x=>cur&&(cur.pair?cur.pair.id==x:String(cur.e)==x),pairs=st.how=='pair',sig=pairs?'pair':fam;
-  $('#fams').hidden=pairs;tabs('#hows',HOWS,()=>st.how,setHow);tabs('#fams',FAMILIES,()=>fam,id=>{fam=id;catalogue()});
-  if(shown!=sig){shown=sig;list.innerHTML='';const add=(id,name,text,x)=>{const b=document.createElement('button');b.type='button';b.dataset.id=id;b.innerHTML='<b></b><span></span>';b.children[0].textContent=name;b.children[1].textContent=text;b.onclick=()=>{arm(x);unfold(false)};list.append(b)};
-    if(pairs)for(const p of PAIRS)add(p.id,p.name,p.line,p.id);else for(const E of ENDS)if(E&&E.family==fam)add(String(E.id),E.name,E.line,E.id);list.scrollTop=0}
-  for(const b of list.children)b.setAttribute('aria-pressed',String(!!is(b.dataset.id)));$('#about').textContent=HOWS.find(h=>h[0]==st.how)[2]}
-function unfold(on){if(on&&!open()){const E=E1()||st.armed&&st.armed.e&&ENDS[st.armed.e];if(E)fam=E.family}document.body.classList.toggle('choosing',on);panel.inert=!on;hub.setAttribute('aria-expanded',String(on));hub.setAttribute('aria-label',on?'Close':'Controls');catalogue();if(!on){if(panel.contains(document.activeElement))hub.focus()}else{st.calmT=Math.min(st.calmT,8);barT=-1}}
-hub.onclick=()=>unfold(!open());
-function say(a,b=''){$('#say b').textContent=a;$('#say span').textContent=b;sayT=a||b?5.5:0}
-function wake(){awake=4}
+function gentle(){st.gentle=!st.gentle;menu();say('Gentle '+(st.gentle?'on':'off'))}
+function place(l,r,gap){const n=l.length,d=Math.min(gap,(PI/2-.02)/Math.max(1,n-1));l.forEach((q,i)=>{const t=PI/4+d*((n-1)/2-i);q.style.setProperty('--x',(Math.cos(t)*r).toFixed(1)+'px');q.style.setProperty('--y',(-Math.sin(t)*r).toFixed(1)+'px')})}
+let R2=280;
+function show(v){const had=items.find(b=>b==document.activeElement&&b.ring!='in');view=v;for(const b of items)if(b.ring!='in')b.hidden=b.ring!=v;place(ringOf(v),R2,.34);
+  for(const[b,on]of[[bKinds,!['ways','more'].includes(v)],[bWays,v=='ways'],[bMore,v=='more']])b.setAttribute('aria-expanded',String(on));if(had&&open())ringOf(v)[0].focus();rim(null)}
+function lay(){const s=Math.min(1,(Math.min(innerWidth,innerHeight)-50)/330),r1=116;R2=Math.max(222,280*s);RT=(r1+R2)/2;place(ringOf('in'),r1,9);show(view);
+  const w=R2+88,c=40,Y=w-40,A=(r,a)=>`${c+Math.cos(a)*r} ${Y-Math.sin(a)*r}`,arc=(r,a,b)=>`M${A(r,a)}A${r} ${r} 0 0 1 ${A(r,b)}`;back0.setAttribute('viewBox',`0 0 ${w} ${w}`);back0.style.width=back0.style.height=w+'px';
+  back0.innerHTML=`<circle id="disc" cx="${c}" cy="${Y}" r="${R2+47}" fill="#0b0d13" fill-opacity=".68"/><path id="arc" d="${arc(RT,PI/2-.04,.04)}" fill="none" stroke="#fff" stroke-opacity="0" stroke-width="30"/><path d="${arc(RT,PI/2-.04,.04)}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" pointer-events="none"/><path id="gone" fill="none" stroke="#ffc27a" stroke-width="3" stroke-linecap="round" pointer-events="none"/><circle id="knob" style="opacity:0" r="7" fill="#ffc27a" pointer-events="none"/><path id="edge" d="${arc(R2+28,PI/2+.06,-.06)}" fill="none"/><text id="rim" pointer-events="none"><textPath href="#edge" startOffset="50%"></textPath></text>`;
+  back0.A=A;back0.arc=arc;const h=$('#arc'),mv=e=>{const b=hub.getBoundingClientRect(),a=Math.atan2(b.top+26-e.clientY,e.clientX-b.left-26);to(sat((PI/2-.04-a)/(PI/2-.08))*span())};
+  h.onpointerdown=e=>{if(!st.e)return;h.setPointerCapture(e.pointerId);mv(e)};h.onpointermove=e=>{if(h.hasPointerCapture(e.pointerId))mv(e)};barT=-1;rim(null)}
 const clock=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-function menu(){const run=st.mode=='run';for(const b of[bStop,bPrev,bNxt])b.disabled=!run;face(bStop,st.frozen?'run':'stop',st.frozen?'Let time run':'Stop time');bBack.disabled=!st.e||st.mode=='rewind';face(bBack,waits()?'lamp':'back',waits()?'Bring back the lights':'Rewind');bSlow.innerHTML=`<i>${{.125:'⅛',.25:'¼',.5:'½',1:'1',2:'2'}[st.speed]}×</i>`;bSlow.setAttribute('aria-label','Speed: '+st.speed+' times');bSlow.title='Speed';
-  face(bCam,'cam',cam.own?'Guided camera: off':'Guided camera: on',!cam.own);face(bSnd,audio.muted?'mute':'snd',audio.muted?'Sound: off':'Sound: on',!audio.muted);face(bGen,'gentle',st.gentle?'Gentle: on. Flashes and shaking are held down':'Gentle: off',st.gentle);line.disabled=!st.e||st.mode=='rewind';
-  $('#now').textContent=st.pend?st.pend.F.name+', one moment':st.want?'Undoing this one first':st.e?st.F.name:st.armed?(st.armed.pair?st.armed.pair.name:ENDS[st.armed.e].name):'The city, as it is';document.body.classList.toggle('waiting',!!st.pend);catalogue()}
+// the edge of the fan says what is under the hand, and otherwise what is happening
+function rim(b){if(b!==undefined)under=b;const t=$('#rim textPath');if(!t)return;const x=under?under.getAttribute('aria-label'):st.pend?st.pend.F.name+', one moment':st.want?'Undoing this one first':st.e?st.F.name+'  '+clock(st.T):st.armed?(st.armed.pair?st.armed.pair.name:ENDS[st.armed.e].name):'The city, as it is';if(t.textContent!=x)t.textContent=x}
+function unfold(on){if(on&&!open()){if(st.how=='pair')show('pairs');else show('kinds')}document.body.classList.toggle('choosing',on);if(!on&&fan.contains(document.activeElement))hub.focus();fan.inert=!on;hub.setAttribute('aria-expanded',String(on));hub.setAttribute('aria-label',on?'Close':'Controls');rim(null);if(on){st.calmT=Math.min(st.calmT,8);barT=-1}}
+hub.onclick=e=>{unfold(!open());if(e.detail)hub.blur()};addEventListener('resize',lay);
+function nudge(){awake=4;hub.animate&&hub.animate([{},{boxShadow:'inset 0 0 0 3px #ffc27a'},{}],700)}
+// arrows walk round a ring
+fan.addEventListener('keydown',e=>{const b=document.activeElement,d=/^Arrow(Right|Down)$/.test(e.key)?1:/^Arrow(Left|Up)$/.test(e.key)?-1:0;if(!d||!b||!b.ring)return;e.preventDefault();e.stopPropagation();const l=ringOf(b.ring).filter(x=>!x.disabled),i=l.indexOf(b);l[(i+d+l.length)%l.length].focus()});
+// a finger has nothing to hover with: it can slide round, read the names off the edge, and let go on the one it wants
+let slide=null;const beneath=e=>{const b=document.elementFromPoint(e.clientX,e.clientY),q=b&&b.closest('#fan button');return q&&!q.disabled?q:null},lit=b=>{for(const q of items)q.classList.toggle('under',q==b);rim(b)};
+fan.addEventListener('pointerdown',e=>{if(e.pointerType!='touch'||!e.target.closest('button'))return;slide={from:beneath(e),id:e.pointerId,moved:false};lit(slide.from)});
+fan.addEventListener('pointermove',e=>{if(!slide||e.pointerId!=slide.id)return;const b=beneath(e);if(b!=slide.from)slide.moved=true;lit(b)});
+fan.addEventListener('pointerup',e=>{if(!slide||e.pointerId!=slide.id)return;const s=slide,b=beneath(e);slide=null;lit(null);if(s.moved){swallow=performance.now();if(b)b.click()}});
+fan.addEventListener('pointercancel',()=>{slide=null;lit(null)});let swallow=-1e9;
+fan.addEventListener('click',e=>{if(e.isTrusted&&performance.now()-swallow<400){e.stopPropagation();e.preventDefault()}},true);
+function say(a,b=''){$('#say b').textContent=a;$('#say span').textContent=b}
+function wake(){awake=4}
+function menu(){const run=st.mode=='run',cur=st.want||st.armed||st.pend&&st.pend.x||(st.e?st.x:null);for(const b of[bStop,bPrev,bNxt])b.disabled=!run;face(bStop,st.frozen?'run':'stop',st.frozen?'Let time run':'Stop time');bBack.disabled=!st.e||st.mode=='rewind';face(bBack,waits()?'lamp':'back',waits()?'Bring back the lights':'Rewind');bSlow.innerHTML=`<i>${{.125:'⅛',.25:'¼',.5:'½',1:'1',2:'2'}[st.speed]}×</i>`;bSlow.setAttribute('aria-label','Speed: '+st.speed+' times');
+  face(bCam,'cam',cam.own?'Guided camera: off':'Guided camera: on',!cam.own);face(bSnd,audio.muted?'mute':'snd',audio.muted?'Sound: off':'Sound: on',!audio.muted);face(bGen,'gentle',st.gentle?'Gentle: flashes and shaking held down':'Gentle: off',st.gentle);line.disabled=!st.e||st.mode=='rewind';
+  for(const b of items){const r=b.ring,id=b.dataset.id;if(r=='ways')b.setAttribute('aria-pressed',String(id==st.how));else if(r=='pairs')b.setAttribute('aria-pressed',String(!!(cur&&cur.pair&&cur.pair.id==id)));else if(BY[ENDS[+id]?.key]&&r!='in'&&r!='more'&&r!='kinds')b.setAttribute('aria-pressed',String(!!(cur&&!cur.pair&&String(cur.e)==id)));else if(r=='kinds')b.setAttribute('aria-pressed',String(!!cur&&(cur.pair?id=='pairs':ENDS[cur.e].family==id)))}
+  const c=document.body.classList;c.toggle('waiting',!!st.pend);c.toggle('aim',!!st.armed&&st.how=='touch');rim()}
 let barT=-1;
-function chrome(dt){awake-=dt;sayT-=dt;const b=document.body.classList,op=open();b.toggle('idle',st.started&&awake<0&&!op);b.toggle('saying',st.started&&sayT>0);
-  if(op&&Math.abs(barT-st.T)>.02||barT<0){barT=st.T;line.max=span();if(document.activeElement!=line||!st.frozen||st.mode!='run')line.value=st.T;line.style.setProperty('--k',(st.e?sat(st.T/span())*100:0)+'%');line.setAttribute('aria-valuetext',clock(st.T)+' of '+clock(span()));$('#at').textContent=st.e?clock(st.T):''}
-  if(press&&!press.drag&&!press.pan&&st.mode=='alive'&&!st.pend&&(st.armed||st.how=='endless')){const k=sat((performance.now()-press.t)/2400),r=24+70*k;ring.style.cssText=`opacity:${performance.now()-press.t>160?.9:0};left:${press.x}px;top:${press.y}px;width:${r}px;height:${r}px`}}
+function chrome(dt){awake-=dt;const op=open();document.body.classList.toggle('idle',st.started&&awake<0&&!op);
+  if(op&&Math.abs(barT-st.T)>.02||barT<0){barT=st.T;const k=st.e?sat(st.T/span()):0,a=PI/2-.04-k*(PI/2-.08);$('#knob').setAttribute('transform',`translate(${back0.A(RT,a)})`);$('#knob').style.opacity=st.e?1:.25;$('#gone').setAttribute('d',k>.004?back0.arc(RT,PI/2-.04,a):'');line.max=span();if(document.activeElement!=line||!st.frozen||st.mode!='run')line.value=st.T;line.setAttribute('aria-valuetext',clock(st.T)+' of '+clock(span()));rim()}
+  if(press&&!press.drag&&!press.pan&&st.mode=='alive'&&!st.pend&&!op&&(st.armed||st.how=='endless')){const k=sat((performance.now()-press.t)/2400),r=24+70*k;ring.style.cssText=`opacity:${performance.now()-press.t>160?.9:0};left:${press.x}px;top:${press.y}px;width:${r}px;height:${r}px`}}
 line.addEventListener('input',()=>to(+line.value));$('#go').onclick=begin;
 let manual=false;
 // for tests, and for whoever is keeping this in a building of their own: put the night at an exact moment and draw it once
-window.night={go(){fade=1;requestAnimationFrame(frame)},get state(){return st},get cam(){return cam},get city(){return city},ENDS,BY,PAIRS,FAMILIES,G,KITS,audio,VOICES,SHOTS,RECORDED:Object.keys(SND),drawShot,fates:(e,ep=HOME,S=1,way=0)=>{const x=pick(e),p=x.pair;return fates(city,p?BY[p.a].id:x.e,ep,S,p?{E:BY[p.b],at:p.at,name:p.name,eye:p.eye}:null,way)},moment,stand,land,ghosts:()=>MESH,strike,rewind,advance,arm,camera,setHow,catalogue,
+window.night={go(){fade=1;requestAnimationFrame(frame)},get state(){return st},get cam(){return cam},get city(){return city},ENDS,BY,PAIRS,FAMILIES,G,KITS,audio,VOICES,SHOTS,RECORDED:Object.keys(SND),drawShot,fates:(e,ep=HOME,S=1,way=0)=>{const x=pick(e),p=x.pair;return fates(city,p?BY[p.a].id:x.e,ep,S,p?{E:BY[p.b],at:p.at,name:p.name,eye:p.eye}:null,way)},moment,stand,land,ghosts:()=>MESH,strike,rewind,advance,arm,camera,setHow,show,
   // drive() hands the clock to somebody else; done() gives everything back
   drive(dt,now,W,H){manual=true;cancelAnimationFrame(raf);return turnOf(dt,now,W,H)},begin,done(){manual=true;cancelAnimationFrame(raf);audio.end();const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()},
   shot({e=0,T=0,ep=HOME,S=1,C=40,eye,look,ct,a=0,w=640,h=400,rew=0,way=0,gentle=false}={}){manual=true;document.body.classList.add('on');canvas.width=w;canvas.height=h;sizeGL(w,h);
@@ -174,7 +200,7 @@ function fail(e){console.error(e);document.body.classList.add('sorry')}
   st.order=deal();const q=/[?&]e=([\w]+)/.exec(Q0);
   if(!okGL){document.body.classList.add('sorry');return}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!manual)location.reload()});
-  const go=async()=>{try{await wakeBeings();city=buildCity();initGL(city);panel.inert=true;menu();if(q&&BY[q[1]]){st.order.splice(st.order.indexOf(BY[q[1]].id),1);st.order.unshift(BY[q[1]].id)}if(/[?&]still/.test(Q0))document.body.classList.add('ready');else prime()}catch(e){fail(e)}};
+  const go=async()=>{try{await wakeBeings();city=buildCity();initGL(city);fan.inert=true;lay();menu();if(q&&BY[q[1]]){st.order.splice(st.order.indexOf(BY[q[1]].id),1);st.order.unshift(BY[q[1]].id)}if(/[?&]still/.test(Q0))document.body.classList.add('ready');else prime()}catch(e){fail(e)}};
   // let the page show that it is working before the heavy part begins
   if(/[?&]still/.test(Q0))go();else setTimeout(go,60);
 })();

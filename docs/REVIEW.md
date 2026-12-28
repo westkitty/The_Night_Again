@@ -47,6 +47,7 @@ Each began with looking at a render, and ended with another of the same moments.
 | 8 | Three of the Green Silence's cameras were inside leaves | New places to stand | Accepted |
 | 9 | The Long Wind's second wall was white; the mountain's ash shot was an empty frame; one pair was over-bright | Eye closes for the wall; cut to the ash from above; pairs may set their own exposure | Accepted |
 | 10 | In a short window the last row of buttons fell onto the corner button, and the test had not noticed | New layout for short and small windows; the test looks for it now | Accepted at five window sizes |
+| 11 | The catalogue was a panel, and captions lay over the picture. The owner wanted neither | Both gone. Everything is in the radial menu, never more than nine to a ring, with names on its edge | Asked for by the owner |
 
 ## Unresolved
 

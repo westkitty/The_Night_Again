@@ -1,6 +1,6 @@
 // TORNADO. a mile of sky comes down to look
 const TV=72,torW=c=>{const t=(2350-c.ep[1])/TV;return c.ep[0]-1250*Math.sin(t*.105+c.ep[0]*.001)},torAt=(c,t)=>[c.d.w+1250*Math.sin(t*.105+c.ep[0]*.001),2350-TV*t];
-ending('tornado',{name:'Tornado',family:'air',D:68,still:9,beats:[0,6,30,62],mech:[1,2,5],line:'A mile of sky comes down to look.',ask:'Which streets it takes',pad:650,eye:4.6,
+ending('tornado',{icon:'M3 4h16M5 8h12M8 12h8M10 16h4M11 19h1',name:'Tornado',family:'air',D:68,still:9,beats:[0,6,30,62],mech:[1,2,5],line:'A mile of sky comes down to look.',ask:'Which streets it takes',pad:650,eye:4.6,
   defs:{DUSTK:.5,RUBK:.35,GLASSBLOW:1,SKYSTEPS:12,FLAMES:.6,SMOKE:.6,CARDUST:1},
   setup(c){c.d={w:torW(c)};const path=[];for(let t=0;t<72;t+=.2)path.push(torAt(c,t));return{w:c.d.w,path}},
   fate(f,b,r,c){const Rk=330+110*c.S,path=c.d.path,H=b.H;let best=1e9,bt=0;for(let i=Math.max(0,Math.floor((2350-b.z-950)/14.4)),i1=Math.min(path.length,Math.ceil((2350-b.z+950)/14.4));i<i1;i++){const t=i*.2,p=path[i],u=p[0]-b.x,w=p[1]-b.z,q=Math.sqrt(u*u+w*w);if(q<best){best=q;bt=t}if(q<Rk&&f.tc==INF)f.tc=t+r[2]*1.2;if(q<680&&f.tp==INF)f.tp=t+r[0]*2;if(q<650&&f.arr==INF)f.arr=t}

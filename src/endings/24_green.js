@@ -1,5 +1,5 @@
 // THE GREEN SILENCE. not years. one night, and it does not need us gone first
-ending('green',{name:'The Green Silence',family:'life',D:72,still:16,beats:[0,4,40,62],mech:[15,1,8],line:'Not centuries. One night. It does not wait for anyone to leave.',ask:'Where the first root breaks the street',trees:1,eye:4.6,moon:.62,pad:420,gone:[.62,.06],
+ending('green',{icon:'M11 20v-8M6 12a4 4 0 0 1 1-7 4.500 4.500 0 0 1 8 0 4 4 0 0 1 1 7zM11 16l3-2',name:'The Green Silence',family:'life',D:72,still:16,beats:[0,4,40,62],mech:[15,1,8],line:'Not centuries. One night. It does not wait for anyone to leave.',ask:'Where the first root breaks the street',trees:1,eye:4.6,moon:.62,pad:420,gone:[.62,.06],
   defs:{DUSTK:.16,HEATK:0,RUBK:.5,GDUST:0,TREEFALL:0,CARCRUSH:0,FLAMES:0,SMOKE:0,KSPREAD:.12,FARPOWK:.6,FARPOW:22,RUBTINT:'vec3(.52,.60,.42)'},
   setup(c){const R=c.R,g=[];const ok=(x,z,d)=>z<coast(x)-90&&g.every(q=>Math.hypot(q.x-x,q.z-z)>d)&&Math.abs(x-riverX(z))>90;let n=0;const add=(x,z,H,t)=>g.push({x,z,H,t,r:R(),a:R()*6.283,s:R()});add(...c.ep,430,5);
     while(g.length<17&&n++<900){const x=(R()+R()-1)*1750,z=(R()+R()-1)*1400-40;if(Math.abs(x)<34)continue;if(ok(x,z,290))add(x,z,210+R()*250,7+Math.hypot(x-c.ep[0],z-c.ep[1])/62+R()*3)}return{g}},

@@ -1,6 +1,6 @@
 // THE WEIGHT OF NOTHING. for forty seconds the ground lets go
 const UP=46.5;
-ending('weight',{name:'The Weight of Nothing',family:'space',D:66,beats:[0,5,38,UP],mech:[8,1],line:'For forty seconds, the ground lets go.',ask:'Where the ground lets go first',eye:6.4,moon:.75,pad:900,gone:[-1,-2],
+ending('weight',{icon:'M4 14h5v5H4zM12 10h5v5h-5zM5 5h4v4H5zM14.5 7V2M12.500 4l2-2 2 2',name:'The Weight of Nothing',family:'space',D:66,beats:[0,5,38,UP],mech:[8,1],line:'For forty seconds, the ground lets go.',ask:'Where the ground lets go first',eye:6.4,moon:.75,pad:900,gone:[-1,-2],
   defs:{DUSTK:.6,RUBK:.9,GDUST:1,CARCRUSH:0,CARPET:1,KEEPS:0,FLAMES:.15,TREEFALL:0,KSPREAD:.75,SMOKE:.3},
   fate(f,b,r,c){const[l]=c.rad(b);const a=5+l/118;f.arr=a;f.tp=l<2300*c.S?UP+2.6+r[0]*3.5:INF;if(b.g>30&&l>1700)return;const p=(b.H<40?.80:.62)*(l<1500*c.S?1:ss(2600*c.S,1300*c.S,l));
     if(r[1]<p&&a<40){f.m=8;f.tc=a+r[2]*7;f.k=[(7+19*r[3])*(b.H>90?.55:1),(110+520*r[4]*r[4]+(b.H<40?130:0))*(1-.35*l/2600),UP+.9*r[0],(r[2]-.5)*90]}if(b.kind==1){f.m=8;f.tc=17;f.k=[4.2,150,UP+.4,0]}if(b.kind>1){f.m=b.kind==3||b.kind==4||b.mark=='bank'?0:8;if(b.kind==2&&b.z>1500)f.m=0}},

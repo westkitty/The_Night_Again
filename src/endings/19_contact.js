@@ -1,6 +1,6 @@
 // FIRST CONTACT. nine of them, and they are very careful
 const CR=9;
-ending('contact',{name:'First Contact',family:'visitors',D:80,beats:[0,6,42,64],mech:[8],line:'They take one of everything, carefully, and go.',ask:'What they look at first',actors:1,eye:6.4,moon:.36,pad:520,gone:[-1,-2],
+ending('contact',{icon:'M8 6l1.500-3h3L14 6M4 6h14M8 9L5 19M14 9l3 10',name:'First Contact',family:'visitors',D:80,beats:[0,6,42,64],mech:[8],line:'They take one of everything, carefully, and go.',ask:'What they look at first',actors:1,eye:6.4,moon:.36,pad:520,gone:[-1,-2],
   defs:{DUSTK:.10,RUBK:0,GDUST:0,CARCRUSH:0,CARPET:0,KEEPS:0,FLAMES:0,HEATK:0,SMOKE:0,TREEFALL:0,HOLD:1,KSPREAD:0,BEAMS:1},
   setup(c){const R=c.R,q=[],used=new Set();const pickB=(x,z,f)=>{let best=null,k=1e9;for(const b of c.city.B){if(b.g>20||used.has(b.id)||!f(b))continue;const l=Math.hypot(b.x-x,b.z-z);if(l<k){k=l;best=b}}if(best)used.add(best.id);return best};
     // one of each: a tower, a house, a warehouse, a bridge, a clock ...

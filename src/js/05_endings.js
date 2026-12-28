@@ -5,7 +5,7 @@ const FAMILIES=[['earth','Earth'],['water','Water'],['air','Atmosphere'],['time'
 // name, family, line (one sentence for the catalogue), D (seconds until it is over), still (how long the quiet after it is kept),
 // beats [first sign, strike, height, aftermath], ask (what a touch decides), mech (ways a building may go: see pose.glsl),
 // defs (switches for the shared shaders), place(ep), setup(c), fate(f,b,r,c), block(o,x,z,c), light(s,T,c), nums(x,T,c),
-// shots [{t,f(T,c,u)}], shake(T,eye,c), sound {..}, hit(audio,x,c), eye (how far the eye opens), moon (how strong the moon is left)
+// icon (a line drawing, 22 by 22, for the ring in the corner), shots [{t,f(T,c,u)}], shake(T,eye,c), sound {..}, hit(audio,x,c), eye (how far the eye opens), moon (how strong the moon is left)
 function ending(key,o){const E=Object.assign({key,still:12,eye:6,moon:.17,gone:[.40,.02],mech:[],defs:{},shots:[],pad:260,sound:{},water:0,beats:[0,2,20,40]},o);E.id=ENDS.length;E.t={D:E.D,still:E.still};ENDS.push(E);BY[key]=E;return E}
 // two endings in one night. the first to reach a thing decides what becomes of it, and it is decided once
 const PAIRS=[];

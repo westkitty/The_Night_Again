@@ -1,5 +1,5 @@
 // THE GROUND OPENS. one street, then the next
-ending('sink',{name:'The Ground Opens',family:'earth',D:58,still:11,beats:[0,3,28,48],mech:[6],line:'One street is missing. Then the one beside it.',ask:'Which street goes first',gone:[.95,.35],moon:.24,eye:6,
+ending('sink',{icon:'M2 6h5l1 5 2 7M20 6h-5l-1 5-2 7M7 6l1-3M15 6l-1-3',name:'The Ground Opens',family:'earth',D:58,still:11,beats:[0,3,28,48],mech:[6],line:'One street is missing. Then the one beside it.',ask:'Which street goes first',gone:[.95,.35],moon:.24,eye:6,
   defs:{CARPET:0,DUSTK:.45,RUBK:0,CARCRUSH:0,GDUST:1},
   setup(c){const t=(i,j)=>{const x=(i+.5)*PX,z=(j+.5)*PZ,d=Math.hypot(x-c.ep[0],z-c.ep[1])*(.72+.56*vnoise(i*.45+9,j*.45+9))+vnoise(i*1.7,j*1.7)*130;return 2.5+50*Math.pow(d/(3500*(.75+.25*c.S)),.8)};return{t}},
   fate(f,b,r,c){const[l,dx,dz]=c.rad(b);f.tc=c.d.t(b.i,b.j);f.m=6;f.tp=f.tc-.4-r[0]*2.5;f.d=V2(-dx+(r[1]-.5)*1.4,-dz+(r[2]-.5)*1.4);f.arr=f.tc},

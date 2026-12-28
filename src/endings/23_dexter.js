@@ -1,7 +1,7 @@
 // THE FURIOUS STINKWEASEL. Dexter, who is old, and has somewhere to sit. he means nothing by it.
 // whatever he sits on gets up again when he does. that is the one rule of this ending
 const DT={on:4,here:34,sit:39,sat:41.5,up:65,off:68,gone:98},dexSit=T=>ss(DT.sit,DT.sat,T)*(1-ss(DT.up,DT.up+2.6,T));
-ending('dexter',{name:'The Furious Stinkweasel',family:'giants',D:100,still:16,beats:[0,DT.on,DT.sit,DT.gone-4],mech:[1,2,11],line:'Dexter is old, and would like to sit down.',ask:'Where he sits',actors:1,eye:5.6,moon:.42,pad:320,gone:[.3,.02],
+ending('dexter',{icon:'M7 6C4 6 3 10 3 14c2 0 3-2 4-4M15 6c3 0 4 4 4 8-2 0-3-2-4-4M7 6c2-2 6-2 8 0v5c0 5-2 8-4 8s-4-3-4-8zM9 10v.5M13 10v.5M11 14v1',name:'The Furious Stinkweasel',family:'giants',D:100,still:16,beats:[0,DT.on,DT.sit,DT.gone-4],mech:[1,2,11],line:'Dexter is old, and would like to sit down.',ask:'Where he sits',actors:1,eye:5.6,moon:.42,pad:320,gone:[.3,.02],
   defs:{DUSTK:.55,RUBK:.8,SMOKE:.2,FLAMES:.2,HEATK:.35,GDUST:1,TREEFALL:0,CARDUST:0},
   // not on the tall one. somebody is still up, in there
   place:ep=>{let x=Math.max(-520,Math.min(760,ep[0]-90)),z=Math.max(-420,Math.min(760,ep[1]));const dx=x-HERO.x,dz=z-HERO.z,l=Math.hypot(dx,dz);if(l<235){const k=235/(l||1);x=HERO.x+(l?dx:1)*k;z=HERO.z+dz*k}return[x,z]},

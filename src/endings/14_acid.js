@@ -1,5 +1,5 @@
 // THE RAIN THAT EATS. it falls like any other rain
-ending('acid',{name:'The Rain That Eats',family:'water',D:74,beats:[0,6,40,62],mech:[13,1],line:'It falls like any other rain.',ask:'Where the first drops land',eye:5.6,moon:.40,pad:120,gone:[.5,.08],
+ending('acid',{icon:'M6 10a4 4 0 0 1 1-7 5 5 0 0 1 9 1 3 3 0 0 1 0 6zM7 14v2M11 13v6M15 14v3',name:'The Rain That Eats',family:'water',D:74,beats:[0,6,40,62],mech:[13,1],line:'It falls like any other rain.',ask:'Where the first drops land',eye:5.6,moon:.40,pad:120,gone:[.5,.08],
   defs:{DUSTK:.06,RUBK:.35,DEBRISK:.25,GDUST:0,FLAMES:0,HEATK:0,SMOKE:0,CARCRUSH:0,TREEFALL:0,KEEPS:0,RUBTINT:'vec3(.62,.66,.46)'},
   fate(f,b,r,c){const[l]=c.rad(b);f.arr=5+l/150;f.tp=f.arr+3+r[0]*15;f.m=13;f.tc=f.arr+2+r[2]*9;f.k=[15+r[1]*13,r[3]<.42*(.6+.4*c.S)?f.arr+36+r[4]*14:1e5,0,0];if(b.H<17&&r[3]<.5){f.k[1]=f.arr+26+r[4]*14}
     if(b.kind==1){f.k=[34,1e5,0,0];f.tc=f.arr+8}if(b.kind==4||b.mark=='bank'||b.mark=='span'){f.m=0}},
