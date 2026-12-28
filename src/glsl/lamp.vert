@@ -5,15 +5,18 @@ layout(location=0) in vec4 aA;layout(location=1) in vec4 aB;uniform mat4 uVP;uni
 void main(){
   vec3 p=aA.xyz;float k=aA.w,sz=1.6;vec3 c=vec3(0.);
   if(k<.5){ // lamp
-    vec4 B=blk(p.xz);if(uE>0&&p.z>coast(p.x)-10.)B=vec4(uE==3?9.+length(p.xz-uEp)/520.:uE==2?9.+(coast(p.x)+2400.-p.z)/150.:uE==9?27.+p.z*.002:uE==8?4.:14.);float pw=power(B.y,h2(p.xz));if(uT>B.x+1.)pw=0.;if(uE==2&&waterH(p.xz)>p.y)pw=0.;
-    c=mix(vec3(1.,.55,.2),vec3(1.,.86,.68),step(.42,h2(floor(p.xz/vec2(720.,588.))+3.)))*3.4*pw;p.y+=quakeY(p.xz);sz=.5;c*=1.5;
+    vec4 B=blk(p.xz);if(ENDED>0&&p.z>coast(p.x)-10.){float at=14.;
+    //#hook shore
+    B=vec4(at);}float pw=power(B.y,h2(p.xz));if(uT>B.x+1.)pw=0.;if(waterH(p.xz)>p.y+baseY(p.xz)&&p.z<coast(p.x))pw=0.;
+    c=mix(vec3(1.,.55,.2),vec3(1.,.86,.68),step(.42,h2(floor(p.xz/vec2(720.,588.))+3.)))*3.4*pw;p.y+=shiftY(p.xz)+hill(p.xz);sz=.5;c*=1.5;
   }else if(k<1.5){ // beacon: aB=(tp id fetch) building id, phase
-    ivec2 tx=ivec2(int(aB.x)&127,int(aB.x)>>7);float tp=1e6,tc=1e6;if(uE>0){tp=texelFetch(uFb,tx,0).x;tc=texelFetch(uFa,tx,0).x;}
-    c=vec3(1.,.06,.03)*9.*power(tp,aB.x)*step(uT,tc)*(.25+.75*ss(.3,.9,sin(uC*2.1+aB.y)));sz=2.2;
+    ivec2 tx=ivec2(int(aB.x)&127,int(aB.x)>>7);float tp=1e6,tc=1e6;if(ENDED>0){tp=texelFetch(uFb,tx,0).x;tc=texelFetch(uFa,tx,0).x;}
+    c=vec3(1.,.06,.03)*9.*power(tp,aB.x)*step(uT,tc)*(.25+.75*ss(.3,.9,sin(uC*2.1+aB.y)));sz=2.2;p.y+=hill(p.xz);
   }else if(k<2.5){ // aircraft
     float s=mod(aB.x+uC*aB.y,16000.)-8000.;p=vec3(p.x+s*aB.z,p.y,p.z+s*aB.w);
     float st=step(.93,fract(uC*.9+aB.x));c=vec3(1.,.9,.8)*(3.+30.*st);sz=2.;
-    if(uE==3&&uT>9.&&length(p.xz-uEp)<(uT-9.)*520.)c=vec3(0.);
+    //#hook plane
+
   }else{ // car: aB=(speed, start, line, axis+dir)
     vec2 dv;float on,dead;p=carAt(aB,dv,on,dead);p.y+=.72;vec2 v=normalize(uCam.xz-p.xz);float f=dot(dv,v);
     vec2 sd=vec2(-dv.y,dv.x)*(fract(aB.y)<.5?.62:-.62);p.xz+=sd+dv*(f>0.?2.25:-2.2);p.y+=streetY(p.xz);

@@ -3,9 +3,11 @@ layout(location=0) in vec3 aQ;layout(location=1) in vec4 i0;uniform mat4 uVP;uni
 void main(){
   float k=float(gl_InstanceID),h=i0.w;vec3 r=h3(k+.5);vec2 b=i0.xy;float g;
   vec4 B=blk(b);
-  if(i0.z<.5){g=1.;if(uE==8)g=1.+.5*ss(5.,50.,uT);else if(uE>0&&uE!=7&&uE!=9)g=1.-ss(0.,1.,uT-B.x);}
-  else g=uE==8?ss(6.+34.*r.x,30.+34.*r.x,uT):0.;
-  h*=g;float c=aQ.z;vec3 q=h3(k*7.+c);float y=baseY(b);
+  if(i0.z<.5){g=1.;if(TREEFALL>0)g=1.-ss(0.,1.,uT-B.x);}
+  else g=0.;
+  //#hook treegrow
+
+  h*=g;float c=aQ.z;vec3 q=h3(k*7.+c);float y=baseY(b)+restY(b);
   vec3 ctr=vec3((q.x-.5)*.42,.42+.13*c,(q.z-.5)*.42)*h;
   float an=q.y*3.14+c*1.1,s=h*(.5-.045*c);
   if(c>4.5){ctr=vec3(0.,.22*h,0.);s=h*.23;an=atan(uCam.x-b.x,uCam.z-b.y);}

@@ -2,39 +2,53 @@
 
 **[Open it](https://westkitty.github.io/The_Night_Again/)**
 
-One city, one night, nine endings, drawn live in the browser. A disaster takes the city apart completely. Then time runs backward and it is whole again.
+One city, one night, twenty-four endings, drawn live in the browser. Something takes the city apart. Then time runs backward and it is whole again.
 
-Sound on, full screen, and give it time. Left alone, it plays through all nine and stops at the last.
+Sound on, full screen, and give it time. Left alone, it goes round by itself, and every ending comes once before any comes twice.
+
+![The Furious Stinkweasel](docs/evidence/23_dexter.jpg)
 
 ## The endings
 
-1. **Earthquake**
-2. **The Sea**
-3. **Impact**
-4. **Firestorm**
-5. **Tornado**
-6. **The Ground Opens**
-7. **Deep Freeze**
-8. **Abandonment**: nothing strikes, and a thousand years pass in a minute
-9. **Blackout**: a solar storm. Nothing is destroyed. It is the only one that waits for you to bring the lights back
+| | |
+| --- | --- |
+| **Earth** | Earthquake, The Ground Opens, The Mountain Wakes, The Hills Come Down |
+| **Water** | The Sea, The Reservoir, The Rain That Eats |
+| **Atmosphere** | Firestorm, Tornado, Deep Freeze, The Long Wind, The Lightning Age |
+| **Time** | Abandonment, Blackout |
+| **Space** | Impact, The Sky Breaks, The Weight of Nothing, The Hollow |
+| **Visitors** | First Contact, Occupation, The Visitors Below |
+| **Giants** | Leviathan, The Furious Stinkweasel |
+| **Life** | The Green Silence |
 
-One window stays lit through all of them.
+There are also eight nights with two endings in them. [The full catalogue](docs/ENDINGS.md) is made from the same register the work runs on, and [every ending has a strip of pictures](docs/evidence).
+
+The Furious Stinkweasel is Dexter, who is old, and would like to sit down. Whatever he sits on gets up again when he does.
+
+One window stays lit.
+
+## Five ways to spend the night
+
+- **The Endless Night**: it goes round by itself. Touch the city to begin the next ending there.
+- **Witness**: choose an ending and see it as it was composed.
+- **Intervene**: choose an ending, then where it falls, and hold for how hard.
+- **Time Study**: stop, step and slow any moment, from an eighth speed to double.
+- **Compound Night**: two endings share one city. The first to reach a building decides what becomes of it.
 
 ## Controls
 
-- Click or tap the city to begin an ending there. Hold longer for a larger one.
-- The button at the bottom left unfolds everything else: the nine endings, an arc for moving through time, and stop, rewind, guided camera, sound and full screen.
-- Drag to turn the view. Scroll or pinch to move closer. Right-drag, Shift-drag or two fingers slide it sideways.
-- W A S D or the arrow keys fly, Q and E go down and up, Shift is faster.
-- The camera is yours from the first drag, and nothing done to time moves it. C, or the camera in the menu, gives it back to the guided flight. So does leaving it alone for a few minutes.
-- Click or press Space to stop time, and again to let it run. [ and ] step back and forward. R rewinds.
-- 1 to 9 choose an ending. F is full screen, M is sound.
+- The button at the bottom left unfolds everything: the five ways, the endings by kind, a line for moving through time, and step, speed, rewind, guided camera, sound, gentle and full screen.
+- Click or tap the city to begin an ending there. Hold longer for a larger one. Click again to stop time.
+- Drag to turn the view. Scroll or pinch to move closer. Right-drag, Shift-drag or two fingers slide it sideways. W A S D or the arrow keys fly, Q and E go down and up, Shift is faster.
+- The camera is yours from the first drag, and nothing done to time moves it. C gives it back.
+- Space stops time. , and . step one frame, [ and ] half a second, - and = change the speed, R rewinds.
+- Type an ending's number to choose it; two figures close together make one number. N is the next, P the one before. M is sound, G is gentle, F is full screen, Escape closes the panel.
 
-It contains bright flashes and the destruction of a city. Nobody is shown. It respects the system's reduced-motion setting with softer flashes, less shaking and a slower rewind.
+It contains bright flashes and the destruction of a city. Nobody is shown. **Gentle** holds down flashes and shaking, and is on from the start when the system asks for reduced motion.
 
 ## How the rewind works
 
-Nothing is simulated step by step. When an ending begins, each building is given its fate: when it falls, how, and which way. After that, every fragment, flame and wave is worked out directly from the time on the clock, so running the clock backward undoes everything exactly. `tests/check_browser.js` checks that the pictures match pixel for pixel. (While it plays, dust and cloud are also smoothed from one frame to the next. That check turns the smoothing off.)
+Nothing is simulated step by step. When an ending begins, each building is given its fate: when it goes, how, and which way. Every footstep a creature will take is laid down at the same moment. After that, every fragment, flame and wave is worked out directly from the time on the clock, so running the clock backward undoes everything exactly. `tests/check_browser.js` checks that the pictures match pixel for pixel. (While it plays, dust and cloud are also smoothed from one frame to the next. That check turns the smoothing off.)
 
 The collapses are staged to look right. They are not engineering predictions.
 
@@ -44,24 +58,34 @@ The collapses are staged to look right. They are not engineering predictions.
 
 ## Building
 
-`src/` holds the page, scripts, shaders and recordings. This puts them together and writes `index.html`:
+`src/` holds the page, scripts, shaders, recordings and Dexter. Each ending is two files in `src/endings/`: what happens, and what it looks like. This puts everything together and writes `index.html` and the museum's copy of the engine:
 
 ```sh
-python3 src/build.py
+python3 src/build.py --catalogue
 ```
 
-Checks, the second of which needs Playwright:
+Checks. All but the first need Playwright; the slow ones can be shared out, as in `exact 1/4`:
 
 ```sh
 python3 -m unittest discover -s tests -v
-node tests/check_browser.js exact
-node tests/check_browser.js live
-node tests/check_browser.js hands
-node tests/check_browser.js phone
 ```
+
+```sh
+node tests/check_browser.js register
+```
+
+```sh
+node tests/check_browser.js exact 1/1
+```
+
+The others are `live`, `hands`, `phone`, `sound` and `hosted`; the top of `tests/check_browser.js` says what each is for. How it is made, and why, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What is still weak is in [docs/REVIEW.md](docs/REVIEW.md).
+
+## In the museum
+
+`museum/` holds a table-top city for the AetherVFX bay of Museum of Me, moved by this work's own engine. It is a proposal and is not installed: see [docs/MUSEUM.md](docs/MUSEUM.md).
 
 Pushing to the default branch deploys `index.html` to GitHub Pages.
 
 ## Credits
 
-Everything on screen is computed; there are no image or model files. The recordings are public domain or CC0, listed in [src/sound/SOURCES.md](src/sound/SOURCES.md). The rest of the sound is synthesized. Code is under the [MIT license](LICENSE).
+Everything on screen is computed, except Dexter, whose model is his owner's and is **not** covered by the MIT license. The recordings are public domain or CC0. The rest of the sound is synthesized, Dexter's included: it is not a recording of him. Everything is listed in [docs/PROVENANCE.md](docs/PROVENANCE.md). Code is under the [MIT license](LICENSE).

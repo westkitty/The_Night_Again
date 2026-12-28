@@ -6,6 +6,7 @@ permissions:
   contents: read
 
 jobs:
+  # nothing but Python: the page is what its source says it is, and it fetches nothing
   validate:
     runs-on: ubuntu-latest
     steps:
@@ -14,3 +15,24 @@ jobs:
           persist-credentials: false
       - name: Run validation tests
         run: python3 -m unittest discover -s tests -v
+
+  # a real browser without a graphics card. slow to draw, but exact
+  browser:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        check: ['register 1/1', 'sound', 'hosted', 'live 1/2', 'live 2/2', 'hands 1/1', 'phone 1/1', 'phone 1/1 - 360x640', 'phone 1/1 - 844x390', 'exact 1/8', 'exact 2/8', 'exact 3/8', 'exact 4/8', 'exact 5/8', 'exact 6/8', 'exact 7/8', 'exact 8/8']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the browser
+        run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Check
+        run: node tests/check_browser.js ${{ matrix.check }}

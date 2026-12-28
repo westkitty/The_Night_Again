@@ -8,21 +8,22 @@ void main(){
   ivec2 tx=ivec2(int(i0.z)&127,int(i0.z)>>7);vec4 A=texelFetch(uFa,tx,0),B=texelFetch(uFb,tx,0);
   float H=i0.w,t=uT-A.x-r.x*3.,s=.35+2.2*r2.x*r2.x*r2.x;vec3 p;mat3 R=mat3(1.);bool ok=A.y>.5&&t>0.;
   float y0=H*r.y;vec2 o=(r2.yz-.5)*iW;
-  if(uE==2&&k-floor(k/14.)*14.>.5)ok=false;
-  if(uE==5&&k-floor(k/3.)*3.<.5){ // riding the funnel
-    float a=uT-2.-r.x*20.,h=fract(r.y+a*.035)*900.,rd=(150.+h*.42+260.*r2.y*r2.y)*(.7+.3*uS),an=r.z*6.28+uT*(150./rd);
-    p=vec3(uTor.x+cos(an)*rd,h,uTor.z+sin(an)*rd);ok=a>0.&&uTor.z<1350.;s*=.8;R=rotAx(r-.5,uT*3.*r2.z);
-  }else{
+  if(DEBRISK<1.&&h1(k*.7+3.)>DEBRISK)ok=false;
+  bool own=false;
+  //#hook debris
+  if(!own){
     float an=r.z*6.283;vec3 v=vec3(cos(an),0.,sin(an))*(3.+16.*r2.z)+vec3(A.z,0.,A.w)*(A.y>1.5&&A.y<3.5?26.*r.x+(A.y>2.5?70.*B.z:0.):0.);v.y=9.*r2.y;
-    if(uE==6){y0=0.;}
-    float g=12.,tl=(v.y+sqrt(v.y*v.y+2.*g*y0))/g,u=min(t,tl);
+    float hb=hill(i0.xy);y0+=hb;
+    float g=12.,tl=(v.y+sqrt(v.y*v.y+2.*g*max(y0-hb,.1)))/g,u=min(t,tl);
     p=vec3(i0.x+o.x,y0,i0.y+o.y)+v*u;p.y-=.5*g*u*u;
-    if(u>=tl)p.y+=max(landY(p.xz),-200.);
-    if(uE==2){p.y=max(p.y,waterH(p.xz)-.3);p.xz+=vec2(A.z,A.w)*260.*(1.-exp(-t/11.))*r.x;p.y=max(baseY(p.xz),waterH(p.xz))+.2;}
-    if(uE==6)p.y-=min(6.*t*t,900.);
+    if(u>=tl)p.y=max(landY(p.xz),-200.);
+    //#hook debrisrest
+
     R=rotAx(r2-.5,r.x*9.*(u+.3));
   }
   p.y+=s*.25;vec3 q=aP*vec3(s*1.5,s*.5,s)*(.6+r2);vec3 w=p+R*q;
-  vW=w;vN=R*aN;vA=mix(vec3(.055,.050,.045),vec3(.17,.155,.135),r.y);if(uE==7)vA=vec3(.32,.39,.46);if(uE==2)vA*=.5;
+  vW=w;vN=R*aN;vA=mix(vec3(.055,.050,.045),vec3(.17,.155,.135),r.y);vA*=RUBTINT;
+  //#hook rubble
+
   gl_Position=ok&&distance(p,uCam)<2600.?uVP*vec4(w,1.):vec4(2.,2.,2.,1.);
 }

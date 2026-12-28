@@ -1,7 +1,7 @@
 //#include common
 //#include light
 //#include tear
-in vec3 vL,vN,vW,vV,vC;flat in vec3 vO,vH;flat in vec4 vI,vJ;flat in vec4 vF;flat in vec2 vB;flat in vec2 vK;
+in vec3 vL,vN,vW,vV,vC;flat in vec3 vO,vH;flat in vec4 vI,vJ;flat in vec4 vF;flat in vec2 vB;flat in vec2 vK;flat in float vI2;
 uniform float uMirror;uniform vec3 uHero;
 layout(location=0) out vec4 o;
 float box(vec2 f,vec2 a,vec2 b,vec2 w){vec2 q=smoothstep(a-w*.5,a+w*.5,f)*(1.-smoothstep(b-w*.5,b+w*.5,f));return q.x*q.y;}
@@ -28,9 +28,10 @@ void main(){
   vec3 n=normalize(ff?vN:-vN);
   vec3 V=normalize(vW-uCam);float dist=length(vW-uCam);
   vec2 uv=abs(vO.x)>.5?vec2(vL.z,vL.y):abs(vO.z)>.5?vec2(vL.x,vL.y):vL.xz;
+  bool rnd=vI2>0.&&abs(vN.y)<.5&&abs(vO.y)<.5;vec3 cn=normalize(vec3(vC.x,0.,vC.z)+1e-5);if(rnd)uv=vec2(atan(vC.z,vC.x)*floor(vI2*1.3963+.5)*.7161972*1.,vL.y);
   vec4 na=textureLod(uN2,uv*.013+id*.37,0.),nb=texture(uN2,uv*.11+id*.11);float nz=na.r;
   float fall=uT-vF.z,pw=power(vF.x,id);
-  float burn=uE>0?ss(0.,6.,uT-vF.y):0.,flame=burn*(1.-ss(22.,48.,uT-vF.y));
+  float burn=ENDED>0?ss(0.,6.,uT-vF.y):0.,flame=burn*(1.-ss(22.,48.,uT-vF.y));
   vec3 alb,em=vec3(0.);float glass=0.,ao=1.,wetr=0.;
   float day=uGlow.w,dirt=1.;
   if(inner){
@@ -39,7 +40,7 @@ void main(){
     alb=mix(vec3(.030,.027,.025)*(.4+h2(rm+id)),vec3(.15,.14,.125),slab)*(.45+1.1*nz);
     ao=mix(.35,1.,slab);
     em=HOT*flame*(1.-slab)*(.3+2.*pow(textureLod(uN2,uv*.03+vec2(0.,-uC*.15),0.).g*1.3,3.))*1.1;
-  }else if(vO.y>.5||(st>7.5&&st<12.5)){
+  }else if(vO.y>.5||st>7.5){
     // roofs: gravel, seams, patched tar, a wet shine where it pools
     alb=vec3(.070,.068,.070)*(.45+.6*nz+.55*nb.g);
     float seam=smoothstep(.03,.0,abs(fract(uv.x/3.4+.5)-.5)/max(1.,fwidth(uv.x)*3.));alb*=1.-.25*seam;
@@ -49,7 +50,13 @@ void main(){
     if(st>8.5&&st<9.5)alb=vec3(.16,.155,.15)*(.6+.6*nb.g);
     if(st>9.5&&st<10.5){alb=vec3(.12,.13,.14);if(vL.y>H-14.)em=vec3(1.,.95,.85)*2.6*pw;}
     if(st>10.5&&st<11.5){float pl=step(.12,fract(uv.x*2.3));alb=vec3(.10,.062,.038)*(.5+.5*pl)*(.6+.7*nb.b);}
-    if(st>11.5){alb=vec3(.13,.125,.12)*(.6+.6*nb.g);}
+    if(st>11.5&&st<12.5){alb=vec3(.13,.125,.12)*(.6+.6*nb.g);if(vL.y<60.)em=vec3(1.,.66,.36)*.05*pw*exp(-max(vL.y-6.,0.)*.03);}
+    if(st>12.5&&st<13.5){alb=vec3(.12,.11,.10);vec2 q=vec2(uv.x,uv.y-105.);float cr=length(q),an=atan(q.x,q.y);if(vO.y<.5&&cr<7.2){ // the clock. it has always said the same time
+      float tk=step(.86,cos(an*12.))*step(5.4,cr)*step(cr,6.5),hd=step(abs(q.x*cos(-.9)-q.y*sin(-.9)),.34)*step(0.,q.x*sin(-.9)+q.y*cos(-.9))*step(cr,3.9)+step(abs(q.x),.22)*step(0.,q.y)*step(cr,5.6);
+      em=vec3(1.,.82,.52)*1.5*(1.-min(tk+hd,1.)*.96)*(.75+.25*cr/7.)*step(cr,6.9)*pw*(1.-ss(0.,.1,brk));}}
+    if(st>13.5&&st<14.5){float rib=.7+.3*step(.12,fract(uv.x/5.4));alb=mix(vec3(.05,.10,.085),vec3(.10,.17,.15),nb.g)*rib;em=vec3(1.,.70,.40)*.085*rib*pw*(1.-brk);}
+    if(st>15.5){alb=vec3(.21,.20,.185)*(.55+.6*nz)*(.85+.15*step(.03,fract(uv.y/6.)))*(1.-.35*ss(.5,.75,textureLod(uN2,vec2(uv.x*.05,uv.y*.004),0.).b));float qx=abs(fract(uv.x/48.)-.5);em=alb*vec3(1.,.76,.50)*pw*(1.-brk)*1.5*exp(-qx*qx*16.)*exp(-max(vL.y-4.,0.)*.026)*sat(.35+n.z);}
+    else if(st>14.5)em=vec3(1.,.74,.44)*1.7*pw*(1.-ss(0.,.1,brk))*(.6+.4*step(.2,fract(uv.x/2.2)));
   }else{
     // 0 curtain wall  1 stone, punched  2 brick  3 ribbon  4 the tall one  5 piers  6 balconies
     vec2 cs=st<.5?vec2(4.5,3.9):st<1.5?vec2(3.2,3.6):st<2.5?vec2(2.7,3.1):st<3.5?vec2(6.,3.8):st<4.5?vec2(4.5,3.9):st<5.5?vec2(2.4,3.7):vec2(5.4,3.1);
@@ -60,7 +67,7 @@ void main(){
     vec2 ds=vO.xz;float fs=id*7.+ds.x*3.+ds.y*11.;
     float L=floor(clamp(log2(px*1.3),0.,5.)),sc=exp2(L);
     vec2 g2=floor(g/sc),f=fract(g);
-    vec3 dl=normalize(vV);vec3 tn=abs(vO.x)>.5?vec3(dl.z,dl.y,-dl.x*vO.x):vec3(dl.x,dl.y,-dl.z*vO.z);
+    vec3 dl=normalize(vV);vec3 tn=abs(vO.x)>.5?vec3(dl.z,dl.y,-dl.x*vO.x):vec3(dl.x,dl.y,-dl.z*vO.z);if(rnd)tn=vec3(-dl.x*cn.z+dl.z*cn.x,dl.y,-dot(dl,cn));
     // the glass sits back from the wall, so from the side you see the reveal instead
     float m,rev=0.;vec2 bw=b-a;float area=bw.x*bw.y,m0=box(f,a,b,fw);
     if(!gls_&&nearK>0.){vec2 sh=tn.xy/max(tn.z,.12)*(st>5.5?1.1:.34)/cs;vec2 r=f+sh;float mi=box(r,a,b,fw);rev=m0*(1.-mi)*nearK;m=mix(m0,m0*mi,nearK);}else m=m0;
@@ -106,13 +113,11 @@ void main(){
     }
 #endif
     if(hero){v=1.;amp=1.9;tone=vec3(1.,.66,.36);pw=1.;L=0.;}
-    float broken=uE>0?ss(0.,.05,brk):0.;
-    if(uE==3||uE==1||uE==5)broken=max(broken,step(h2(g2+fs+3.),.8*ss(0.,4.,uT-vF.w)));
-    if(uE==2&&vL.y<waterH(vW.xz)+6.)broken=1.;
-    if(uE==7)broken=max(broken,step(h2(g2+fs+3.),.75*ss(9.,17.,uT-vF.w)));
-    if(uE==8)broken=max(broken,step(h2(g2+fs+3.),ss(4.,24.,uT)));
+    float broken=ENDED>0?ss(0.,.05,brk):0.,pn_=h2(g2+fs+3.);
+    if(GLASSBLOW>0)broken=max(broken,step(pn_,.8*ss(0.,4.,uT-vF.w)));
+    //#hook glass
     if(hero)broken=ss(0.,.6,brk);
-    float bz=uE==8?0.:1.-burn;
+    float bz=HEATK>0.?1.-burn:1.;
     em=tone*room*v*amp*pw*m*(1.-broken)*(hero?1.:bz)*1.35;
     // walls
     vec3 brick=mix(vec3(.135,.060,.042),vec3(.20,.155,.118),h1(id+4.))*mix(.8,1.2,h1(id+5.));
@@ -147,7 +152,7 @@ void main(){
       em+=sb*open*pw*(1.-broken)*bz*(sc_*.10+sc_*1.9*mix(gly,.22,ss(.02,.12,sw)))*step(.25,h1(si+14.));alb=mix(alb,sc_*.10,sb);
     }
     // fire inside
-    if(burn>0.&&uE!=8){
+    if(HEATK>0.&&burn>0.){
       float fl=textureLod(uN2,vec2(uv.x*.02,uv.y*.013-uC*.21)+id*.17,0.).g,fl2=textureLod(uN2,vec2(uv.x*.09,uv.y*.05-uC*.62)+id,0.).r;
       float hi=ss(-.15,.1,burn*1.25-uv.y/max(H,1.)*.9+.75*(h2(vec2(floor(g.x/5.),floor(g.y/2.))+fs)-.62));
       float in_=pow(sat(fl*.7+fl2*.5),4.6)*6.2;
@@ -167,26 +172,16 @@ void main(){
     }
   }
   // what has settled on it
-  if(uE==7){
-    float a=uT-vF.w,up=ss(0.,1.,a*.055*1.3-vL.y/max(H,1.)+.25*nz)*ss(0.,3.,a);
-    float rime=texture(uN2,uv*.11).r*.5+texture(uN2,uv*.47).g*.5,ic=up*ss(.30,.62,rime+.22*up-.12*abs(vO.y-1.)*.5);
-    alb=mix(alb,mix(vec3(.10,.15,.20),vec3(.34,.42,.50),rime*rime*1.5),ic*(vO.y>.5?1.:mix(.62,.16,sat(glass))));glass=mix(glass,.55,ic*.6);em*=1.-ic*.75;
-  }
-  if(uE==8){
-    float gr=ss(.0,1.,ss(8.,58.,uT)*1.35-mix(uv.y,vW.y,sat(brk*2.))/(60.+70.*h1(id))*.6-.35+.75*(nz-.35)+.3*(nb.r-.5));
-    alb=mix(alb,alb*vec3(.60,.54,.46),ss(3.,20.,uT));
-    float lv=texture(uN2,uv*.37).r;vec3 lf=mix(vec3(.018,.032,.010),vec3(.085,.105,.030),nb.g)*(.35+1.2*lv);
-    alb=mix(alb,lf,gr);glass*=1.-gr;ao*=mix(1.,.45+.9*lv,gr);
-  }
-  if(uE==3||uE==4){float ch=ss(1.,10.,uT-(uE==3?vF.w:vF.y));alb*=mix(1.,.34,ch*ss(.15,.55,nz+.15));}
-  if(brk>0.&&uE!=8){ // torn concrete, and the dust of everything else
-    vec3 du=vec3(.118,.106,.092)*(.4+1.1*nb.r);if(uE==7)du=vec3(.30,.36,.42)*(.5+.8*nb.r);
+  //#hook wall
+  if(CHAR>0){float ch=ss(1.,10.,uT-(CHAR>1?vF.w:vF.y));alb*=mix(1.,.34,ch*ss(.15,.55,nz+.15));}
+  if(brk>0.&&RUBSKIN>0){ // torn concrete, and the dust of everything else
+    vec3 du=vec3(.118,.106,.092)*(.4+1.1*nb.r);vec3 vA=vec3(1.);vA*=RUBTINT;du*=vA;
     float up=sat(n.y*.6+.4);alb=mix(alb,du,brk*(.35+.5*up));glass*=1.-.8*brk;ao*=mix(1.,.72+.28*n.y,brk*.6);
 #ifdef BROKEN
     float lip=1.-ss(0.,.07,edge);alb=mix(alb,vec3(.17,.155,.135)*(.5+nb.g),lip*.8);ao*=1.-.4*ss(.04,.12,edge)*(1.-ss(.12,.3,edge));
-    if(uE==2){alb*=.42;wetr=.6;}
 #endif
   }
+  //#hook wall2
   vec3 c=alb*around(vW,n)*ao;
   // colour thrown up by the shops and headlights below
   if(vW.y<30.){float bp=power(blk(vB).y,3.);c+=alb*ao*vec3(1.,.70,.46)*.55*exp(-max(vW.y,0.)/6.5)*bp*(1.-sat(n.y))*exp(-length(vB)/1700.);}
