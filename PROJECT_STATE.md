@@ -6,8 +6,8 @@
 | Summary | One city, one night, twenty-four endings, drawn live in the browser |
 | Repository | https://github.com/westkitty/The_Night_Again |
 | Owner | westkitty |
-| Status | Museum edition, in review. The live page is still the second version until this is merged |
-| Branch | `main`; this work is on `claude/modest-hawking-dbnpx7` |
+| Status | Museum edition, live |
+| Branch | `main` |
 | Live URL | https://westkitty.github.io/The_Night_Again/ |
 | Last updated | 2026-12-28 |
 

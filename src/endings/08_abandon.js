@@ -1,5 +1,5 @@
 // ABANDONMENT. nothing strikes. everyone has simply gone, and the years are free to do as they like
-ending('abandon',{name:'Abandonment',family:'time',D:66,still:18,beats:[0,4,34,54],mech:[1,2,15],line:'Nothing strikes. Everyone has gone, and the years do as they like.',ask:'Where the first seed falls',lone:1,eye:9,gone:[-1,-2],
+ending('abandon',{icon:'M4 19C4 9 9 4 19 3c0 10-4 14-12 13M4 19c2-5 5-8 9-10',name:'Abandonment',family:'time',D:66,still:18,beats:[0,4,34,54],mech:[1,2,15],line:'Nothing strikes. Everyone has gone, and the years do as they like.',ask:'Where the first seed falls',lone:1,eye:9,gone:[-1,-2],
   defs:{DUSTK:.12,HEATK:0,TREEFALL:0,CARCRUSH:0,GDUST:0,RUBSKIN:0,FARPOWK:.2,FARPOW:0,CARPET:1},
   fate(f,b,r,c){f.tp=1+r[0]*5;f.arr=0;f.rate=1.2;if(r[3]>.36){f.tc=19+Math.pow(r[2],.75)*39;f.m=b.H>70&&r[4]<.4?2:1}else if(r[3]>.2&&b.kind==0){f.m=15;f.tc=20+r[2]*30;f.k=[.04+.10*r[0],14,1,0]}if(b.kind==1){f.tc=INF;f.m=0}if(b.kind>1){f.m=b.kind==3?0:b.kind==5?1:6;if(r[2]>.6)f.m=0;f.tc=24+r[2]*30}},
   block(o){o.ar=2;o.tp=3},

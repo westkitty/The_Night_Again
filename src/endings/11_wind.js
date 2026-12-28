@@ -1,6 +1,6 @@
 // THE LONG WIND. one wall, then stars, then the other wall
 const eyeX=t=>-10800+262*t; // where the middle of it is
-ending('wind',{name:'The Long Wind',family:'air',D:86,still:12,beats:[0,10,41,78],mech:[1,2,12],line:'One wall. Then stars, and a silence. Then the other wall.',ask:'Which side gives way first',eye:6.2,moon:.9,pad:520,gone:[.45,.05],
+ending('wind',{icon:'M2 8h11a3 3 0 1 0-3-3M2 12h15a3 3 0 1 1-3 3M2 16h7',name:'The Long Wind',family:'air',D:86,still:12,beats:[0,10,41,78],mech:[1,2,12],line:'One wall. Then stars, and a silence. Then the other wall.',ask:'Which side gives way first',eye:6.2,moon:.9,pad:520,gone:[.45,.05],
   defs:{DUSTK:.05,RUBK:.45,DEBRISK:.5,GDUST:0,FLAMES:.2,SMOKE:0,SUNCLOUD:1,TREEFALL:0,RUBTINT:'vec3(.62,.60,.56)',FARPOWK:.6},
   fate(f,b,r,c){const first=r[3]<.52+.2*Math.sign((b.x-c.ep[0])*(r[1]-.4)),t0=first?11+18*Math.pow(r[2],.8):53+15*Math.pow(r[2],.9);f.arr=9+r[0]*8;f.d=first?V2(-1,.25*(r[1]-.5)):V2(1,.25*(r[1]-.5));f.tp=8+r[0]*22;
     const low=b.H<30;if(low&&r[4]<.50){f.m=r[1]<.6?12:1;f.tc=t0;f.k=[1,8,64,0];if(f.m==1)f.d=V2(f.d[0],.3)}else if(!low&&r[4]<.055&&b.H<150){f.m=2;f.tc=t0+4;f.rate=.8}else{f.m=12;f.tc=t0;f.k=[(low?.75:.34)*(.5+.8*r[1])*(.8+.2*c.S),16+r[0]*14,52+40*r[2],0]}

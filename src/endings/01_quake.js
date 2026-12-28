@@ -1,6 +1,6 @@
 // EARTHQUAKE. three fronts cross the city: the great one, and two that come back for what it left
 const QV=420,AFTER=[[23,.45,900,-700],[33,.30,-900,500]];
-ending('quake',{name:'Earthquake',family:'earth',D:46,beats:[0,2,18,36],mech:[1,2,6,15],line:'The street lifts like cloth, and the towers follow it.',ask:'Where it begins',
+ending('quake',{icon:'M2 11h4l2-5 3 10 3-8 2 3h4',name:'Earthquake',family:'earth',D:46,beats:[0,2,18,36],mech:[1,2,6,15],line:'The street lifts like cloth, and the towers follow it.',ask:'Where it begins',
   defs:{GLASSBLOW:1,CARDUST:1,SMOKE:1},eye:5.6,shake:(T,eye)=>ss(1,3,T)*(1-ss(16,24,T))*.8+AFTER.reduce((a,[t,k,x,z])=>a+k*Math.exp(-Math.pow((T-t-Math.hypot(eye[0]-x,eye[2]-z)/QV-1)/1.6,2)),0),
   fate(f,b,r,c){const[l,dx,dz]=c.rad(b),S=c.S;f.arr=l/QV;f.tp=f.arr+1.5+r[0]*r[0]*15;const soft=c.nz(b.x/520+4,b.z/520); // soft ground gives way first
     if(r[1]>.10/S&&r[1]<.74+.2*soft){f.tc=f.arr+2.5+Math.pow(r[2],.9)*22/Math.sqrt(S);f.m=b.H>60&&r[3]<.5?2:1;for(const[t,k,x,z]of AFTER)if(r[4]>.62&&r[4]<.62+k*.6)f.tc=Math.max(f.tc,t+Math.hypot(b.x-x,b.z-z)/QV+.6+r[0]*2)}

@@ -1,5 +1,5 @@
 // BLACKOUT. nothing falls. it waits to be asked to stop
-ending('blackout',{name:'Blackout',family:'time',D:92,still:1e9,waits:1,beats:[0,7,50,92],mech:[],line:'Nothing falls. One district at a time, it stops being a city.',ask:'Which district goes first',pad:0,gone:[-1,-2],
+ending('blackout',{icon:'M17.500 13.500A7.500 7.500 0 1 1 9 4a6 6 0 0 0 8.500 9.500z',name:'Blackout',family:'time',D:92,still:1e9,waits:1,beats:[0,7,50,92],mech:[],line:'Nothing falls. One district at a time, it stops being a city.',ask:'Which district goes first',pad:0,gone:[-1,-2],
   defs:{CARPET:0,HEATK:0,TREEFALL:0,CARDARK:1,MILKY:1,FARPOW:22,GDUST:0,CARCRUSH:0},
   setup(c){ // the grid is cut into districts, and they go in an order of their own
     const nz=vnoise,ep=c.ep,dist=[];for(let i=-5;i<5;i++)for(let j=-5;j<4;j++){const x=(i+.2+.6*nz(i*3.1,j*7.7))*620,z=(j+.2+.6*nz(i*9.1,j*2.3))*620;dist.push({x,z,k:Math.hypot(x-ep[0],z-ep[1])*.55+nz(i*5.3,j*5.9)*1700})}

@@ -1,5 +1,5 @@
 // THE LIGHTNING AGE. the sky counts the towers, one at a time, and then all together
-ending('lightning',{name:'The Lightning Age',family:'air',D:64,beats:[0,4,36,54],mech:[1,2,14],line:'The sky counts the towers, one at a time. Then all together.',ask:'Which tower it finds first',eye:5.6,moon:.30,
+ending('lightning',{icon:'M12 2L5 12h5l-1 8 8-11h-6z',name:'The Lightning Age',family:'air',D:64,beats:[0,4,36,54],mech:[1,2,14],line:'The sky counts the towers, one at a time. Then all together.',ask:'Which tower it finds first',eye:5.6,moon:.30,
   defs:{GLASSBLOW:1,DUSTK:.45,SMOKE:.8,FLAMES:.4,CARDUST:0,GDUST:1,TREEFALL:0},
   setup(c){const R=c.R,tall=c.city.B.filter(b=>b.kind==0&&b.H>70&&!b.mark).map(b=>[Math.hypot(b.x-c.ep[0],b.z-c.ep[1])*(.55+.9*R()),b]).sort((a,b)=>a[0]-b[0]),hits=[];let t=3.2;
     for(let i=0;i<Math.min(74,tall.length);i++){hits.push({t,b:tall[i][1],seed:i*37+11,r:R(),q:R(),a:R()*6.283});t+=i<6?3.1-.28*i:Math.max(.16,1.15-.021*(i-6))*(.55+.9*R())}

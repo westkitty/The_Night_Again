@@ -1,6 +1,6 @@
 // LEVIATHAN. where it lives there has never been any light but its own. it has come to see about ours
 const LA=2,LB=88;
-ending('leviathan',{name:'Leviathan',family:'giants',D:96,still:16,beats:[0,8,46,86],mech:[1,2,11],line:'Where it lives there has never been any light but its own.',ask:'What it comes ashore for',actors:1,eye:7.0,moon:.30,pad:420,gone:[.55,.05],water:1,
+ending('leviathan',{icon:'M5 13C6 7 11 4 15 4c-2 3-1 6 1 9M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0',name:'Leviathan',family:'giants',D:96,still:16,beats:[0,8,46,86],mech:[1,2,11],line:'Where it lives there has never been any light but its own.',ask:'What it comes ashore for',actors:1,eye:7.0,moon:.30,pad:420,gone:[.55,.05],water:1,
   place:ep=>[Math.max(-300,Math.min(700,ep[0])),Math.max(-500,Math.min(500,ep[1]))],
   defs:{DUSTK:.45,RUBK:.8,GDUST:0,FLAMES:0,HEATK:0,SMOKE:0,TREEFALL:0,CARDUST:0},
   setup(c){const[ex,ez]=c.ep,A=way_([[ex+760,3100],[ex+620,2450],[Math.max(330,ex+260),1750],[Math.max(320,ex+240),1000],[Math.max(330,ex+230),300],[Math.max(300,ex+100),-330],[-60,-560],[-360,-330],[-430,300],[-380,1000],[-260,1800],[-120,2500],[260,3500]],LA,LB,5),sub=T=>1-ss(5,17,T)*(1-ss(74,88,T));

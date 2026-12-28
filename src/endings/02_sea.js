@@ -1,5 +1,5 @@
 // THE SEA. the harbour empties, and then it is returned
-ending('sea',{name:'The Sea',family:'water',D:68,beats:[0,9,30,56],mech:[2,4],line:'First the harbour empties. Then it is all given back.',ask:'Where it comes ashore',pad:650,gone:[.95,.35],moon:.42,eye:6.2,lone:0,
+ending('sea',{icon:'M2 14c3 0 3-7 8-7 4 0 5 3 5 5-2-2-5-1-5 2 0 2 2 3 4 3h6M2 18h6',name:'The Sea',family:'water',D:68,beats:[0,9,30,56],mech:[2,4],line:'First the harbour empties. Then it is all given back.',ask:'Where it comes ashore',pad:650,gone:[.95,.35],moon:.42,eye:6.2,lone:0,
   defs:{DUSTK:.03,RUBK:.35,DEBRISK:.07,GDUST:0,CARDUST:0,RUBTINT:'vec3(.42,.38,.32)'},
   fate(f,b,r,c){const S=c.S,A=100+60*S,H=b.H+b.g;f.arr=9+(coast(b.x)+2400+(b.x-c.ep[0])**2*6e-5-b.z)/150;f.tp=f.arr-7+r[0]*5;f.d=V2((r[1]-.5)*.7,-1);
     if(b.g>95&&b.H<60){f.tp=f.arr+r[0]*2;return} // the heights keep their feet dry

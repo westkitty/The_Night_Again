@@ -1,6 +1,6 @@
 // OCCUPATION. it comes over the mountains without hurrying, and does not leave
 const SHZ=T=>mix(-9200,-260,1-Math.pow(1-sat(T/44),1.7)),SHY=T=>mix(1500,1080,ss(6,44,T)),lipT=z=>{let a=0,b=44;if(SHZ(44)+1250<z)return 44;while(b-a>.05){const m=(a+b)/2;if(SHZ(m)+1250>z)b=m;else a=m}return b};
-ending('occupation',{name:'Occupation',family:'visitors',D:88,still:18,beats:[0,14,50,76],mech:[8,1],line:'It comes over the mountains without hurrying, and it does not leave.',ask:'Where it opens',actors:1,eye:6.6,moon:.34,pad:900,gone:[-1,-2],
+ending('occupation',{icon:'M2 9c4-6 14-6 18 0M5 11.500c3-4 9-4 12 0M8 14c2-2 4-2 6 0M11 14v6',name:'Occupation',family:'visitors',D:88,still:18,beats:[0,14,50,76],mech:[8,1],line:'It comes over the mountains without hurrying, and it does not leave.',ask:'Where it opens',actors:1,eye:6.6,moon:.34,pad:900,gone:[-1,-2],
   place:ep=>[Math.max(-420,Math.min(420,ep[0])),Math.max(-520,Math.min(420,ep[1]))],
   defs:{DUSTK:.35,RUBK:.2,GDUST:0,CARCRUSH:0,CARPET:0,KEEPS:0,FLAMES:0,HEATK:0,SMOKE:0,TREEFALL:0,HOLD:2,KSPREAD:.55},
   fate(f,b,r,c){const[l]=c.rad(b),R=430*(.7+.35*c.S),t=lipT(b.z)+Math.abs(b.x)/900;f.arr=t;f.tp=t+r[0]*2.2+(r[1]<.05?14:0);if(b.kind==1){f.tp=66+r[0];return}

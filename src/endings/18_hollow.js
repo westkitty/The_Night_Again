@@ -1,6 +1,6 @@
 // THE HOLLOW. a place in the air where down is
 const HY=470;
-ending('hollow',{name:'The Hollow',family:'space',D:66,beats:[0,4,40,53],mech:[10],line:'A place in the air where down is.',ask:'Where it opens',eye:5.4,moon:.36,pad:900,gone:[.75,.2],
+ending('hollow',{icon:'M11 7a4 4 0 1 0 .01 0M7 12c-3 2-5 3-5 4 1 2 9-1 13-4s6-6 5-7-3 0-6 2',name:'The Hollow',family:'space',D:66,beats:[0,4,40,53],mech:[10],line:'A place in the air where down is.',ask:'Where it opens',eye:5.4,moon:.36,pad:900,gone:[.75,.2],
   place:ep=>[Math.max(-1100,Math.min(1100,ep[0])),Math.max(-1300,Math.min(700,ep[1]))],
   defs:{DUSTK:.10,CARPET:0,RUBK:0,GDUST:0,CARCRUSH:0,FLAMES:0,HEATK:0,SMOKE:0,KEEPS:0},
   fate(f,b,r,c){const[l]=c.rad(b),reach=1150+650*c.S;f.arr=4+l/60;if(l>reach||b.g>30||b.kind==4)return;const t=6.5+Math.pow(l/reach,1.25)*34+r[0]*2.4;f.m=10;f.tc=t;f.k=[c.ep[0],HY,c.ep[1],8+l/210+r[1]*2.5];f.tp=t+1.5+r[2]*3;if(b.kind==1&&l<200)f.tc=Math.min(f.tc,12)},

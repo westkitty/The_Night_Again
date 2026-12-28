@@ -1,6 +1,6 @@
 // THE HILLS COME DOWN. it rains; then the heights remember that they are only leaning there
 const LANES=[[60,430,7.5],[-760,520,15],[-1720,640,24]]; // middle, half width, when; the visitor's touch decides which goes first
-ending('hills',{name:'The Hills Come Down',family:'earth',D:62,beats:[0,7,32,52],mech:[1,2,4,9],line:'It rains. Then the heights remember they were only leaning.',ask:'Which slope goes first',eye:5.4,moon:.34,pad:900,
+ending('hills',{icon:'M2 4c7 0 6 6 10 8s8 2 8 7M2 10c5 0 4 6 9 9M14 5h4v4h-4z',name:'The Hills Come Down',family:'earth',D:62,beats:[0,7,32,52],mech:[1,2,4,9],line:'It rains. Then the heights remember they were only leaning.',ask:'Which slope goes first',eye:5.4,moon:.34,pad:900,
   place:ep=>[-1500,Math.max(-2100,Math.min(560,ep[1]))],
   defs:{DUSTK:.12,RUBK:.5,GDUST:0,CARDUST:0,FLAMES:.08,SMOKE:.3,RUBTINT:'vec3(.62,.50,.38)',DEBRISK:.6,CARCRUSH:1},
   setup(c){const l=LANES.map(a=>[...a]).sort((a,b)=>Math.abs(a[0]-c.ep[1])-Math.abs(b[0]-c.ep[1]));const t=[7.5,16,25.5];return{l:l.map((a,i)=>[a[0],a[1],t[i]])}},

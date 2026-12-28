@@ -1,6 +1,6 @@
 // THE MOUNTAIN WAKES. it has been on the skyline all along
 const PF=300,PF0=26,pfAt=(x,z)=>PF0+Math.hypot(x-VENT[0],z-VENT[1])/PF; // when the grey wall gets here
-ending('mountain',{name:'The Mountain Wakes',family:'earth',D:74,beats:[0,5,46,66],mech:[1,2,3],line:'It has been on the skyline all along.',ask:'Which side of the city it looks toward',eye:5.6,moon:.42,pad:450,
+ending('mountain',{icon:'M2 19l6-9h6l6 9M9 7c-1-2 1-3 0-5M13 7c1-2-1-3 0-5',name:'The Mountain Wakes',family:'earth',D:74,beats:[0,5,46,66],mech:[1,2,3],line:'It has been on the skyline all along.',ask:'Which side of the city it looks toward',eye:5.6,moon:.42,pad:450,
   defs:{RUBTINT:'vec3(.62,.60,.60)',DUSTK:.5,SMOKE:1,HEATK:.8,FLAMES:.35,CARDUST:1,CHAR:0,POSTBLOW:1,TREEFALL:1,GDUST:0},
   setup(c){const R=c.R,b=[];for(let i=0;i<110;i++)b.push([4.5+R()*44,R()*6.283,.25+R()*.75,150+R()*150,R()]);const l=[];for(let i=0;i<46;i++)l.push([7+i*1.12+R()*.9,R(),R(),R(),i*17+3]);return{b,l,a:Math.atan2(c.ep[0]-VENT[0],c.ep[1]-VENT[1])}},
   fate(f,b,r,c){f.arr=pfAt(b.x,b.z);f.tp=r[4]>.86?22+r[0]*14:f.arr-.8+r[0]*1.6;const n=ss(700,-2500,b.z),dx=b.x-VENT[0],dz=b.z-VENT[1];f.d=V2(dx,dz);

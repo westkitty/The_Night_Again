@@ -1,6 +1,6 @@
 // THE VISITORS BELOW. they have been under the streets longer than the streets have. they are finishing something
 const WK=4;
-ending('below',{name:'The Visitors Below',family:'visitors',D:92,still:16,beats:[0,6,46,78],mech:[13,11,2],line:'They were under the streets before the streets. They are finishing something.',ask:'Where the first one comes up',actors:1,eye:6.8,moon:.62,pad:420,gone:[.6,.1],
+ending('below',{icon:'M2 16h5l4-13 4 13h5M9 10h4M6 20h10',name:'The Visitors Below',family:'visitors',D:92,still:16,beats:[0,6,46,78],mech:[13,11,2],line:'They were under the streets before the streets. They are finishing something.',ask:'Where the first one comes up',actors:1,eye:6.8,moon:.62,pad:420,gone:[.6,.1],
   defs:{DUSTK:.45,RUBK:.7,GDUST:0,FLAMES:0,HEATK:0,SMOKE:0,TREEFALL:0,CARDUST:0},
   setup(c){const[ex,ez]=c.ep,cl=(x,z)=>[Math.max(-1300,Math.min(960,x)),Math.min(z,coast(x)-170)],R=c.R,W=[];for(let k=0;k<WK;k++){const a=k*PI/2+.7,r=k?250+60*k:0,s=cl(ex+Math.cos(a)*r,ez+Math.sin(a)*r),pts=[s];let th=a+1.2;for(let i=1;i<6;i++){th+=.75+.3*R();pts.push(cl(ex*.6+Math.cos(th)*(260+130*k+60*R()),ez*.6+Math.sin(th)*(240+110*k+60*R())))}
       const t0=6+k*2.6,go=t0+6,A=way_(pts,go,76-k*1.5,4),at=T=>{const p=A(T);return[p[0],p[1],p[2]]};const f=footfalls({at,legs:LEG5.map((l,i)=>({o:[Math.cos(l)*112,Math.sin(l)*112],ph:((i*2)%5)/5})),C:3.1,sw:.26,t0:go,t1:77,eps:14});W.push({at,f,t0,go,s})}

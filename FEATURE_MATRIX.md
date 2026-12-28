@@ -8,9 +8,10 @@
 | Same place, size and variation, same night | Verified | `register` |
 | What Dexter sits on gets up | Verified | `register`, `museum/tests` |
 | Every ending ends and is undone | Verified | `live` |
-| Camera, clock, stepping, catalogue, by mouse and key | Verified | `hands` |
+| Camera, clock, stepping, radial menu, by mouse and key | Verified | `hands` |
 | Five ways to spend the night | Partly | Each can be chosen, and Intervene and Compound are exercised. The long run of the Endless Night has not been watched |
 | Moving time never moves the camera | Verified | `hands` |
+| Nothing over the picture but the corner button | Verified | `hands`, `phone` |
 | Touch, small windows, reduced motion | Verified in emulation | `phone` |
 | Gentle holds flashes down | Verified by number | `register` |
 | Sound: same twice, every ending different | Verified by number | `sound`. Not heard |
