@@ -8,40 +8,51 @@
 <meta name="theme-color" content="#05060a">
 <style>
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#05060a;color:#efe9df;overflow:hidden;font:400 15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+html,body{height:100%;background:#05060a;color:#efe9df;overflow:hidden;font:400 15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}
+.hold canvas{cursor:grabbing}.idle canvas{cursor:none}
 #title{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:22px;text-align:center;padding:24px;pointer-events:none;opacity:0;transition:opacity 1.6s}
 .ready #title{opacity:1}.on #title{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
 h1{font:400 clamp(40px,8vw,104px)/1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 50px #000a}
-#title p{max-width:34ch;color:#e6ddcf;text-shadow:0 1px 12px #000c}
+#title p{max-width:44ch;text-wrap:balance;color:#e6ddcf;text-shadow:0 1px 12px #000c}
+#wait{position:fixed;inset:0;display:grid;place-content:center;color:#a79f92;transition:opacity .8s;pointer-events:none}.ready #wait,.sorry #wait{opacity:0}
 #title small{max-width:46ch;font-size:13px;color:#c9c1b4;text-shadow:0 1px 10px #000}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
-button:focus-visible,input:focus-visible{outline:2px solid #ffc27a;outline-offset:3px;border-radius:4px}
-#go{pointer-events:auto;padding:12px 28px;border:1px solid #ffd9a799;border-radius:99px;background:#0a0b1088;font-size:16px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #ffc27a;outline-offset:3px}
+canvas:focus-visible{outline:0}
+#go{pointer-events:auto;padding:12px 28px;min-height:48px;border:1px solid #ffd9a799;border-radius:99px;background:#0a0b1088;font-size:16px}
 #go:hover{background:#ffc27a;color:#17110a}
-#say{position:fixed;left:0;right:0;top:max(9vh,40px);text-align:center;opacity:0;transition:opacity 1.2s;pointer-events:none;text-shadow:0 1px 16px #000c}
-.saying #say{opacity:1}#say b{display:block;font:400 clamp(24px,3.6vw,44px)/1.1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}#say span{display:block;margin-top:8px}
-#hud{position:fixed;left:0;right:0;bottom:0;padding:44px max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:linear-gradient(#0000,#05060ad0);opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
-.show #hud,#hud:focus-within{opacity:1;visibility:visible;transition:opacity .3s}
-body:not(.on) #hud{visibility:hidden}#hud{pointer-events:none}.show #hud button,.show #hud input,.show #ends{pointer-events:auto}
-#time{display:flex;gap:16px;align-items:center;max-width:1100px;margin:auto}#time button{white-space:nowrap}
-#time button:disabled{opacity:.38;cursor:default}
-#line{flex:1;min-width:60px;accent-color:#ffc27a;height:28px}#line:disabled{opacity:.3}
-#ends{display:flex;gap:2px 20px;max-width:1100px;margin:6px auto 0;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
-#ends button{white-space:nowrap;color:#c9c2b6;border-bottom:1px solid #0000;padding:0}
-#ends button:hover{color:#fff}#ends button[aria-pressed=true]{color:#ffc27a;border-color:#ffc27a}
+#say{position:fixed;left:16px;right:16px;top:max(5vh,28px);text-align:center;opacity:0;transition:opacity 1.2s;pointer-events:none;text-shadow:0 1px 16px #000c}
+.saying #say{opacity:1}#say b{display:block;font:400 clamp(21px,2.6vw,32px)/1.1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}#say span{display:block;margin-top:6px;color:#ddd5c8}
+/* one button in the corner; everything else unfolds from it */
+#dial{--r:0;position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:52px;height:52px;z-index:2;opacity:0;visibility:hidden;transition:opacity .6s}
+.on #dial{opacity:.62;visibility:visible}.on #dial:hover,.on #dial:focus-within,.on #dial.open{opacity:1}.idle.on #dial:not(.open){opacity:.28}
+#dial button{position:absolute;display:grid;place-items:center;border-radius:50%;color:#efe6d8}
+#dial svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#hub{inset:0;background:#0b0d13d9;box-shadow:inset 0 0 0 1px #ffffff2e}
+#hub:hover{background:#1a1b22}#hub svg{transition:transform .35s}.open #hub svg{transform:rotate(45deg)}
+#fan{position:absolute;left:26px;bottom:26px;width:0;height:0;visibility:hidden;transition:visibility 0s .3s}.open #fan{visibility:visible;transition:none}
+#back0{position:absolute;left:-26px;bottom:-26px;width:var(--w);height:var(--w);overflow:visible!important;stroke:none!important;pointer-events:none;transform:scale(.3);transform-origin:26px calc(100% - 26px);opacity:0;transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .2s}.open #back0{transform:none;opacity:1}
+#fan button{width:44px;height:44px;left:-22px;top:-22px;opacity:0;transform:translate(0,0) scale(.4);transition:transform .34s cubic-bezier(.2,.9,.3,1),opacity .2s,background .15s,color .15s}
+.open #fan button{opacity:1;transform:translate(var(--x),var(--y))}
+#fan button:hover,#fan button:focus-visible{background:#ffffff1f}#fan button[aria-pressed=true]{background:#ffc27a;color:#17110a}
+#fan button:disabled{opacity:.3!important;cursor:default;background:none}
+#arc{pointer-events:auto!important;cursor:pointer;touch-action:none}
+#line{position:absolute;opacity:0;width:44px;height:20px;left:-22px;top:-10px;pointer-events:none}
+#line:focus-visible~#back0 #knob{stroke:#ffc27a;stroke-width:3}
+#name{position:absolute;left:var(--nx);bottom:var(--ny);white-space:nowrap;padding:5px 12px;border-radius:99px;background:#0b0d13e6;font-size:14px;opacity:0;transition:opacity .15s;pointer-events:none}.open #name.on{opacity:1}
 #ring{position:fixed;border:1.5px solid #ffd9a7;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .2s}
 #sorry{display:none;position:fixed;inset:0;place-content:center;text-align:center;padding:30px}.sorry #sorry{display:grid}.sorry #title{display:none}
-@media(max-width:640px){#time{flex-wrap:wrap;justify-content:space-between}#line{order:3;flex-basis:100%}#ends{justify-content:flex-start}#ends button{min-height:44px}}
-@media(prefers-reduced-motion:reduce){#title,#say,#hud{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#title,#say,#dial,#dial *{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas tabindex="0" aria-label="A city at night, seen from the air. It is destroyed in one of nine ways, and then time runs backward and it is whole again."></canvas>
+<canvas tabindex="0" aria-label="A city at night, seen from the air. It is destroyed in one of nine ways, and then time runs backward and it is whole again. Drag to turn the view, scroll to move closer, and use W A S D to fly."></canvas>
+<div id="wait"><p>Building the city</p></div>
 <div id="ring"></div>
 <main id="title"><h1>The Night, Again</h1><p>One city, one night, nine endings. Time always takes it back.</p><button id="go" type="button">Begin</button><small>Sound on, full screen. It contains flashes of bright light and the destruction of a city. Nobody is shown.</small></main>
 <div id="say" role="status"><b></b><span></span></div>
-<div id="hud"><div id="time"><button id="back" type="button">Rewind</button><input id="line" type="range" min="0" max="60" step="0.05" value="0" aria-label="Time since it began"><button id="stop" type="button">Stop time</button></div><div id="ends" role="group" aria-label="Endings"></div></div>
+<nav id="dial" aria-label="Controls"><div id="fan"><input id="line" type="range" min="0" max="60" step="0.05" value="0" aria-label="Time since it began"><svg id="back0" aria-hidden="true"></svg></div><span id="name"></span><button id="hub" type="button" aria-expanded="false" aria-controls="fan" aria-label="Controls"><svg viewBox="0 0 22 22"><path d="M11 4v14M4 11h14"/></svg></button></nav>
 <div id="sorry"><p>This needs WebGL 2 with floating-point color. Try a current version of Safari, Chrome or Firefox on a computer with graphics acceleration turned on.</p></div>
 <script>
 /*SCRIPT*/
