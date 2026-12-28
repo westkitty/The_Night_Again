@@ -25,7 +25,7 @@ float ss(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x
 float coast(float x){return 1420.+60.*sin(x*.0017+1.)+35.*sin(x*.0043);}
 vec2 mapuv(vec2 p){return p/MAPW+.5;}
 vec4 blk(vec2 p){ivec2 c=ivec2(floor(p/PITCH))+32;if(any(lessThan(c,ivec2(0)))||any(greaterThan(c,ivec2(63))))return vec4(1e6);return texelFetch(uBlk,c,0);}
-float power(float tp,float s){float a=uT-tp;if(a<-1.4)return 1.;if(a>0.)return 0.;return mix(.06,1.,step(.45,h1(floor(uC*7.)+s*97.)));}
+float power(float tp,float s){float a=uT-tp;if(a<-1.4)return 1.;if(a>0.)return 0.;return mix(.06,1.,step(.45,h1(floor(uC*4.)+s*97.)));}
 float zfront(float x){return coast(x)+2400.-(uT-9.)*150.+(x-uEp.x)*(x-uEp.x)*6e-5;}
 float waterH(vec2 p){
   float h=-3.;

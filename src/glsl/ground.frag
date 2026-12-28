@@ -75,7 +75,7 @@ void main(){
     float st=texture(uN2,vec2((p.x+p.y)*.002,vW.y*.017)).r;
     if(n.y<.75){alb=mix(vec3(.13,.09,.06),vec3(.3,.24,.18),st)*(.5+.8*n2);em*=0.;wet=0.;}
     em*=ss(-60.,-5.,vD);
-    em+=HOT*.5*exp(-(vW.y+1090.)/60.)*ss(.5,.75,n1);
+    em+=alb*vec3(1.,.72,.5)*(.55*exp(vD/120.)+.12*exp(vD/420.))*(.15+uGlow.x)+HOT*1.5*(1.-.6*ss(50.,68.,uT))*exp(-length(p-uEp)/1500.)*exp(-(vW.y+1100.)/130.)*pow(1.-abs(texture(uN2,p*.0031).r*2.-1.),5.)*(.12+2.2*pow(texture(uN2,p*.00043+.6).g,2.));
   }
   if(uE==7){float a=uT-length(p-uEp)/110.,sn=ss(1.,26.,a)*(.75+.5*n1);alb=mix(alb,vec3(.68,.76,.86)*(.85+.2*n3),sat(sn));wet*=1.-sat(sn);em*=1.-.7*sat(sn);}
   if(uE==8&&city){

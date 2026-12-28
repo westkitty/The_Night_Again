@@ -19,5 +19,5 @@ void main(){
     c*=on*e;
   }
   gl_Position=uVP*vec4(p,1.);float d=max(gl_Position.w,.5),px=sz*uFoc/d,mn=1.25*uPx;
-  gl_PointSize=clamp(px*2.,mn,9.*uPx);vC=c*min(1.,pow(px*2./mn,2.)+.03);if(d<2.||dot(c,c)<1e-9)gl_Position=vec4(2.,2.,2.,1.);
+  gl_PointSize=clamp(px*2.,mn,9.*uPx);vC=c*min(1.,pow(px*2./mn,2.)+.03);if(d<(uE==3&&k<5000.?40.:9.)||dot(c,c)<1e-9)gl_Position=vec4(2.,2.,2.,1.);
 }

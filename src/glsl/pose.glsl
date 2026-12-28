@@ -47,7 +47,7 @@ Pose pose(vec2 b,float id,float H,vec3 L,vec3 hs,float seed){
   }else if(m==4){ // carried off by the water
     float t=max(0.,tau-r.z*2.2),s=ss(0.,2.6,t),run=(430.*(1.-exp(-t/13.)))*(.25+r.x)*rate;
     o.p.xz+=d*run+(r.xy-.5)*90.*(1.-exp(-t/9.));
-    float y=waterH(o.p.xz)-hs.y*.5+(r.y-.72)*15.+1.2*sin(uT*1.1+seed);
+    float y=waterH(o.p.xz)-hs.y*.5+(r.y-.9)*26.+1.2*sin(uT*1.1+seed);
     o.p.y=mix(L.y,min(y,L.y+30.),s);
     o.R=rotAx(ax,(r.y-.5)*2.6*(1.-exp(-t/5.))+.1*sin(uT*.8+seed)*s);o.h*=mix(1.,.72,s);o.brk=s;
   }else if(m==5){ // drawn up into the funnel, round it, and let go

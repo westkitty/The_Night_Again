@@ -41,7 +41,7 @@ float med(vec3 p,out vec3 e,out float al){
     float b=min(cap,stem)+ (sw-.5)*cr*.95;
     float k=ss(40.,-90.,b)*ss(0.,1.5,t);
     d+=k*.02;al=mix(al,.34,k);
-    float heat=exp(-t/6.5)*3.4+exp(-t/24.)*.5;
+    float heat=exp(-t/6.5)*3.4+exp(-t/13.)*.45;
     e+=vec3(1.,.34,.07)*k*heat*.02*pow(sat(1.35-sw*1.3+.25*ss(top,0.,p.y)),4.)*3.;
     // the fireball itself, for its moment
     float fb=length(vec3(r2.x,p.y-90.-t*60.,r2.y))-(150.+430.*(1.-exp(-t*1.3)))*S;
@@ -58,7 +58,7 @@ float med(vec3 p,out vec3 e,out float al){
     float k=ss(R*1.2,R*.72,r+(n-.5)*R*.95);
     float skirt=exp(-pow(r/(330.*uTor.y),2.))*exp(-y/85.)*uTor.y;
     float n2=turb(vec3(cos(an-uT*.9),y/500.,sin(an-uT*.9))*.6+r/900.);
-    d+=.03*k+.02*skirt*ss(.3,.6,n2);al=mix(.35,.8,n);e+=vec3(.010,.009,.009)*k*.03*uGlow.x;
+    d+=.03*k+.02*skirt*ss(.3,.6,n2);al=mix(.1,.75,ss(.3,.7,n));e+=vec3(.010,.009,.009)*k*.03*uGlow.x;
     float wall=ss(900.,1250.,y)*ss(1900.,500.,r);d+=wall*.008*n2;
     e+=vec3(.55,.75,1.)*uFlash*k*.0022*(.3+1.6*n*n);
   }

@@ -8,7 +8,7 @@ void main(){
   ivec2 tx=ivec2(int(i0.z)&127,int(i0.z)>>7);vec4 A=texelFetch(uFa,tx,0),B=texelFetch(uFb,tx,0);
   float H=i0.w,t=uT-A.x-r.x*3.,s=.5+2.6*r2.x*r2.x;vec3 p;mat3 R=mat3(1.);bool ok=A.y>.5&&t>0.;
   float y0=H*r.y;vec2 o=(r2.yz-.5)*iW;
-  if(uE==2&&k-floor(k/5.)*5.>.5)ok=false;
+  if(uE==2&&k-floor(k/14.)*14.>.5)ok=false;
   if(uE==5&&k-floor(k/3.)*3.<.5){ // riding the funnel
     float a=uT-2.-r.x*20.,h=fract(r.y+a*.035)*900.,rd=(150.+h*.42+260.*r2.y*r2.y)*(.7+.3*uS),an=r.z*6.28+uT*(150./rd);
     p=vec3(uTor.x+cos(an)*rd,h,uTor.z+sin(an)*rd);ok=a>0.&&uTor.z<1350.;s*=.8;R=rotAx(r-.5,uT*3.*r2.z);

@@ -108,8 +108,8 @@ void main(){
     // fire inside
     if(burn>0.&&uE!=8){
       float fl=textureLod(uN2,vec2(uv.x*.02,uv.y*.013-uC*.21)+id*.17,0.).g;
-      float hi=ss(-.15,.1,burn*1.25-uv.y/max(H,1.)*.9+.25*(h2(vec2(floor(g.x/3.),floor(g.y/2.))+fs)-.5));
-      em+=HOT*vec3(1.,1.1,1.2)*flame*hi*m*(.3+5.*pow(fl,2.2));
+      float hi=ss(-.15,.1,burn*1.25-uv.y/max(H,1.)*.9+.75*(h2(vec2(floor(g.x/5.),floor(g.y/2.))+fs)-.62));
+      em+=HOT*vec3(1.,1.1,1.2)*flame*hi*m*(.12+7.*pow(fl,3.6))*(.4+.9*h1(id+3.));
       alb*=mix(1.,.14,burn*hi);glass*=1.-hi*burn;
     }
     // lit crowns
@@ -129,13 +129,13 @@ void main(){
     alb=mix(alb,vec3(.62,.74,.86),ic*(vO.y>.5?1.:.85));glass*=1.-ic*.7;em*=1.-ic*.75;
   }
   if(uE==8){
-    float gr=ss(.0,1.,ss(8.,58.,uT)*1.5-uv.y/(60.+70.*h1(id))*.6-.35+.75*(nz-.35));
+    float gr=ss(.0,1.,ss(8.,58.,uT)*1.35-mix(uv.y,vW.y,sat(brk*2.))/(60.+70.*h1(id))*.6-.35+.75*(nz-.35));
     alb=mix(alb,alb*vec3(.55,.5,.44),ss(3.,20.,uT));
-    vec3 lf=mix(vec3(.05,.09,.025),vec3(.14,.19,.05),texture(uN2,uv*.09).g)*(.6+.8*texture(uN2,uv*.37).r);
+    vec3 lf=mix(vec3(.022,.042,.012),vec3(.085,.11,.032),texture(uN2,uv*.09).g)*(.6+.8*texture(uN2,uv*.37).r);
     alb=mix(alb,lf,gr);glass*=1.-gr;
   }
   if(uE==3||uE==4){float ch=ss(1.,10.,uT-(uE==3?vF.w:vF.y));alb*=mix(1.,.38,ch);}
-  if(brk>0.&&uE!=7)alb=mix(alb,vec3(.2,.185,.165)*(.6+.7*nz),brk*.45);
+  if(brk>0.&&uE!=7&&uE!=8)alb=mix(alb,vec3(.2,.185,.165)*(.6+.7*nz),brk*.45);
   vec3 c=alb*around(vW,n);
   // the street's own light, climbing the walls
   float bp=power(blk(vB).y,3.);

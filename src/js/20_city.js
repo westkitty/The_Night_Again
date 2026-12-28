@@ -60,6 +60,6 @@ function buildCity(){
     const off=dir*(ax?1:-1)*(w-4)*lane,v=9+(Math.abs(k*7+(lane>.5?3:1)+dir)%5)*1.7;pt(0,0,0,3,v,R()*6000,k*(ax?PZ:PX)+off,ax?dir*2:dir);cars++}
   // trees: the park's own, and the ones that are waiting
   const T=[];while(T.length<2600*4){const x=-600+R()*480,z=-924+R()*588;T.push(x,z,0,9+R()*11)}
-  let n=0;while(n<15000){const x=(R()*2-1)*2900*(R()<.6?.5:1),z=mix(-2500,1380,R());if(z<coast(x)-8){T.push(x,z,1,9+R()*R()*24);n++}}
+  let n=0;while(n<26000){const c=R()<.62,x=c?(R()+R()-1)*1700:(R()*2-1)*2900,z=c?(R()+R()-1)*1500+60:mix(-2500,1380,R());if(z<coast(x)-8){T.push(x,z,1,11+R()*R()*24);n++}}
   return{B,C:new Float32Array(C),P:new Float32Array(P),T:new Float32Array(T),byBlock,roof};
 }

@@ -24,11 +24,11 @@ function fates(city,e,ep,S){
       if(H<60){m=4;tc=arr+r[2]*3}else if(H<A){m=r[3]<.55?4:2;tc=arr+1+r[2]*7}else if(r[3]<.6){m=2;tc=arr+3+r[2]*17}if(hero){m=2;tc=61;d=V2(.35,-.94)}rate=.8+.3*r[4];if(b.kind>1){m=b.kind==3?2:4;tc=arr+(b.kind==3?1.5:.2)}}
     if(e==3){arr=9+l/520;tp=Math.min(arr,9+r[0]*.5);tc=arr+r[2]*.5;d=[dx,dz];const c=Math.exp(-l/(950*S+150));if(l<1250*S||H<45||r[3]<.25){m=3;rate=.16+1.35*c}else{m=2;rate=1.5+.9*r[4]}if(r[1]<.2)tb=arr+1+r[0]*7}
     if(e==4){tb=1+Math.min(44,l/(78+30*S)*(.65+.7*nz(b.x/420,b.z/420)))+r[0]*4;tp=tb-2+r[1]*3;arr=tb;if(r[3]>.1){m=H>110&&r[4]<.35?2:1;tc=tb+11+r[2]*15}if(hero){tb=30;tc=55;m=1}rate=1}
-    if(e==5){const Rk=330+110*S;let best=1e9,bt=0;for(let t=0;t<72;t+=.2){const p=torAt(t),q=Math.hypot(p[0]-b.x,p[1]-b.z);if(q<best){best=q;bt=t}if(q<Rk&&tc==INF)tc=t+r[2]*1.2;if(q<1000&&tp==INF)tp=t+r[0]*2;if(q<650&&arr==INF)arr=t}
+    if(e==5){const Rk=330+110*S;let best=1e9,bt=0;for(let t=0;t<72;t+=.2){const p=torAt(t),q=Math.hypot(p[0]-b.x,p[1]-b.z);if(q<best){best=q;bt=t}if(q<Rk&&tc==INF)tc=t+r[2]*1.2;if(q<680&&tp==INF)tp=t+r[0]*2;if(q<650&&arr==INF)arr=t}
       if(tc<INF)m=H>100&&r[3]<.5?2:r[1]<(H>60?.7:.4)?5:1;else if(best<900&&r[3]<.75){tc=bt+r[2]*3;m=H>60?2:1}
       if(m==2){const p=torAt(tc),q=[b.x-p[0],b.z-p[1]];d=V2(-q[1]-q[0]*.5,q[0]-q[1]*.5);rate=1.3}if(tc<INF&&tb==INF&&r[4]<.03)tb=tc-2}
     if(e==6){tc=blockT(b.i,b.j);m=6;tp=tc-.4-r[0]*2.5;d=V2(-dx+(r[1]-.5)*1.4,-dz+(r[2]-.5)*1.4);arr=tc}
-    if(e==7){arr=l/110;tp=arr+1+r[0]*4;if(H>38?r[3]<.72:r[3]<.3){tc=arr+13+r[2]*(58-arr-14);m=H>38?7:1}if(hero){tc=52;m=7}}
+    if(e==7){arr=l/110;tp=arr+1+r[0]*4;if(H>38?r[3]<.86:r[3]<.45){tc=arr+13+r[2]*(58-arr-14);m=H>38?7:1}if(hero){tc=52;m=7}}
     if(e==8){tp=1+r[0]*5;arr=0;if(r[3]>.2){tc=17+Math.pow(r[2],.75)*39;m=H>70&&r[4]<.4?2:1;rate=1.2}if(hero){tc=INF;m=0}if(b.kind>1){m=b.kind==3?0:6;if(r[2]>.6)m=0;tc=24+r[2]*30}}
     if(e==9){tp=powerOff(b.x,b.z)+r[0]*.7;arr=tp}
     if(b.kind==2&&m&&e!=2&&e!=3&&e!=5)m=6;

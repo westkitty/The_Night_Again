@@ -8,7 +8,7 @@ void main(){
   if(uE>0){ivec2 tx=ivec2(int(i0.z)&127,int(i0.z)>>7);vec4 A=texelFetch(uFa,tx,0),B=texelFetch(uFb,tx,0);tc=A.x;m=A.y;d=A.zw;tp=B.x;tb=B.y;rate=B.z;}
   float a=uT-tc,on=m>.5?1.:0.;vec2 p=i0.xy;
   float dust=on*ss(0.,2.5,a)*(exp(-max(a,0.)/10.)*.985+.015)*(.35+.65*vol)*1.6;
-  if(uE==2)dust*=.03;if(uE==8)dust*=.12;if(uE==7)dust*=.5;if(uE==5)dust*=.5;if(uE==6)dust*=1.2;
+  if(uE==2)dust*=.03;if(uE==8)dust*=.12;if(uE==7)dust*=.5;if(uE==5)dust*=.5;if(uE==6)dust*=.55*exp(-max(a,0.)/5.);
   float R=26.+W*.6+70.*(1.-exp(-max(a,0.)/7.))*(.5+.5*min(vol,1.5));
   float top=14.+H*.32*ss(0.,2.,a)+34.*(1.-exp(-max(a,0.)/14.));
   float b=uT-tb,ht=ss(0.,7.,b)*(1.-ss(24.,60.,b))*(.35+.5*min(vol,1.6))*(a>0.?.75:1.);

@@ -14,14 +14,14 @@ function moment(F,e,T,C,calm){
   if(e==4){mote=[1,.9*ss(3,18,T),.03,0];top=1150;cloud=[.3,1,.35,0]}
   if(e==1)mote=[4,.3,0,0],top=700;
   if(e==5){const p=F.torAt(T),k=ss(0,5,T)*(1-ss(62,70,T));tor=[p[0],k,p[1],F.tor.w];cloud=[mix(.26,1.05,ss(0,6,T)),1.1,.35,1];top=1500;mote=[2,.8*k,0,0];
-    const g=C*.9,i=Math.floor(g),f=g-i,h=Math.sin(i*91.7)*43758.5,q=h-Math.floor(h);flash=(q>.45?1:0)*k*(calm?.35:1.5)*Math.exp(-f*5)*(.6+.4*Math.sin(f*40)*(calm?0:1))}
-  if(e==6)top=520;
+    const g=C*.9,i=Math.floor(g),f=g-i,h=Math.sin(i*91.7)*43758.5,q=h-Math.floor(h);flash=(q>.45?1:0)*k*(calm?.35:1.5)*Math.exp(-f*5)}
+  if(e==6){top=520;const k=ss(10,34,T)*(1-.45*ss(50,68,T));key=[ep[0],-900,ep[1],900];keyC=[1.5*k,.42*k,.08*k]}
   if(e==7){cloud=[mix(.26,.72,ss(0,16,T)),1,.35,0];mote=[2,ss(2,16,T),0,0];haze=mix(1.1e-5,7e-5,ss(3,24,T));top=600}
   if(e==8){turn=T*T*.0016;const a=Math.min(T,64)/64+Math.max(0,T-64)*.0006,ph=a*19.62-.45,el=Math.sin(ph)*.78,az=Math.cos(ph);day=ss(-.06,.2,el);sun=[...V.norm([az*.9,Math.max(el,.02),.46]),2.6*ss(.0,.22,el)];sunC=[1,mix(.5,.93,ss(.02,.45,el)),mix(.22,.82,ss(.05,.55,el))];cloud=[.34,1,.35,0];haze=mix(1.1e-5,4.5e-5,day);mote=[4,.55,0,0]}
   if(e==9){aur=.085*ss(3,16,T);cloud=[mix(.26,.04,ss(4,40,T)),1,.35,0];haze=mix(1.1e-5,5e-6,ss(20,60,T))}
   // when the lamps are gone the high stars and what is left of a moon do the lighting
-  const gone=e&&e!=8&&e!=9&&!(e==3&&T<12)?ss(.35,0,P)*(e==3?ss(12,26,T):1):0;if(gone>0){sun=[...V.norm([-.55,.62,.46]),.075*gone];sunC=[.62,.78,1]}
-  const keyL=(keyC[0]*.35+(e==3&&T<9?sun[3]*.6:0)),L=P+Math.min(1,Q*1.3)*.3+keyL+day*1.5+flash*.15;
+  const gone=e&&e!=8&&e!=9&&!(e==3&&T<12)?(e==2||e==6?ss(.95,.35,P):ss(.35,0,P))*(e==3?ss(12,26,T):1):0;if(gone>0){sun=[...V.norm([-.55,.62,.46]),(e==2||e==6?.15:.075)*gone];sunC=[.62,.78,1]}
+  const keyL=(keyC[0]*.35+(e==3&&T<9?sun[3]*.6:0)+(e==6?keyC[0]*.42:0)),L=P+Math.min(1,Q*1.3)*(e==3?.9:.3)+keyL+day*1.5+flash*.15;
   // the eye takes a while to open in the dark
   const open=e==9?mix(3.5,15,ss(44,68,T)):e==4?6:7.5,dk=ss(.42,0,L),exp=Math.exp(mix(Math.log(1.25/(.55+.45*Math.max(L,.4))),Math.log(open),dk*dk));
   const dark=Math.pow(sat(1-L*1.6),2.5)*(1-day);
@@ -37,7 +37,8 @@ function stand(F,e,T,ct,at){
   const[x,z]=F.ep,o=(a,r,h,c)=>[[c[0]+Math.sin(a)*r,h,c[2]+Math.cos(a)*r],c];
   switch(e){
     case 1:return o(-.55+ct*.016,980-ct*3,250,[x,50,z]);
-    case 2:{const k=ss(43,62,T);return[[mix(x*.35-330,x*.3-500,k),mix(250,350,k)+30*(F.S-1),mix(-230,-820,k)],[mix(x*.5,60,k),mix(60,70,k),mix(1900,300,k)]]}
+    case 2:{ // on the shore as it comes; lifted over it; then turning to see where it goes
+      const k=ss(24,35,T),q=ss(40,66,T);return[[mix(-980,-760,k)+q*260,mix(165,330,k)+45*(F.S-1),mix(1040,1130,k)-q*120],[mix(mix(420,560,ss(8,24,T)),40,k),mix(75,60,k),mix(2350,-250,k)]]}
     case 3:{const k=ss(9,30,T);return o(-.35+ct*.007,mix(2150,2500,k),mix(330,520,k),[x,mix(270,330,ss(10,20,T)),z])}
     case 4:return o(.5+ct*.014,mix(900,1750,ss(5,45,T)),mix(270,460,ss(5,45,T)),[x*.8,50,z*.8]);
     case 5:{const p=F.torAt(Math.min(T,58)),a=.75+ct*.006;return[[p[0]*.72+Math.sin(a)*1650,260,p[1]*.8+Math.cos(a)*1500],[p[0],330,p[1]]]}
