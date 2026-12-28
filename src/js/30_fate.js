@@ -10,6 +10,7 @@ function fates(city,e,ep,S){
   const nz=(x,z)=>{const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};const i=Math.floor(x),j=Math.floor(z),u=ss(0,1,x-i),v=ss(0,1,z-j);return mix(mix(h(i,j),h(i+1,j),u),mix(h(i,j+1),h(i+1,j+1),u),v)};
   if(e==5){const t=(2350-ep[1])/72;tor.w=ep[0]-1250*Math.sin(t*.105+ep[0]*.001)}
   const torAt=t=>[tor.w+1250*Math.sin(t*.105+ep[0]*.001),2350-72*t];
+  const path=[];for(let t=0;t<72;t+=.2)path.push(torAt(t));
   const blockT=(i,j)=>{const x=(i+.5)*PX,z=(j+.5)*PZ,d=Math.hypot(x-ep[0],z-ep[1])*(.72+.56*nz(i*.45+9,j*.45+9))+nz(i*1.7,j*1.7)*130;return 2.5+50*Math.pow(d/(3500*(.75+.25*S)),.8)};
   const seaAt=(x,z)=>9+(coast(x)+2400+(x-ep[0])**2*6e-5-z)/150;
   // the grid is cut into districts, and they go in an order of their own
@@ -21,10 +22,10 @@ function fates(city,e,ep,S){
     let tc=INF,m=0,d=[Math.cos(an),Math.sin(an)],tp=INF,tb=INF,rate=1,arr=INF;
     if(e==1){arr=l/420;tp=arr+1.5+r[0]*r[0]*15;if(r[1]>.07/S){tc=arr+2.5+Math.pow(r[2],.9)*27/Math.sqrt(S);m=H>60&&r[3]<.5?2:1}if(r[4]<.085)tb=arr+5+r[0]*18;if(hero){tc=35;m=2;d=V2(-.55,.83)}rate=.9+.3*r[4]}
     if(e==2){arr=seaAt(b.x,b.z);const A=100+60*S;tp=arr-7+r[0]*5;d=V2((r[1]-.5)*.7,-1);
-      if(H<60){m=4;tc=arr+r[2]*3}else if(H<A){m=r[3]<.55?4:2;tc=arr+1+r[2]*7}else if(r[3]<.6){m=2;tc=arr+3+r[2]*17}if(hero){m=2;tc=61;d=V2(.35,-.94)}rate=.8+.3*r[4];if(b.kind>1){m=b.kind==3?2:4;tc=arr+(b.kind==3?1.5:.2)}}
+      if(H<60){m=4;tc=arr+r[2]*3}else if(H<A){m=4;tc=arr+.4+r[2]*r[2]*4}else if(r[3]<.6){m=2;tc=arr+3+r[2]*17}if(hero){m=2;tc=61;d=V2(.35,-.94)}rate=.8+.3*r[4];if(b.kind>1){m=b.kind==3?2:4;tc=arr+(b.kind==3?1.5:.2)}}
     if(e==3){arr=9+l/520;tp=Math.min(arr,9+r[0]*.5);tc=arr+r[2]*.5;d=[dx,dz];const c=Math.exp(-l/(950*S+150));if(l<1250*S||H<45||r[3]<.25){m=3;rate=.16+1.35*c}else{m=2;rate=1.5+.9*r[4]}if(r[1]<.2)tb=arr+1+r[0]*7}
     if(e==4){tb=1+Math.min(44,l/(78+30*S)*(.65+.7*nz(b.x/420,b.z/420)))+r[0]*4;tp=tb-2+r[1]*3;arr=tb;if(r[3]>.1){m=H>110&&r[4]<.35?2:1;tc=tb+11+r[2]*15}if(hero){tb=30;tc=55;m=1}rate=1}
-    if(e==5){const Rk=330+110*S;let best=1e9,bt=0;for(let t=0;t<72;t+=.2){const p=torAt(t),q=Math.hypot(p[0]-b.x,p[1]-b.z);if(q<best){best=q;bt=t}if(q<Rk&&tc==INF)tc=t+r[2]*1.2;if(q<680&&tp==INF)tp=t+r[0]*2;if(q<650&&arr==INF)arr=t}
+    if(e==5){const Rk=330+110*S;let best=1e9,bt=0;for(let i=Math.max(0,Math.floor((2350-b.z-950)/14.4)),i1=Math.min(path.length,Math.ceil((2350-b.z+950)/14.4));i<i1;i++){const t=i*.2,p=path[i],u=p[0]-b.x,w=p[1]-b.z,q=Math.sqrt(u*u+w*w);if(q<best){best=q;bt=t}if(q<Rk&&tc==INF)tc=t+r[2]*1.2;if(q<680&&tp==INF)tp=t+r[0]*2;if(q<650&&arr==INF)arr=t}
       if(tc<INF)m=H>100&&r[3]<.5?2:r[1]<(H>60?.7:.4)?5:1;else if(best<900&&r[3]<.75){tc=bt+r[2]*3;m=H>60?2:1}
       if(m==2){const p=torAt(tc),q=[b.x-p[0],b.z-p[1]];d=V2(-q[1]-q[0]*.5,q[0]-q[1]*.5);rate=1.3}if(tc<INF&&tb==INF&&r[4]<.03)tb=tc-2}
     if(e==6){tc=blockT(b.i,b.j);m=6;tp=tc-.4-r[0]*2.5;d=V2(-dx+(r[1]-.5)*1.4,-dz+(r[2]-.5)*1.4);arr=tc}
