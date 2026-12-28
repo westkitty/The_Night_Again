@@ -17,10 +17,10 @@ void main(){
     float vis=1.;vec4 o4=vec4(0.);
     float dl=z<.99999?l:1e6;
     float m=acos(clamp(dot(D,A/lm),-1.,1.))*lm;
-    c+=vec3(1.,.82,.6)*uMet.w*(step(lm*.8,dl)*(60.*exp(-m*m/9000.)+5.*exp(-m/160.))+.25*exp(-m/900.));
+    c+=vec3(1.,.82,.6)*uMet.w*(step(lm*.8,dl)*(90.*exp(-m*m/2600.)+4.*exp(-m/110.))+.20*exp(-m/800.));
     vec3 n=normalize(cross(A,B));float off=abs(dot(D,n));vec3 u=normalize(A),v=normalize(cross(n,u));
     float an=atan(dot(D,v),dot(D,u)),am=atan(dot(B,v),dot(B,u));float s=an/am;
-    if(s>0.&&s<1.&&dl>lm*.8)c+=mix(vec3(1.,.7,.4),vec3(.8,.3,.12),s)*uMet.w*2.4*pow(1.-s,1.6)*exp(-pow(off/(.003+.018*s),2.));
+    if(s>0.&&s<1.&&dl>lm*.8)c+=mix(vec3(1.,.7,.4),vec3(.8,.3,.12),s)*uMet.w*2.4*pow(1.-s,1.6)*exp(-pow(off/(.0016+.016*s),2.))*(.55+.9*textureLod(uN2,vec2(s*2.1-uT*.35,off*22.+.3),0.).g);
   }
   o=vec4(c,1.);
 }
