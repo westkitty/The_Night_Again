@@ -26,7 +26,7 @@ void main(){
   vec3 c=vec3(.0010,.0015,.0030)*(1.+1.4*exp(-y*7.));
   c+=uGlow.x*(vec3(1.,.58,.34)*.085*exp(-y*7.)*toC+vec3(.60,.46,.46)*.026*exp(-y*1.9)*toC+vec3(.0025,.004,.0095));
   c+=vec3(1.,.30,.06)*uGlow.y*(.30*exp(-y*4.)+.045);
-  if(day<1.&&uSun.w>0.&&uE!=3)c+=uSunC*uSun.w*(1.-day)*(.09*pow(sat(mu),5.)*.5+.45*pow(sat(mu),160.)+.018)*(1.+2.*exp(-y*6.))*.5;
+  if(day<1.&&uSun.w>0.)c+=uSunC*uSun.w*(1.-day)*(.09*pow(sat(mu),5.)*.5+.45*pow(sat(mu),160.)+.018)*(1.+2.*exp(-y*6.))*.5;
   if(day>0.){
     vec3 z=mix(vec3(.045,.065,.15),vec3(.115,.27,.62),ss(0.,.45,se)),hz=mix(vec3(1.,.40,.15),vec3(.58,.70,.82),ss(.05,.5,se));
     vec3 s=mix(z,hz,exp(-y*3.6)*(.40+.60*ss(-1.,.9,mu)));
@@ -36,7 +36,8 @@ void main(){
   if(uAur>0.)c+=aurora(d)*uAur;
   vec3 kd=uKey.xyz-uCam;float kl=length(kd);
   c+=uKeyC*(.05*pow(sat(dot(d,kd/kl)),3.)+.010)/(1.+kl*kl/(uKey.w*uKey.w)*.05);
+  //#hook sky
   o=vec4(c,1.);
-  float ds,j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec4 k=clouds(uCam,d,uE==5?12:9,j,c*.9,ds);
+  float ds,j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec4 k=clouds(uCam,d,SKYSTEPS,j,c*.9,ds);
   oc=vec4(c*k.a+k.rgb,k.a);
 }
