@@ -1,5 +1,7 @@
 # The Night, Again
 
+**[Open it](https://westkitty.github.io/The_Night_Again/)**
+
 One city, one night, nine endings, drawn live in the browser. A disaster takes the city apart completely. Then time runs backward and it is whole again.
 
 Sound on, full screen, and give it time. Left alone, it plays through all nine and stops at the last.
@@ -56,9 +58,7 @@ node tests/check_browser.js live
 node tests/check_browser.js phone
 ```
 
-## Publishing
-
-The included workflow publishes to GitHub Pages once Pages is turned on in the repository settings with GitHub Actions as its source. Until then, its publish step is skipped.
+Pushing to the default branch deploys `index.html` to GitHub Pages.
 
 ## Credits
 

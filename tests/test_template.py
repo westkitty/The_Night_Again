@@ -1,4 +1,4 @@
-"""Validate the starter using Python's standard library."""
+"""Validate the project using Python's standard library."""
 
 import json
 import re
@@ -15,7 +15,7 @@ ISSUES = ".github/ISSUE_TEMPLATE"
 REQUIRED_FILES = (
     "README.md", "CONTRIBUTING.md", "SECURITY.md", "PROJECT_STATE.md",
     "FEATURE_MATRIX.md", "EVIDENCE.md", "LICENSE", ".gitignore", ".nojekyll",
-    "index.html", "styles.css", "app.js", PAGES, VALIDATE,
+    "index.html", "src/page.html", "src/build.py", "src/sound/SOURCES.md", PAGES, VALIDATE,
     ".github/PULL_REQUEST_TEMPLATE.md", ".github/RELEASE_CHECKLIST.md",
     f"{ISSUES}/config.yml", f"{ISSUES}/bug.yml", f"{ISSUES}/feature.yml",
     "docs/DEPLOYMENT.md", "docs/GITHUB_PROJECTS.md", "tests/test_template.py",
@@ -36,7 +36,7 @@ class PageParser(HTMLParser):
         self.text.append(data)
 
 
-class TemplateTests(unittest.TestCase):
+class ProjectTests(unittest.TestCase):
     def test_required_files(self):
         for path in REQUIRED_FILES:
             with self.subTest(path=path):
@@ -60,29 +60,6 @@ class TemplateTests(unittest.TestCase):
             if tag.get("name") == "viewport"
         ]
         self.assertTrue(any("width=device-width" in viewport for viewport in viewports))
-
-    def test_local_assets(self):
-        page = self.parse_page()
-        styles = {
-            tag.get("href") for tag in page.tags.get("link", [])
-            if tag.get("rel") == "stylesheet"
-        }
-        scripts = {tag.get("src") for tag in page.tags.get("script", [])}
-        self.assertTrue(styles & {"styles.css", "./styles.css"})
-        self.assertTrue(scripts & {"app.js", "./app.js"})
-
-    def test_project_placeholders_are_marked_as_examples(self):
-        page = self.parse_page()
-        visible_text = " ".join(page.text)
-        self.assertFalse({"project_name", "project_purpose"} & page.tags.keys())
-        placeholders = ("<PROJECT_NAME>", "<PROJECT_PURPOSE>")
-        if any(marker in visible_text for marker in placeholders):
-            self.assertTrue(all(marker in visible_text for marker in placeholders))
-            self.assertIn("Static starter preview", visible_text)
-            self.assertIn("Set up your project", visible_text)
-            readme = (ROOT / "README.md").read_text(encoding="utf-8")
-            for marker in placeholders:
-                self.assertIn(marker, readme)
 
     def test_pages_actions_and_permissions(self):
         source = (ROOT / PAGES).read_text(encoding="utf-8")

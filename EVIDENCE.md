@@ -12,16 +12,13 @@ Add a record when you verify a change. Capture the exact commit and target envir
 | Artifact | Actions run, deployment URL, log, screenshot, or other reviewable evidence |
 | Known limitations | Checks outside the scope, unresolved failures, and dependencies |
 
-## Initial template evidence
+## First version
 
-| Field | Initial record |
+| Field | Record |
 | --- | --- |
-| Date | 2026-12-09 (America/Detroit) |
-| Change | Static starter, GitHub workflows, tests, and project guides in the commit introducing this record |
-| Environment | macOS 27.2.1, Python 3.13 and 3.15, Ruby/Psych 5.3.1, Node 26, Chrome 158, actionlint 1.7.11 |
-| Commands | `python3 -m unittest discover -s tests -v`, `actionlint`, and `node --check app.js` from the repository root. Serve the four staged site files under a repository subpath, then load the page and use Tab and Space to reach and check a setup item. |
-| Result | PASS locally. Eight tests passed with YAML parsing enabled. Both workflows passed actionlint. At 320 and 1440 pixels Chrome loaded the page and local assets, honored the motion preference, fit the viewport, and updated the checklist through keyboard input. |
-| Artifact | Starter files and tests in this commit. GitHub stores the hosted workflow runs and Pages deployment history. |
-| Known limitations | This local record covers a Chrome run with emulated viewport sizes. Capture hosted and project-board verification for each repository separately. |
-
-A repository created from this template starts with its own unverified configuration. Record the first validation run, browser preview, and any live deployment for that repository using the fields above.
+| Date | 2026-12-28 (UTC) |
+| Change | First version, nine endings |
+| Environment | Linux, headless Chromium with software rendering. No graphics hardware. |
+| Commands | `python3 -m unittest discover -s tests -v`, and `node tests/check_browser.js` with `exact`, `live` and `phone` |
+| Result | PASS. Every ending, run forward and back, gave an identical picture. All nine ran, and returned, on the real page without errors or network requests. An emulated 390 by 844 touch screen with reduced motion also passed. |
+| Known limitations | Frame rate not measured on graphics hardware. Sound not heard. Not run in Safari, Firefox or on a physical phone. |
