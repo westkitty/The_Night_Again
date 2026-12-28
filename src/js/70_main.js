@@ -160,7 +160,7 @@ function chrome(dt){awake-=dt;sayT-=dt;const b=document.body.classList,op=open()
 line.addEventListener('input',()=>to(+line.value));$('#go').onclick=begin;
 let manual=false;
 // for tests, and for whoever is keeping this in a building of their own: put the night at an exact moment and draw it once
-window.night={go(){fade=1;requestAnimationFrame(frame)},get state(){return st},get cam(){return cam},get city(){return city},ENDS,BY,PAIRS,FAMILIES,G,KITS,audio,VOICES,SHOTS,drawShot,fates:(e,ep=HOME,S=1,way=0)=>{const x=pick(e),p=x.pair;return fates(city,p?BY[p.a].id:x.e,ep,S,p?{E:BY[p.b],at:p.at,name:p.name}:null,way)},moment,stand,ghosts:()=>MESH,strike,rewind,advance,arm,camera,setHow,catalogue,
+window.night={go(){fade=1;requestAnimationFrame(frame)},get state(){return st},get cam(){return cam},get city(){return city},ENDS,BY,PAIRS,FAMILIES,G,KITS,audio,VOICES,SHOTS,RECORDED:Object.keys(SND),drawShot,fates:(e,ep=HOME,S=1,way=0)=>{const x=pick(e),p=x.pair;return fates(city,p?BY[p.a].id:x.e,ep,S,p?{E:BY[p.b],at:p.at,name:p.name}:null,way)},moment,stand,land,ghosts:()=>MESH,strike,rewind,advance,arm,camera,setHow,catalogue,
   // drive() hands the clock to somebody else; done() gives everything back
   drive(dt,now,W,H){manual=true;cancelAnimationFrame(raf);return turnOf(dt,now,W,H)},begin,done(){manual=true;cancelAnimationFrame(raf);audio.end();const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()},
   shot({e=0,T=0,ep=HOME,S=1,C=40,eye,look,ct,a=0,w=640,h=400,rew=0,way=0,gentle=false}={}){manual=true;document.body.classList.add('on');canvas.width=w;canvas.height=h;sizeGL(w,h);
@@ -174,7 +174,7 @@ function fail(e){console.error(e);document.body.classList.add('sorry')}
   st.order=deal();const q=/[?&]e=([\w]+)/.exec(Q0);
   if(!okGL){document.body.classList.add('sorry');return}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!manual)location.reload()});
-  const go=()=>{try{city=buildCity();initGL(city);panel.inert=true;menu();if(q&&BY[q[1]]){st.order.splice(st.order.indexOf(BY[q[1]].id),1);st.order.unshift(BY[q[1]].id)}if(/[?&]still/.test(Q0))document.body.classList.add('ready');else prime()}catch(e){fail(e)}};
+  const go=async()=>{try{await wakeBeings();city=buildCity();initGL(city);panel.inert=true;menu();if(q&&BY[q[1]]){st.order.splice(st.order.indexOf(BY[q[1]].id),1);st.order.unshift(BY[q[1]].id)}if(/[?&]still/.test(Q0))document.body.classList.add('ready');else prime()}catch(e){fail(e)}};
   // let the page show that it is working before the heavy part begins
   if(/[?&]still/.test(Q0))go();else setTimeout(go,60);
 })();

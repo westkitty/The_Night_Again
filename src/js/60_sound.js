@@ -49,6 +49,10 @@ const VOICES={
   sap:a=>{const v=VOICE.noise(a,'bandpass',190,6,.5);v.stop.push(VOICE.lfo(a,v.f,.23,90));return v},
   siren:a=>{const A=a.c,out=A.createGain(),stop=[];for(const[f,r,p]of[[620,.21,-.6],[540,.17,.5],[700,.27,.1]]){const o=A.createOscillator(),pn=A.createStereoPanner(),lp=A.createBiquadFilter();o.type='triangle';o.frequency.value=f;pn.pan.value=p;lp.frequency.value=900;o.connect(lp);lp.connect(pn);pn.connect(out);o.start();stop.push(o,VOICE.lfo(a,o.frequency,r,170))}return{out,stop,wet:1}},
   pad:a=>{const A=a.c,out=A.createGain(),stop=[];for(const[f,p]of[[55,0],[110,-.3],[164.81,.4],[220,-.6],[246.94,.6],[329.63,.1],[493.88,-.2]]){const o=A.createOscillator(),v=A.createGain(),k=.09*Math.pow(110/Math.max(f,80),.5);v.gain.value=k;o.frequency.value=f*(1+Math.sin(f)*.0015);o.connect(v);v.connect(out);o.start();stop.push(o,VOICE.lfo(a,v.gain,.03+(f%7)*.009,.045))}return{out,stop,wet:1}},
+  creak:a=>{const v=VOICE.noise(a,'bandpass',145,14,.7);v.stop.push(VOICE.lfo(a,v.f,.19,55),VOICE.lfo(a,v.f,.53,22));return v},
+  ice:a=>{const v=VOICE.tones(a,[[1174,.03,.31,.002],[1760,.022,.47,.003],[2637,.012,.71,.002],[3520,.007,1.1,.002]]);return v},
+  crackle:a=>{const v=VOICE.noise(a,'bandpass',3400,2.2,2.4);v.stop.push(VOICE.lfo(a,v.f,17,1700),VOICE.lfo(a,v.f,5.3,900));return v},
+  birds:a=>VOICE.tones(a,[[3120,.018,5.1,.07],[2790,.014,3.7,.05],[3680,.010,6.9,.09]]),
   hum:a=>VOICE.tones(a,[[60,.5,.01],[120,.4,.013],[180,.12,.017]]),city:a=>VOICE.noise(a,'lowpass',420)};
 const audio={on:false,muted:false,v:{},live:0,last:0,next:0,async start(){if(this.on)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const A=this.c=new C();this.on=true;const g=(v=0,to)=>{const n=A.createGain();n.gain.value=v;n.connect(to);return n};
     this.comp=A.createDynamicsCompressor();this.comp.threshold.value=-16;this.comp.ratio.value=5;this.comp.connect(A.destination);this.master=g(this.muted?0:.85,this.comp);

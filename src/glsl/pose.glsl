@@ -93,9 +93,9 @@ Pose pose(vec2 b,float id,float H,vec3 L,vec3 hs,float seed){
     vec2 at=b+d*K.w*ss(0.,40.,t)+v3.xz;float y0=c.y+rise+v3.y+4.*sin(uT*.5+id)*sp;
     float fl=LAND(at)+1.5+r.y*3.,y=max(fl,y0-fall),ld=back>0.?ss(0.,1.2,back-sqrt(max(y0-fl,0.)/10.)):0.;
     o.p=vec3(at.x+(r.x-.5)*30.*ld,y,at.y+(r.z-.5)*30.*ld);
-    o.R=M*rotAx(ax,(r.x-.5)*(sp*1.4+.03*t*sp+ld*2.));
+    o.R=HOLD==1?M:M*rotAx(ax,(r.x-.5)*(sp*1.4+.03*t*sp+ld*2.));
     o.brk=ss(0.,.8,t);o.ero=.13+.22*sp+.35*ld;o.h*=mix(1.,.45+.2*r.y,ld);gone=step(r.z,.40);lay=ld;
-    if(HOLD>0){gone=0.;o.brk=.002;o.ero=0.;if(rise>K.y*.93)o.h*=0.;} // taken whole, with its lights on
+    if(HOLD==1){gone=0.;o.brk=.002;o.ero=0.;}if(HOLD>0)o.h*=1.-ss(.84,.97,rise/K.y); // taken whole, with its lights on
   }
 #endif
 #if MECHS&512
@@ -123,11 +123,12 @@ Pose pose(vec2 b,float id,float H,vec3 L,vec3 hs,float seed){
 #endif
 #if MECHS&2048
   if(m==11){ // something comes down on it from above. K.x: how long that takes
-    float cl=mix(H+2.,2.,sat(tau/K.x)*sat(tau/K.x)),top=L.y+hs.y,p=sat((top-cl)/max(top,1.));
+    float un=K.y>0.?ss(0.,K.z,uT-K.y):0.;if(un>=1.)DONE // whatever it was has got up again
+    float cl=mix(mix(H+2.,2.,sat(tau/K.x)*sat(tau/K.x)),H+2.,un),top=L.y+hs.y,p=sat((top-cl)/max(top,1.));
     vec2 od=normalize(L.xz+(r.xz-.5)*20.+.01);
     float y=min(L.y,max(cl-hs.y*.3,LAND(b)+.8+r.x*2.5));
     o.p.y+=y-L.y;o.p.xz+=od*(6.+H*.16*r.y)*p;o.h.y*=mix(1.,.20,p);o.h.xz*=1.+.25*p;
-    o.R=rotAx(ax,(r.x-.5)*.9*p);o.brk=ss(0.,.05,p);o.ero=.10*ss(0.,.3,p)+.44*p;lay=ss(0.,1.5,tau-K.x);gone=step(r.z,.30);
+    o.R=rotAx(ax,(r.x-.5)*.9*p);o.brk=ss(0.,.05,p);o.ero=.10*ss(0.,.3,p)+.44*p;lay=ss(0.,1.5,tau-K.x)*(1.-un);gone=step(r.z,.30);
   }
 #endif
 #if MECHS&4096

@@ -21,6 +21,7 @@ uniform vec4 uFl;          // lightning: place, strength
 uniform vec4 uCl;          // cloud: how much, brightness, lowering, turn
 const vec2 PITCH=vec2(120.,84.);
 const float MAPW=7680.;
+const vec3 EYE=vec3(.071,.664,-.408),NOSE=vec3(-.002,.604,-.480); // on Dexter, as he was modelled
 float h1(float n){uint x=floatBitsToUint(n+.5)*747796405u+2891336453u;x=((x>>((x>>28u)+4u))^x)*277803737u;x=(x>>22u)^x;return float(x)*(1./4294967296.);}
 float h2(vec2 p){ivec2 i=ivec2(floor(p));uint x=uint(i.x)*1597334677u^uint(i.y)*3812015801u;x=((x>>((x>>28u)+4u))^x)*277803737u;x=(x>>22u)^x;return float(x)*(1./4294967296.);}
 vec3 h3(float n){return vec3(h1(n),h1(n*1.37+17.3),h1(n*2.11+91.7));}
