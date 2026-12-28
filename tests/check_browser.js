@@ -64,7 +64,14 @@ const url = 'file://' + path.resolve(__dirname, '../index.html') + '?noise=32', 
     // drawing without a graphics card takes seconds a frame, and hands would have to wait for it: once the real
     // loop has been seen to run, frames are drawn only when asked for
     await p.addInitScript(() => { const real = window.requestAnimationFrame.bind(window); let held = null; window.frames_ = 0; window.hold = false; window.requestAnimationFrame = f => window.hold ? (held = f, 0) : real(t => { window.frames_++; f(t) }); window.draw = () => { const f = held; held = null; f && f(performance.now()) } });
-    await p.goto(url); await p.waitForSelector('body.ready', { timeout: 60000 }); await p.waitForFunction(() => window.frames_ > 1, null, { timeout: 60000 }); await p.evaluate(() => { window.hold = true }); await p.click('#go');
+    // the first drawings can hold the browser for a long time after it says it is ready, so the first press is given
+    // as long as they are; the times are printed, so that a slow machine can be told from a stuck page
+    const at = Date.now(), times = [], mark = n => times.push(n + ' ' + (Date.now() - at) + 'ms');
+    try {
+      await p.goto(url); await p.waitForSelector('body.ready', { timeout: 60000 }); mark('ready');
+      await p.waitForFunction(() => window.frames_ > 1, null, { timeout: 60000 }); await p.evaluate(() => { window.hold = true }); mark('drawn');
+      await p.click('#go', { timeout: 120000 }); mark('begun');
+    } finally { console.log('  ' + times.join(', ')) }
     const st = () => p.evaluate(() => { const s = night.state; return { mode: s.mode, e: s.e, T: s.T, C: s.C, frozen: s.frozen, how: s.how, S: s.F && s.F.S, D: s.F && s.F.D, key: s.F && s.F.key } });
     // programs are not made here: this is about time and hands, and exact has already drawn every one
     await p.evaluate(() => { window.hit = (e, ep = [60, 150], S = 1) => { night.strike(e, ep, S); if (night.state.pend) night.land() } });
