@@ -40,6 +40,20 @@ def rig(path):
     return {"name": [m.get("name", "") for m in nodes], "par": par, "L": hang, "joints": skin["joints"], "ib": floats(skin["inverseBindMatrices"])}
 
 
+def catalogue():
+    """docs/ENDINGS.md, from the register itself. Needs Node; the page does not."""
+    import subprocess
+    show = """import*as N from'./museum/src/nightCore.generated.mjs';const F=Object.fromEntries(N.FAMILIES),c=N.buildCity();let o='';
+for(const E of N.ENDS.slice(1)){const f=N.fates(c,E.id,[60,150],1),n=f.F.filter(x=>x.m).length;o+=`| ${E.id} | **${E.name}** | ${F[E.family]} | ${E.line} | ${E.D>200?'waits for you':E.D+' s'} | ${E.beats.map(b=>Math.round(b)).join(', ')} | ${E.shots.length} | ${E.ask} | ${n?n.toLocaleString('en'):'none'} |\\n`}
+o+='\\n## Two endings in one night\\n\\nThese are not counted among the '+(N.ENDS.length-1)+'.\\n\\n| Night | First | Then | After | |\\n|---|---|---|---|---|\\n';for(const p of N.PAIRS)o+=`| **${p.name}** | ${N.BY[p.a].name} | ${N.BY[p.b].name} | ${p.at} s | ${p.line} |\\n`;process.stdout.write(o)"""
+    m = HERE.parent / "museum/src/nightCore.generated.mjs"; m.write_text(core(), encoding="utf-8")
+    try: body = subprocess.run(["node", "--input-type=module", "-e", show], cwd=HERE.parent, capture_output=True, text=True, check=True).stdout
+    finally: m.unlink()
+    return ("# The endings\n\nMade from the register by `python3 src/build.py --catalogue`. Do not edit by hand.\n\n"
+            "Beats: first sign, strike, height, aftermath, in seconds. Buildings: how many of the 10,801 meet some end, at the usual place and size.\n\n"
+            "| | Ending | Kind | | Lasts | Beats | Stands | A touch decides | Buildings |\n|---|---|---|---|---|---|---|---|---|\n" + body)
+
+
 def core():
     """The city and its endings without any pictures or sound: what the museum's model is moved by."""
     names = ["05_endings", "10_math", "20_city", "30_fate", "45_beings", "50_scene"]
@@ -54,6 +68,7 @@ if __name__ == "__main__":
     out = HERE.parent / "index.html"
     out.write_text(build(), encoding="utf-8")
     print(out.name, out.stat().st_size, "bytes")
+    if "--catalogue" in __import__("sys").argv: (HERE.parent / "docs/ENDINGS.md").write_text(catalogue(), encoding="utf-8")
     out = HERE.parent / "museum/src/nightCore.generated.js"
     out.write_text(core(), encoding="utf-8")
     print(out.name, out.stat().st_size, "bytes")

@@ -16,7 +16,7 @@ uniform vec4 uGlow;        // light the whole city throws up, whole-city heat, d
 uniform vec4 uSun;         // direction, strength
 uniform vec3 uSunC;
 uniform vec4 uKey;         // a light with a place: position, reach
-uniform vec3 uKeyC;
+uniform vec3 uKeyC;uniform float uKeyS; // its colour, and how much of it the air takes up
 uniform vec4 uFl;          // lightning: place, strength
 uniform vec4 uCl;          // cloud: how much, brightness, lowering, turn
 const vec2 PITCH=vec2(120.,84.);

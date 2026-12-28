@@ -35,7 +35,7 @@ vec4 clouds(vec3 ro,vec3 rd,int N,float jit,vec3 hor,out float dist){
       c+=vec3(1.,.60,.35)*uGlow.x*(.230/pow(1.+r2/1.1e7,1.35)+.006)*exp(-h*3.4)*(1.-.45*d);
       vec2 f=p.xz-uEp*.5;c+=vec3(1.,.30,.07)*uGlow.y*1.7/pow(1.+dot(f,f)/8e6,1.4)*exp(-h*3.)*(1.-.35*d);
       c+=uSunC*uSun.w*sh*ph*.42*SUNCLOUD;
-      vec3 k=uKey.xyz-p;c+=uKeyC*.30/(1.+dot(k,k)/(uKey.w*uKey.w*4.))*(1.-.4*h);
+      vec3 k=uKey.xyz-p;c+=uKeyC*uKeyS*.30/(1.+dot(k,k)/(uKey.w*uKey.w*4.))*(1.-.4*h);
       if(uFl.w>.002){vec3 z=uFl.xyz-p;float l=length(z);c+=vec3(.62,.72,1.)*uFl.w*(1.9*exp(-l/420.)+.24*exp(-l/1600.));}
       //#hook cloudlight
       float a=1.-exp(-d*dt*.0085);vec3 far=mix(hor,c,exp(-t/21000.));

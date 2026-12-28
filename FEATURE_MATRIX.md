@@ -2,13 +2,21 @@
 
 | Capability | Status | Verification |
 | --- | --- | --- |
-| Nine endings | Verified | See [EVIDENCE.md](EVIDENCE.md) |
-| Exact rewind | Verified | `node tests/check_browser.js exact` |
-| Every ending ends, automatic order | Verified | `node tests/check_browser.js live` |
-| Camera, time arc and corner menu, by mouse and key | Verified | `node tests/check_browser.js hands` |
-| Moving time never moves the camera | Verified | `node tests/check_browser.js hands` |
-| Touch and reduced motion | Verified in emulation | `node tests/check_browser.js phone` |
+| Twenty-four endings, each whole and distinct | Verified | `register`, [docs/evidence](docs/evidence) |
+| Eight pairs, settled once | Verified | `exact`, `live` |
+| Exact rewind, all 32 | Verified | `exact` |
+| Same place, size and variation, same night | Verified | `register` |
+| What Dexter sits on gets up | Verified | `register`, `museum/tests` |
+| Every ending ends and is undone | Verified | `live` |
+| Camera, clock, stepping, catalogue, by mouse and key | Verified | `hands` |
+| Five ways to spend the night | Partly | Each can be chosen, and Intervene and Compound are exercised. The long run of the Endless Night has not been watched |
+| Moving time never moves the camera | Verified | `hands` |
+| Touch, small windows, reduced motion | Verified in emulation | `phone` |
+| Gentle holds flashes down | Verified by number | `register` |
+| Sound: same twice, every ending different | Verified by number | `sound`. Not heard |
+| Somebody else can hold the clock | Verified | `hosted` |
 | Single offline file | Verified | `tests/test_build.py` |
+| Museum table | Proposed | [docs/MUSEUM.md](docs/MUSEUM.md) |
 | Frame rate on graphics hardware | Not run | |
-| Sound mix | Not run | Runs without errors; not heard |
-| Pages deployment | Ready | Actions run and live URL |
+| Safari, Firefox, physical phones | Not run | |
+| Pages deployment | Not done | Follows a merge to `main` |

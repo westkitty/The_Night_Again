@@ -54,7 +54,7 @@ void main(){
 {vec3 e2;float a2;sh*=exp(-60.*med(p+uSun.xyz*110.,e2,a2));}
 #endif
 li+=uSunC*uSun.w*sh*ph*2.6;}
-    vec3 k=uKey.xyz-p;li+=uKeyC*.22/(1.+dot(k,k)/(uKey.w*uKey.w));
+    vec3 k=uKey.xyz-p;li+=uKeyC*uKeyS*.22/(1.+dot(k,k)/(uKey.w*uKey.w));
     if(uFl.w>.002)li+=vec3(.62,.74,1.)*uFl.w*.45*exp(-length(p-uFl.xyz)/900.);
     //#hook airlight
     float s=d+hz,a=1.-exp(-s*dt);

@@ -35,7 +35,7 @@ void main(){
   }
   if(uAur>0.)c+=aurora(d)*uAur;
   vec3 kd=uKey.xyz-uCam;float kl=length(kd);
-  c+=uKeyC*(.05*pow(sat(dot(d,kd/kl)),3.)+.010)/(1.+kl*kl/(uKey.w*uKey.w)*.05);
+  c+=uKeyC*uKeyS*(.05*pow(sat(dot(d,kd/kl)),3.)+.010)/(1.+kl*kl/(uKey.w*uKey.w)*.05);
   //#hook sky
   o=vec4(c,1.);
   float ds,j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec4 k=clouds(uCam,d,SKYSTEPS,j,c*.9,ds);

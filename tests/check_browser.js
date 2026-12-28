@@ -88,7 +88,7 @@ const url = 'file://' + path.resolve(__dirname, '../index.html') + '?noise=32', 
       assert.equal(found, await p.evaluate(() => night.ENDS.length - 1), 'the catalogue is not the register');
       // moving time leaves the camera alone, to the last digit
       const q = await p.evaluate(() => { const r = document.querySelector('#line').getBoundingClientRect(); return [r.x + r.width * .7, r.y + r.height / 2] }); await tap(...q); const c5 = await cam(); assert(Math.abs(c5.T - c4.T) > 3, 'the line must move time ' + c4.T + ' ' + c5.T); assert(far(c4.eye, c5.eye) < 1e-3 && far(c4.dir, c5.dir) < 1e-6, 'time must not move the camera');
-      if (process.argv[4]) { await p.evaluate(() => draw()); await p.screenshot({ path: process.argv[4] }) }
+      if (process.argv[4] && process.argv[4] !== '-') { await p.evaluate(() => draw()); await p.screenshot({ path: process.argv[4] }) }
       if (!phone) { await p.locator('#fams [role=tab]').first().focus(); await p.keyboard.press('ArrowRight'); assert.equal(await p.locator('#fams [role=tab]').nth(1).getAttribute('aria-selected'), 'true', 'arrows move between families') }
       await p.locator('#list button[data-id]').first().click(); await run(.1); s = await st(); assert(s.mode === 'rewind' || s.mode === 'alive', 'choosing an ending must first undo this one: ' + s.mode); const c6 = await cam(); assert(far(c5.eye, c6.eye) < 1e-3, 'a rewind must not move a camera that is yours');
       await run(30); await p.keyboard.press('Escape'); assert.equal(await p.getAttribute('#hub', 'aria-expanded'), 'false', 'Escape closes it'); await p.keyboard.press('c'); assert.equal((await cam()).own, false, 'C must give the camera back');
