@@ -1,54 +1,65 @@
-# Project Template
+# The Night, Again
 
-A framework-neutral starting point for a GitHub project. It pairs an editable static site with issue forms, pull request and release checklists, test automation, and a record of what has been verified.
+One city, one night, nine endings, drawn live in the browser. A disaster takes the city apart completely. Then time runs backward and it is whole again.
 
-## Create a repository
+Sound on, full screen, and give it time. Left alone, it plays through all nine and stops at the last.
 
-1. On the [template repository](https://github.com/westkitty/Project-Template), choose **Use this template → Create a new repository**. Set your project name and visibility, then clone the new repository.
-2. Customize the starter using the checklist below.
-3. Preview locally and run validation before publishing.
+## The endings
 
-### Customize
+1. **Earthquake**
+2. **The Sea**
+3. **Impact**
+4. **Firestorm**
+5. **Tornado**
+6. **The Ground Opens**
+7. **Deep Freeze**
+8. **Abandonment**: nothing strikes, and a thousand years pass in a minute
+9. **Blackout**: a solar storm. Nothing is destroyed. It is the only one that waits for you to bring the lights back
 
-- [ ] Replace `<PROJECT_NAME>` and `<PROJECT_PURPOSE>` in the starter HTML (written there as HTML entities). Set its title, theme color, and appropriate next steps.
-- [ ] Rewrite this README for your project. Set the repository URL, owner, status, and date in [PROJECT_STATE.md](PROJECT_STATE.md).
-- [ ] Set `<SECURITY_CONTACT>` to a private reporting route and define supported versions in [SECURITY.md](SECURITY.md).
-- [ ] Review the MIT license, templates, and any tests that need to change with your project. Update the issue chooser’s documentation link if you want it to point to your repository. Keep the existing copyright and license notice with substantial portions of this template.
-- [ ] If you publish a site, set the Pages source, verify the deployment, and record its live URL and evidence.
-- [ ] If you track work in GitHub Projects, link a board using the setup guide.
+One window stays lit through all of them.
 
-## Preview and validate
+## Controls
 
-From the repository root with Python 3 installed:
+- Click or tap the city to begin an ending there. Hold longer for a larger one.
+- 1 to 9 choose an ending. So does the list at the bottom.
+- Click or press Space to stop time, and again to let it run. You can still fly while it is stopped.
+- R rewinds. Scroll, or drag the line at the bottom, to move through time by hand.
+- Drag to look. W A S D or the arrow keys fly, Q and E go down and up, Shift is faster. On a touch screen, two fingers fly forward. After a while the camera takes over again.
+- F for full screen, M for sound.
+
+It contains bright flashes and the destruction of a city. Nobody is shown. It respects the system's reduced-motion setting with softer flashes, less shaking and a slower rewind.
+
+## How the rewind works
+
+Nothing is simulated step by step. When an ending begins, each building is given its fate: when it falls, how, and which way. After that, every fragment, flame and wave is worked out directly from the time on the clock, so running the clock backward undoes everything exactly. `tests/check_browser.js` checks that the pictures match pixel for pixel.
+
+The collapses are staged to look right. They are not engineering predictions.
+
+## Running it offline
+
+`index.html` is the whole thing: one file, no network requests. Open it in a current browser with WebGL 2 and graphics acceleration. It lowers its own resolution on slower graphics hardware.
+
+## Building
+
+`src/` holds the page, scripts, shaders and recordings. This puts them together and writes `index.html`:
 
 ```sh
-python3 -m http.server --bind 127.0.0.1 8000
+python3 src/build.py
 ```
 
-Open <http://127.0.0.1:8000/>. Edit `index.html`, `styles.css`, or `app.js` and reload. The starter has no build step or external runtime dependency.
+Checks, the second of which needs Playwright:
 
 ```sh
 python3 -m unittest discover -s tests -v
+node tests/check_browser.js exact
+node tests/check_browser.js live
+node tests/check_browser.js phone
 ```
 
-Tests use the Python standard library. If Ruby with its bundled Psych YAML parser is present, the suite also parses the workflow and issue-template YAML. Otherwise it reports that syntax check as skipped. The validation workflow runs on pushes and pull requests.
+## Publishing
 
-## Publish to GitHub Pages
+The included workflow publishes to GitHub Pages once Pages is turned on in the repository settings with GitHub Actions as its source. Until then, its publish step is skipped.
 
-In the new repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Pages settings are repository-level configuration. A repository created from this template needs its own source selection even though it inherits the workflow.
+## Credits
 
-The deployment workflow uses the repository's configured default branch instead of a hardcoded branch name. Push to that branch or select it in **Actions → Deploy GitHub Pages → Run workflow**. Verify the URL shown in the successful deployment. The [deployment guide](docs/DEPLOYMENT.md) covers the artifact contents, environment, and troubleshooting.
-
-## Documentation
-
-| File | Use |
-| --- | --- |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Acceptance criteria, focused changes, and review |
-| [SECURITY.md](SECURITY.md) | Private reporting and supported versions |
-| [PROJECT_STATE.md](PROJECT_STATE.md) | Current status, open work, and where to resume |
-| [FEATURE_MATRIX.md](FEATURE_MATRIX.md) | Capabilities and verification status |
-| [EVIDENCE.md](EVIDENCE.md) | Reproducible validation and deployment records |
-| [Deployment](docs/DEPLOYMENT.md) | Pages settings, publishing, and live checks |
-| [GitHub Projects](docs/GITHUB_PROJECTS.md) | Board fields, views, and issue workflow |
-| [Release checklist](.github/RELEASE_CHECKLIST.md) | Checks before and after publication |
-| [MIT license](LICENSE) | License and copyright notice |
+Everything on screen is computed; there are no image or model files. The recordings are public domain or CC0, listed in [src/sound/SOURCES.md](src/sound/SOURCES.md). The rest of the sound is synthesized. Code is under the [MIT license](LICENSE).
