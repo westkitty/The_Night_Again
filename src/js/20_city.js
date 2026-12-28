@@ -1,0 +1,65 @@
+// ---- the city: laid out once, the same every night ----
+const PX=120,PZ=84,HERO={x:60,z:42,H:520,cell:[0,78],at:[2.3,306,22]};
+const hw=k=>k==0?22:Math.abs(k)%6==0?15:10,hz=k=>Math.abs(k)%7==0?13:8;
+const FACE={px:1,nx:2,pz:4,nz:8,py:16,ny:32};
+function buildCity(){
+  const R=rng(20261228),B=[],C=[],byBlock=new Map(),roof=new Float32Array(4096);
+  const chunk=(b,x,y,z,hx,hy,hz_,style,mask)=>C.push(b.x,b.z,b.id,b.H,x,y,z,0,hx,hy,hz_,C.length*.013+R()*9,style,mask,b.hue,0);
+  const add=(x,z,H,W,kind=0)=>{const b={x,z,H,W,id:B.length,hue:R(),kind,r:[R(),R(),R(),R(),R()]};B.push(b);const i=Math.floor(x/PX),j=Math.floor(z/PZ),k=i+','+j;b.i=i;b.j=j;
+    if(!byBlock.has(k))byBlock.set(k,[]);byBlock.get(k).push(b);const q=(j+32)*64+i+32;if(q>=0&&q<4096&&kind!=2)roof[q]=Math.max(roof[q],H);return b};
+  // a storey block, cut into the pieces it will one day come apart into
+  const tier=(b,y0,y1,cx,cz,wx,wz,nx,nz,step,style,top=true)=>{const n=Math.max(1,Math.round((y1-y0)/step));
+    for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)for(let k=0;k<n;k++){const hx=wx/nx,hz_=wz/nz,hy=(y1-y0)/n/2;let m=0;
+      if(i==nx-1)m|=1;if(i==0)m|=2;if(j==nz-1)m|=4;if(j==0)m|=8;if(k==n-1&&top)m|=16;
+      chunk(b,cx-wx+hx*(2*i+1),y0+hy*(2*k+1),cz-wz+hz_*(2*j+1),hx,hy,hz_,style,m)}};
+  const clutter=(b,y,wx,wz)=>{const n=b.H>40?3:b.H>16?1:0;for(let i=0;i<n;i++){const hx=1.2+R()*wx*.26,hz_=1.2+R()*wz*.26,hy=1+R()*2.4;chunk(b,(R()-.5)*(wx*2-hx*2)*.8,y+hy,(R()-.5)*(wz*2-hz_*2)*.8,hx,hy,hz_,8,31)}};
+  for(let j=-31;j<17;j++)for(let i=-25;i<25;i++){
+    const x0=i*PX+hw(i),x1=(i+1)*PX-hw(i+1),z0=j*PZ+hz(j),z1=(j+1)*PZ-hz(j+1),cx=(x0+x1)/2,cz=(z0+z1)/2;
+    if(z1>Math.min(coast(x0),coast(x1))-26)continue;
+    if(i>=-5&&i<-1&&j>=-11&&j<-4)continue; // the park
+    if(i==0&&j==0){ // the tall one
+      const b=add(HERO.x,HERO.z,HERO.H,56,1);b.hue=.4;
+      tier(b,0,250,0,0,28,28,2,2,25,4);tier(b,250,370,0,0,22,22,2,2,24,4);tier(b,370,430,0,0,15,15,1,1,20,4);
+      tier(b,430,475,0,0,4,4,1,1,22,10);tier(b,475,520,0,0,1.4,1.4,1,1,22,10);continue}
+    const g=(x,z,a,c)=>Math.exp(-(((cx-x)/a)**2+((cz-z)/c)**2));
+    const d=Math.min(1,g(0,250,820,820)+.55*g(-1650,-1150,420,420)+.6*g(1750,150,420,460));
+    const p=R();let nx,nz;if(d>.45){nx=p<.35?1:2;nz=1}else if(d>.16){nx=2;nz=p<.4?1:2}else{nx=p<.25?2:3;nz=2}
+    const lx=(x1-x0-6)/nx,lz=(z1-z0-6)/nz;
+    for(let a=0;a<nx;a++)for(let c=0;c<nz;c++){
+      if(R()<.04)continue;
+      const X=x0+3+lx*(a+.5),Z=z0+3+lz*(c+.5);let wx=lx/2-1.5-R()*3,wz=lz/2-1.5-R()*3;
+      let H=8+15*R()+Math.pow(d,1.25)*(36+285*Math.pow(R(),1.75));if(X>-70&&X<200&&Z>42)H=Math.min(H,150);H=Math.min(H,335);
+      const s=R(),style=H>90?(s<.5?0:s<.7?3:1):H>30?(s<.35?1:s<.7?2:s<.85?0:3):(s<.65?2:1);
+      const b=add(X,Z,H,Math.min(wx,wz)*2);
+      if(H>85){
+        const pod=14+R()*16;tier(b,0,pod,0,0,wx,wz,2,2,pod,style);
+        wx=Math.min(wx*(.7+.2*R()),30);wz=Math.min(wz*(.78+.2*R()),30);
+        if(R()<.55){const m=mix(pod,H,.45+.35*R());tier(b,pod,m,0,0,wx,wz,2,2,26,style);const k=.62+.22*R();tier(b,m,H,0,0,wx*k,wz*k,2,2,26,style);clutter(b,H,wx*k,wz*k)}
+        else{tier(b,pod,H,0,0,wx,wz,2,2,26,style);clutter(b,H,wx,wz)}
+        if(H>210&&R()<.5)tier(b,H,H+20+R()*34,0,0,1.1,1.1,1,1,30,8);
+      }else if(H>30){tier(b,0,H,0,0,wx,wz,wx>wz?2:1,wx>wz?1:2,20,style);clutter(b,H,wx,wz)}
+      else{tier(b,0,H,0,0,wx,wz,wx>=wz?2:1,wx>=wz?1:2,30,style);clutter(b,H,wx,wz)}
+    }}
+  // the bridge, along the line of the seventh avenue
+  const bx=720,bz0=1330,bz1=3930,dy=46,tz=[1930,3230],th=205,lampsB=[];
+  const deckY=z=>z<bz0?mix(3,dy,ss(960,bz0,z)):dy;
+  for(let z=980;z<bz1;z+=160){const b=add(bx,z+80,50,26,2);for(let k=0;k<4;k++){const c=z+20+k*40;chunk(b,0,deckY(c),c-b.z,12,1.6,20.4,9,63)}}
+  for(const t of tz){const b=add(bx,t,th,26,3);for(const s of[-1,1])for(let k=0;k<6;k++)chunk(b,s*13.6,-20+(k+.5)*(th+20)/6,0,2.6,(th+20)/12,3.6,9,63);for(const y of[60,125,th-4])chunk(b,0,y,0,13,2.6,2.4,9,63)}
+  const cable=z=>{const[a,c]=tz;if(z<a)return mix(dy+4,th,Math.pow(sat((z-bz0)/(a-bz0)),1.7));if(z>c)return mix(dy+4,th,Math.pow(sat((bz1-z)/(bz1-c)),1.7));const u=(z-(a+c)/2)/((c-a)/2);return dy+7+(th-dy-7)*u*u};
+  for(let z=bz0;z<bz1;z+=160){const b=add(bx,z+80,60,26,2);for(let c=z;c<z+160;c+=10)for(const s of[-1,1]){const y=cable(c+5),dl=Math.abs(cable(c+10)-cable(c));chunk(b,s*13.6,y,c+5-b.z,.55,.6+dl/2,5.2,9,63);if(((c-z)/10|0)%2==0){const h=(y-dy)/2;if(h>2)chunk(b,s*13.6,dy+h,c+5-b.z,.16,h,.16,9,63)}lampsB.push([bx+s*13.6,y+1.4,c+5])}}
+  for(let z=1000;z<bz1;z+=40)for(const s of[-1,1])lampsB.push([bx+s*11,deckY(z)+8,z]);
+  // points of light
+  const P=[];const pt=(x,y,z,k,a=0,b=0,c=0,d=0)=>P.push(x,y,z,k,a,b,c,d);
+  for(let k=-24;k<=24;k++)for(let m=-61;m<34;m++){const z=(m+.5)*42;for(const s of[-1,1]){const x=k*PX+s*(hw(k)-2);if(z>-2600&&z<coast(x)-12)pt(x,8,z,0)}}
+  for(let k=-30;k<=17;k++)for(let m=-73;m<73;m++){const x=(m+.5)*40,z0=k*PZ;for(const s of[-1,1]){const z=z0+s*(hz(k)-2);if(z>-2600&&z<coast(x)-12)pt(x,8,z,0)}}
+  for(const l of lampsB)pt(...l,0);
+  for(const b of B)if(b.H>125&&b.kind<2){pt(b.x,b.H+(b.kind?1:3),b.z,1,b.id,b.r[0]*6)}
+  for(const t of tz)pt(bx,th+3,t,1,B.find(b=>b.kind==3&&b.z==t).id,1);
+  for(let i=0;i<7;i++){const a=R()*6.28;pt((R()-.5)*3000,900+R()*1500,-1500+R()*2500,2,R()*16000,70+R()*60,Math.cos(a),Math.sin(a))}
+  let cars=0;while(cars<6200){const ax=R()<.55?0:1,near=R()<.6?.45:1;const k=ax?Math.round((R()*2-1)*22*near):Math.round((R()*2-1)*23*near);const w=ax?hz(k):hw(k),dir=R()<.5?1:-1,lane=R()<.5?.28:.66;
+    const off=dir*(ax?1:-1)*(w-4)*lane,v=9+(Math.abs(k*7+(lane>.5?3:1)+dir)%5)*1.7;pt(0,0,0,3,v,R()*6000,k*(ax?PZ:PX)+off,ax?dir*2:dir);cars++}
+  // trees: the park's own, and the ones that are waiting
+  const T=[];while(T.length<2600*4){const x=-600+R()*480,z=-924+R()*588;T.push(x,z,0,9+R()*11)}
+  let n=0;while(n<15000){const x=(R()*2-1)*2900*(R()<.6?.5:1),z=mix(-2500,1380,R());if(z<coast(x)-8){T.push(x,z,1,9+R()*R()*24);n++}}
+  return{B,C:new Float32Array(C),P:new Float32Array(P),T:new Float32Array(T),byBlock,roof};
+}
