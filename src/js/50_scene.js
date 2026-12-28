@@ -11,7 +11,7 @@ function moment(F,e,T,C,calm){
   const P=e?F.P(T):1,Q=e?F.Q(T):0;
   const s={e,T,C,F:e?F:null,S:F&&e?F.S:1,ep:e?F.ep:[0,0],ep2:[0,0],off:0,key:[0,0,0,1],keyC:[0,0,0],sun:[...MOON,.085],sunC:MOONC,cloud:[.50,1,0,0],aur:0,flash:0,fl:[0,1300,0,0],bolts:[],mote:[0,0,0,0],moteV:[0,0,0],moteC:[0,0,0],top:420,haze:1.1e-5,day:0,turn:0,
     eye0:6,moon:.17,gone:[.40,.02],adapt:1,seen:0,actors:[],streaks:null,grow:[],xa:XA,xb:XB,pad:e?0:0,steps:0};
-  if(e){XA.fill(0);XB.fill(0);F.parts.forEach((c,n)=>{const t=T-c.t0,E=c.E;if(n){s.ep2=c.ep;s.off=c.t0}s.pad=Math.max(s.pad,t>-1?E.pad:0);if(!n||t>0){s.eye0=E.eye;s.moon=E.moon;s.gone=E.gone}
+  if(e){XA.fill(0);XB.fill(0);F.parts.forEach((c,n)=>{const t=T-c.t0,E=c.E;if(n){s.ep2=c.ep;s.off=c.t0}s.pad=Math.max(s.pad,t>-1?E.pad:0);if(!n||t>0){s.eye0=n&&F.eye||E.eye;s.moon=E.moon;s.gone=E.gone}
       const o={P,Q,C,calm,F,c,d:c.d},was=s.streaks;s.streaks=null;if(!n||t>0)E.light&&E.light(s,Math.max(t,0),o);if(E.nums)E.nums(n?XB:XA,Math.max(t,0),o,s);const now=s.streaks;if(was)s.streaks=now?st=>{was(st);now(st)}:was})}
   const G0=s.gone,gone=e&&s.adapt?ss(G0[0],G0[1],P)*s.adapt:0;
   if(gone>0&&!s.ownSun)s.sun=[...s.sun.slice(0,3),mix(s.sun[3],s.moon,gone)];

@@ -34,9 +34,11 @@ function openGLB(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i
 async function wakeBeings(){if(!GLB.dexter||DEX)return;const g=openGLB(GLB.dexter),{j,acc}=g,sk=j.skins[0],N=j.nodes,name=N.map(n=>n.name),par=N.map(()=>-1);N.forEach((n,i)=>(n.children||[]).forEach(c=>par[c]=i));
   DEXIMG=await createImageBitmap(g.img,{premultiplyAlpha:'none',colorSpaceConversion:'none'});
   const idle=j.animations.find(a=>a.name=='idle'),L=N.map(n=>({t:n.translation||[0,0,0],r:n.rotation||[0,0,0,1]}));for(const c of idle.channels){const v=acc(idle.samplers[c.sampler].output);if(c.target.path=='translation')L[c.target.node]={...L[c.target.node],t:[...v.slice(0,3)]};if(c.target.path=='rotation')L[c.target.node]={...L[c.target.node],r:[...v.slice(0,4)]}}
-  const P=[],R=[],go=i=>{if(P[i])return;if(par[i]<0){P[i]=L[i].t;R[i]=L[i].r;return}go(par[i]);P[i]=V.add(P[par[i]],Qt.rot(R[par[i]],L[i].t));R[i]=Qt.mul(R[par[i]],L[i].r)};N.forEach((_,i)=>go(i));
-  const id=Object.fromEntries(name.map((n,i)=>[n,i])),sub=N.map((_,i)=>N.map((_,k)=>k).filter(k=>{for(let q=k;q>=0;q=par[q])if(q==i)return true;return false}));
-  DEX={g,P,R,id,sub,joints:sk.joints,ib:acc(sk.inverseBindMatrices),S:430};
+  rig({name,par,L,joints:sk.joints,ib:acc(sk.inverseBindMatrices),g})}
+// the bones and how they hang, without the skin: enough to know where every part of him is
+function rig({name,par,L,joints,ib,g}){const P=[],R=[],go=i=>{if(P[i])return;if(par[i]<0){P[i]=L[i].t;R[i]=L[i].r;return}go(par[i]);P[i]=V.add(P[par[i]],Qt.rot(R[par[i]],L[i].t));R[i]=Qt.mul(R[par[i]],L[i].r)};L.forEach((_,i)=>go(i));
+  const id=Object.fromEntries(name.map((n,i)=>[n,i])),sub=L.map((_,i)=>L.map((_,k)=>k).filter(k=>{for(let q=k;q>=0;q=par[q])if(q==i)return true;return false}));
+  DEX={g,P,R,id,sub,joints,ib,S:430};
   DEX.legs=[['LeftHind',['LeftUpLeg','LeftLeg','LeftHindFoot','LeftHindToeBase']],['LeftFront',['LeftArm','LeftForeArm','LeftFrontFoot','LeftFrontToeBase']],['RightHind',['RightUpLeg','RightLeg','RightHindFoot','RightHindToeBase']],['RightFront',['RightArm','RightForeArm','RightFrontFoot','RightFrontToeBase']]].map(([n,b])=>{const c=b.map(x=>id[x]);return{n,b:c,o:[P[c[3]][0],P[c[3]][2]],h:P[c[3]][1]}})}
 // o: at [x,y,z,yaw], drop, slide, pitch, roll, bend (spine), neck [yaw,pitch,roll], jaw, tail [lift,swing], feet [[x,y,z] in the world, or {m:[x,y,z]} beside his own body], toe [..]
 function dexPose(o){const D=DEX,I=D.id,P=D.P.map(p=>[...p]),R=D.R.map(r=>[...r]),k=D.S;

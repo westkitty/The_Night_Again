@@ -4,6 +4,6 @@ pair('hills','quake',22,'Nothing Holds','First the heights let go, and then what
 pair('blackout','leviathan',14,'A Light on the Water','The lights go out. Something in the harbour notices that they are gone.');
 pair('freeze','green',34,'The Thaw','It freezes to the bone. What comes up through the ice does not mind the cold.');
 pair('mountain','lightning',20,'The Dirty Thunderstorm','The mountain makes its own weather, and the weather looks for the towers.');
-pair('acid','wind',30,'Bone and Weather','The rain leaves the frames standing. The wind has a use for them.');
+pair('acid','wind',30,'Bone and Weather','The rain leaves the frames standing. The wind has a use for them.',3.1);
 pair('contact','occupation',34,'What They Took Home','Nine came, and were careful. Then they told the others.');
 pair('weight','dexter',50,'He Was Asleep','For forty seconds the ground lets go. Everything lands. It wakes Dexter.');

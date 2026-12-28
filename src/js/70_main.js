@@ -11,7 +11,7 @@ const E1=()=>st.e?st.F.parts[0].E:null,waits=()=>!!(st.e&&st.F.parts.some(c=>c.E
 const pick=x=>typeof x=='string'?(BY[x]?{e:BY[x].id}:{pair:PAIRS.find(p=>p.id==x)}):typeof x=='number'?{e:x}:x;
 function strike(x,ep,S,way=0){x=pick(x);if(!x||!(x.e||x.pair))return false;
   const z0=coast(ep[0])-140;ep=[Math.max(-1900,Math.min(1900,ep[0])),Math.max(-1900,Math.min(z0,ep[1]))];
-  const e=x.pair?BY[x.pair.a].id:x.e,F=fates(city,e,ep,S,x.pair?{E:BY[x.pair.b],at:x.pair.at,name:x.pair.name}:null,way);st.pend={x,F,e};st.armed=null;kit(kitKey(F));if(manual||kitReady(kitKey(F)))land();else menu();return true}
+  const e=x.pair?BY[x.pair.a].id:x.e,F=fates(city,e,ep,S,x.pair?{E:BY[x.pair.b],at:x.pair.at,name:x.pair.name,eye:x.pair.eye}:null,way);st.pend={x,F,e};st.armed=null;kit(kitKey(F));if(manual||kitReady(kitKey(F)))land();else menu();return true}
 function land(){const p=st.pend;if(!p)return;st.pend=null;upload(p.F);st.F=p.F;st.e=p.e;st.x=p.x;st.T=0;st.C0=st.C;st.mode='run';st.ct=0;st.frozen=false;st.first=false;st.rate=1;audio.last=0;
   const i=st.order.indexOf(p.e);if(i==st.n)st.n++;if(st.n>=st.order.length){st.order=deal();st.n=0}menu();const E=ENDS[p.e];say(p.F.name,p.x.pair?p.x.pair.line:E.line)}
 function rewind(){if(!st.e||st.mode=='rewind')return;st.mode='rewind';st.frozen=false;st.rw=0;st.rwFrom=st.T;st.rwLen=(waits()?12:8)*(st.gentle?1.4:1)*Math.min(1,.35+st.T/40);menu();if(waits())say('')}
@@ -139,7 +139,7 @@ function gentle(){st.gentle=!st.gentle;menu();say(st.gentle?'Gentle':'As compose
 // tabs that arrows walk along, as a tablist should
 function tabs(box,items,cur,fn,cls){const b=$(box);if(b.children.length!=items.length){b.innerHTML='';items.forEach(([id,name])=>{const t=document.createElement('button');t.type='button';t.dataset.id=id;t.textContent=name;t.setAttribute('role','tab');t.onclick=()=>fn(id);b.append(t)});
     b.onkeydown=e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();e.stopPropagation();const l=[...b.children],i=(l.indexOf(document.activeElement)+d+l.length)%l.length;l[i].focus();l[i].click()}}
-  for(const t of b.children){const on=t.dataset.id==cur();t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1}}
+  for(const t of b.children){const on=t.dataset.id==cur();if(on&&t.getAttribute('aria-selected')!='true'&&b.scrollWidth>b.clientWidth)b.scrollLeft=t.offsetLeft-b.offsetLeft-(b.clientWidth-t.offsetWidth)/2;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1}}
 function catalogue(){const cur=st.want||st.armed||st.pend&&st.pend.x||(st.e?st.x:null),is=x=>cur&&(cur.pair?cur.pair.id==x:String(cur.e)==x),pairs=st.how=='pair',sig=pairs?'pair':fam;
   $('#fams').hidden=pairs;tabs('#hows',HOWS,()=>st.how,setHow);tabs('#fams',FAMILIES,()=>fam,id=>{fam=id;catalogue()});
   if(shown!=sig){shown=sig;list.innerHTML='';const add=(id,name,text,x)=>{const b=document.createElement('button');b.type='button';b.dataset.id=id;b.innerHTML='<b></b><span></span>';b.children[0].textContent=name;b.children[1].textContent=text;b.onclick=()=>{arm(x);unfold(false)};list.append(b)};
@@ -160,7 +160,7 @@ function chrome(dt){awake-=dt;sayT-=dt;const b=document.body.classList,op=open()
 line.addEventListener('input',()=>to(+line.value));$('#go').onclick=begin;
 let manual=false;
 // for tests, and for whoever is keeping this in a building of their own: put the night at an exact moment and draw it once
-window.night={go(){fade=1;requestAnimationFrame(frame)},get state(){return st},get cam(){return cam},get city(){return city},ENDS,BY,PAIRS,FAMILIES,G,KITS,audio,VOICES,SHOTS,RECORDED:Object.keys(SND),drawShot,fates:(e,ep=HOME,S=1,way=0)=>{const x=pick(e),p=x.pair;return fates(city,p?BY[p.a].id:x.e,ep,S,p?{E:BY[p.b],at:p.at,name:p.name}:null,way)},moment,stand,land,ghosts:()=>MESH,strike,rewind,advance,arm,camera,setHow,catalogue,
+window.night={go(){fade=1;requestAnimationFrame(frame)},get state(){return st},get cam(){return cam},get city(){return city},ENDS,BY,PAIRS,FAMILIES,G,KITS,audio,VOICES,SHOTS,RECORDED:Object.keys(SND),drawShot,fates:(e,ep=HOME,S=1,way=0)=>{const x=pick(e),p=x.pair;return fates(city,p?BY[p.a].id:x.e,ep,S,p?{E:BY[p.b],at:p.at,name:p.name,eye:p.eye}:null,way)},moment,stand,land,ghosts:()=>MESH,strike,rewind,advance,arm,camera,setHow,catalogue,
   // drive() hands the clock to somebody else; done() gives everything back
   drive(dt,now,W,H){manual=true;cancelAnimationFrame(raf);return turnOf(dt,now,W,H)},begin,done(){manual=true;cancelAnimationFrame(raf);audio.end();const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()},
   shot({e=0,T=0,ep=HOME,S=1,C=40,eye,look,ct,a=0,w=640,h=400,rew=0,way=0,gentle=false}={}){manual=true;document.body.classList.add('on');canvas.width=w;canvas.height=h;sizeGL(w,h);

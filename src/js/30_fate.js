@@ -33,4 +33,4 @@ function fates(city,e,ep,S,second=null,salt=0){
   const mN=Math.max(1e-3,...N);for(let i=0;i<n;i++){P[i]/=P0;Q[i]/=city.B.length*.55;N[i]/=mN}
   F.forEach((f,i)=>{fa.set([f.tc,f.m,f.d[0],f.d[1]],i*4);fb.set([f.tp,f.tb,f.rate,f.arr],i*4);fc.set(f.k,i*4)});
   const E=ENDS[e],D=second?second.at+second.E.D:E.D;
-  return{e,ep:parts[0].ep,S,parts,fa,fb,fc,bl,F,key:parts.map(c=>c.E.key).join('+'),P:t=>lerpAt(P,t,dt),Q:t=>lerpAt(Q,t,dt),N:t=>lerpAt(N,t,dt),D,still:second?second.E.still:E.still,name:second?second.name:E.name,salt}}
+  return{e,ep:parts[0].ep,S,parts,fa,fb,fc,bl,F,key:parts.map(c=>c.E.key).join('+'),P:t=>lerpAt(P,t,dt),Q:t=>lerpAt(Q,t,dt),N:t=>lerpAt(N,t,dt),D,still:second?second.E.still:E.still,name:second?second.name:E.name,eye:second&&second.eye,salt}}
